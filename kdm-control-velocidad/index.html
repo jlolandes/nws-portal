@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a3d62">
+<title>Control de velocidad · NWS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#eef4f8;--card:#fff;--soft:#f4f8fb;--ink:#0b1f3a;--ink2:#334155;--gray:#5b6b80;--muted:#8794a6;--line:#d9e4ec;--brand:#0a3d62;--cyan:#0e8fc7;
+--good:#047857;--good-bg:#e7f6ef;--warn:#b45309;--warn-bg:#fff4e0;--bad:#b91c1c;--bad-bg:#fdecec;--info:#0b7fb3;--info-bg:#e8f4fc;--vio:#6d28d9;--vio-bg:#f1ebfe;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:linear-gradient(100deg,#082f4d,#0a3d62 35%,#0e8fc7 75%,#38b6ee);background-size:220% 100%;animation:cielo 14s ease-in-out infinite alternate;color:#fff;padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));position:sticky;top:0;z-index:5;box-shadow:0 6px 24px rgba(10,61,98,.25)}
+@keyframes cielo{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes sube{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes crece{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;gap:12px;max-width:1360px;margin:0 auto}
+.top img{height:36px;width:auto;display:block}.top .sep{width:1px;height:30px;background:rgba(255,255,255,.28)}
+.top h1{font:800 17px Montserrat,sans-serif;margin:0;flex:1;letter-spacing:.02em;line-height:1.15}.top h1 small{display:block;font:500 11.5px "Public Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.quien{font-size:13px;opacity:.95;text-align:right}.quien button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
+.wrap{max-width:1360px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.entra>*{animation:sube .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+.ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ttl h2{font:800 22px Montserrat,sans-serif;margin:0}.ttl p{margin:2px 0 0;color:var(--gray);font-size:14px}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--gray);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+select,input,textarea{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:var(--card);min-width:0}
+button.b{border:0;background:var(--cyan);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}button.b:hover{background:#0b7fb3}button.b:disabled{opacity:.6;cursor:default}
+button.g{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 13px;font-weight:600;cursor:pointer;color:var(--ink2)}button.g:hover{border-color:var(--cyan);color:var(--cyan)}
+.vivo{font-size:12.5px;color:var(--gray);display:inline-flex;align-items:center;gap:6px;margin-left:auto}.vivo i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--cyan);border-radius:14px;padding:12px 14px;transition:transform .2s,box-shadow .2s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(10,61,98,.12)}
+.kpi span{display:block;font-size:12px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi b{display:block;font:800 26px Montserrat,sans-serif;margin-top:2px}.kpi small{display:block;color:var(--gray);font-size:12.5px;margin-top:2px}
+.kpi.rojo{border-top-color:var(--bad)}.kpi.rojo b{color:var(--bad)}.kpi.nar{border-top-color:#ea580c}.kpi.nar b{color:#c2410c}.kpi.am{border-top-color:#eda100}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.panel h3{font:800 15px Montserrat,sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}.panel h3 small{font:500 12.5px "Public Sans";color:var(--gray);margin-left:auto}
+.chart{width:100%;height:190px;display:block}.chart .bx{transform-box:fill-box;transform-origin:50% 100%;animation:crece .7s cubic-bezier(.2,.7,.2,1) both}
+.ley{display:flex;gap:14px;font-size:12.5px;color:var(--gray);margin-top:4px}.ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.carril{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}.carril:first-of-type{border-top:0;padding-top:0}
+.carril .n{grid-row:span 3;font:800 13px Montserrat;background:var(--info-bg);color:var(--info);border-radius:10px;padding:10px 12px;text-align:center;align-self:start;min-width:84px}
+.carril .n b{display:block;font-size:22px}
+.barra2{height:9px;border-radius:9px;background:var(--soft);overflow:hidden}.barra2 i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#dc2626);border-radius:9px}
+.carril p{margin:0;font-size:13.5px;color:var(--ink2)}
+.tabs{display:flex;gap:6px;margin:4px 0 12px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:9px 14px;font-weight:700;color:var(--gray);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--brand);border-bottom-color:var(--cyan)}.tabs .c{font-size:12px;background:var(--soft);border-radius:999px;padding:1px 8px;margin-left:6px;color:var(--gray)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.filtros input[type=search]{width:150px;text-transform:uppercase}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px;cursor:pointer}
+.lista{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:26px 120px 110px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 10px;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+.ev:hover{box-shadow:0 8px 22px rgba(10,61,98,.10);border-color:rgba(14,143,199,.45)}
+.ev .ft{width:120px;height:68px;border-radius:8px;object-fit:cover;background:#dfe7ee;display:block}
+.ev .pl{display:grid;gap:4px}.ev .pl img{height:26px;max-width:110px;object-fit:contain;border-radius:4px;border:1px solid var(--line);background:#fff}
+.pat{font:800 16px Montserrat,sans-serif;letter-spacing:.04em}.pat.sin{color:var(--muted);font:600 13px "Public Sans"}
+.ev .dt{font-size:13px;color:var(--gray);min-width:0}.ev .dt b{color:var(--ink);font-weight:700}
+.vel{font:800 18px Montserrat,sans-serif;border-radius:10px;padding:4px 10px;text-align:center;min-width:86px}
+.v1{background:var(--warn-bg);color:var(--warn)}.v2{background:#ffedd5;color:#c2410c}.v3{background:var(--bad-bg);color:var(--bad)}
+.est{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.e-p{background:var(--warn-bg);color:var(--warn)}.e-g{background:var(--good-bg);color:var(--good)}.e-j{background:var(--info-bg);color:var(--info)}.e-s{background:var(--vio-bg);color:var(--vio)}
+.ev input[type=checkbox]{width:18px;height:18px;accent-color:var(--cyan)}
+.masivo{position:sticky;bottom:12px;z-index:4;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--brand);color:#fff;border-radius:14px;padding:10px 14px;margin-top:10px;box-shadow:0 10px 30px rgba(10,61,98,.35)}
+.masivo b{margin-right:auto}.masivo button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:9px;padding:6px 11px;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--gray);padding:8px;border-bottom:2px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}tr.cl{cursor:pointer}tr.cl:hover td{background:var(--soft)}
+.vacio{text-align:center;color:var(--gray);padding:30px 10px;background:var(--card);border:1px dashed var(--line);border-radius:12px}
+.cargando::after{content:"";display:block;width:32px;height:32px;margin:14px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--cyan);animation:gira .8s linear infinite}
+.sis{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--gray);margin-top:18px;align-items:center}.sis .p{display:inline-flex;align-items:center;gap:6px}.sis .p i{width:9px;height:9px;border-radius:50%;background:#16a34a}.sis .p.mal i{background:var(--bad)}
+/* Modal */
+.velo{position:fixed;inset:0;background:rgba(8,25,45,.55);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal{background:var(--card);border-radius:16px;max-width:980px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:sube .3s cubic-bezier(.2,.7,.2,1)}
+.modal .mh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}.modal .mh h3{font:800 18px Montserrat;margin:0;flex:1}
+.modal .x{border:0;background:var(--soft);border-radius:9px;width:34px;height:34px;font-size:20px;cursor:pointer;color:var(--gray)}
+.mb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;padding:16px 18px 20px}
+.mb .foto{width:100%;border-radius:10px;display:block;background:#dfe7ee}.mb .placa{height:54px;border:1px solid var(--line);border-radius:6px;margin-top:10px;background:#fff}
+.dat{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px;margin:0 0 12px}.dat dt{color:var(--gray)}.dat dd{margin:0;font-weight:600}
+.gest{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}.gest h4{margin:0 0 8px;font:800 13.5px Montserrat}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.ops button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-weight:700;font-size:13px;cursor:pointer}
+.ops button[aria-pressed=true].g1{border-color:var(--good);background:var(--good-bg);color:var(--good)}.ops button[aria-pressed=true].g2{border-color:var(--info);background:var(--info-bg);color:var(--info)}.ops button[aria-pressed=true].g3{border-color:var(--vio);background:var(--vio-bg);color:var(--vio)}
+.gest textarea{width:100%;min-height:62px;resize:vertical;margin-bottom:8px}
+.hist{font-size:13px;margin-top:12px}.hist div{padding:6px 0;border-top:1px dashed var(--line)}.hist small{color:var(--gray)}
+.mini{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.mini span{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:2px 7px}
+#aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;display:none;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+form.login{max-width:400px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;text-align:center;box-shadow:0 20px 50px rgba(10,61,98,.12);animation:sube .5s both}
+form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:block;font-size:13px;font-weight:600;color:var(--gray);text-align:left}form.login input{width:100%;margin-top:4px}
+.enlace{background:none;border:0;color:var(--cyan);font-weight:600;cursor:pointer;padding:0;font-size:13px}
+.nota{font-size:12.5px;color:var(--gray);margin-top:6px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:21px}.mb{grid-template-columns:1fr}
+.ev{grid-template-columns:22px 92px minmax(0,1fr) auto;gap:9px}.ev .ft{width:92px;height:56px}.ev .pl{grid-column:3;grid-row:1}.ev .dt{grid-column:2/4;grid-row:2}.ev .vel{grid-row:1/3;grid-column:4;min-width:70px;font-size:16px}
+.top img{height:28px}.top .sep,.top h1 small{display:none}.top h1{font-size:15px}.vivo{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="top"><img src="logo-nws-blanco.png" alt="NWS · NetWatch Solutions" width="168" height="36"><span class="sep" aria-hidden="true"></span><h1 id="titulo">Control de velocidad<small>Cámara ANPR con radar</small></h1><div class="quien" id="quien"></div></div></header>
+<div class="wrap" id="app"><p class="cargando">Cargando…</p></div>
+<div id="modal"></div>
+<div id="aviso" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  var URL_SB = 'https://camuxwyvvldqlmsmfbju.supabase.co';
+  var API = URL_SB + '/functions/v1/anpr-portal';
+  var sb = window.supabase.createClient(URL_SB, 'sb_publishable_jeJlfqULfC7x6iUZrXjl8A_8zB5oVAm', { auth: { storageKey: 'nws-velocidad-sesion', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  var TOKEN = '';
+  var app = document.getElementById('app'), modal = document.getElementById('modal');
+  var guardar = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var leer = function (k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+  var TZ = 'America/Santiago';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var num = function (n) { return Number(n || 0).toLocaleString('es-CL'); };
+  var hora = function (d) { return new Date(d).toLocaleTimeString('es-CL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }); };
+  var fecha = function (d) { return new Date(d).toLocaleDateString('es-CL', { timeZone: TZ, day: '2-digit', month: '2-digit' }); };
+  var fh = function (d) { return fecha(d) + ' ' + hora(d); };
+  var S = { yo: null, punto: leer('nws-vel-punto', ''), per: leer('nws-vel-per', 'hoy'), d1: '', d2: '', tab: 'exc', f: { patente: '', carril: '', min: '', estado: '' }, filas: [], total: 0, sel: {}, res: null, cargandoMas: false };
+  var ESTCLS = { 'Pendiente de revisión': 'e-p', 'Gestionado': 'e-g', 'Justificado': 'e-j', 'Sancionado': 'e-s' };
+  var ESTCORTO = { 'Pendiente de revisión': 'Pendiente', 'Gestionado': 'Gestionado', 'Justificado': 'Justificado', 'Sancionado': 'Sancionado' };
+
+  function aviso(t) { var a = document.getElementById('aviso'); a.textContent = t; a.style.display = 'block'; clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.style.display = 'none'; }, 3200); }
+  function api(accion, datos) {
+    return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + TOKEN }, body: JSON.stringify(Object.assign({ accion: accion, punto_id: S.punto || undefined }, datos || {})) })
+      .then(function (r) { return r.json().then(function (j) { if (j.login) { login(j.error); throw new Error(j.error); } if (!r.ok) throw new Error(j.error || 'Error'); return j; }); });
+  }
+  var P = function () { return (S.yo && S.yo.puntos.find(function (p) { return p.id === S.punto; })) || {}; };
+  var sentido = function (c) { var s = (P().carriles || {})[String(c)]; return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; };
+  var umbral = function () { return Number(P().umbral_correo_kmh || 35); };
+  var velCls = function (v) { v = Number(v); var l = Number(P().limite_kmh || 15); return v >= umbral() ? 'v3' : v >= l + 10 ? 'v2' : 'v1'; };
+
+  // ---------- Período ----------
+  function rango() {
+    var ahora = new Date(), ini = new Date(); ini.setHours(0, 0, 0, 0);
+    if (S.per === 'hoy') return { desde: ini, hasta: ahora, vivo: true, t: 'Hoy' };
+    if (S.per === 'ayer') { var a = new Date(ini); a.setDate(a.getDate() - 1); return { desde: a, hasta: ini, t: 'Ayer' }; }
+    if (S.per === '7d') { var b = new Date(ini); b.setDate(b.getDate() - 6); return { desde: b, hasta: ahora, vivo: true, t: 'Últimos 7 días' }; }
+    if (S.per === '30d') { var c = new Date(ini); c.setDate(c.getDate() - 29); return { desde: c, hasta: ahora, vivo: true, t: 'Últimos 30 días' }; }
+    var d1 = S.d1 ? new Date(S.d1 + 'T00:00:00') : ini, d2 = S.d2 ? new Date(S.d2 + 'T00:00:00') : ini; d2.setDate(d2.getDate() + 1);
+    return { desde: d1, hasta: d2 > ahora ? ahora : d2, vivo: d2 > ahora, t: 'Del ' + d1.toLocaleDateString('es-CL') + ' al ' + new Date(d2 - 1).toLocaleDateString('es-CL') };
+  }
+  var rq = function () { var r = rango(); return { desde: r.desde.toISOString(), hasta: r.hasta.toISOString() }; };
+
+  // ---------- Sesión ----------
+  function pintarQuien() {
+    document.getElementById('quien').innerHTML = S.yo ? esc(S.yo.nombre) + (S.yo.cliente ? '<br><small>' + esc(S.yo.cliente) + '</small>' : '') + ' · <button id="salir">salir</button>' : '';
+    var c = document.getElementById('salir'); if (c) c.onclick = function () { sb.auth.signOut().then(function () { TOKEN = ''; S.yo = null; login(); }); };
+  }
+  function login(msg, modo) {
+    S.yo = null; pintarQuien(); modal.innerHTML = '';
+    var rec = modo === 'recuperar', nueva = modo === 'nueva';
+    app.innerHTML = '<form class="login" id="flogin"><h2>' + (nueva ? 'Crea tu nueva clave' : rec ? 'Recuperar clave' : 'Control de velocidad') + '</h2><p style="color:var(--gray);margin:0 0 16px;font-size:14px">' +
+      (nueva ? 'Escribe la clave que usarás desde ahora.' : rec ? 'Te enviaremos un enlace a tu correo para crear una clave nueva.' : 'Ingresa con el correo y la clave que te entregó NWS.') + '</p>' +
+      (msg && msg !== 'Inicia sesión.' ? '<p style="color:var(--bad);font-size:14px">' + esc(msg) + '</p>' : '') +
+      '<div style="display:grid;gap:12px">' + (nueva ? '' : '<label>Correo<input name="email" type="email" autocomplete="username" required></label>') +
+      (rec ? '' : '<label>' + (nueva ? 'Clave nueva (mínimo 8 caracteres)' : 'Clave') + '<input name="password" type="password" minlength="' + (nueva ? 8 : 1) + '" autocomplete="' + (nueva ? 'new-password' : 'current-password') + '" required></label>') +
+      '<button class="b" style="padding:11px">' + (nueva ? 'Guardar clave' : rec ? 'Enviar enlace' : 'Entrar') + '</button><p id="lerr" style="color:var(--bad);margin:0;font-size:14px"></p>' +
+      (nueva ? '' : '<button type="button" class="enlace" id="cambia">' + (rec ? '← Volver a ingresar' : '¿Olvidaste tu clave?') + '</button>') + '</div></form>';
+    var f = document.getElementById('flogin'), cb = document.getElementById('cambia');
+    if (cb) cb.onclick = function () { login('', rec ? '' : 'recuperar'); };
+    f.onsubmit = function (e) {
+      e.preventDefault(); var btn = f.querySelector('button.b'); btn.disabled = true; var err = document.getElementById('lerr');
+      var fin = function (m) { btn.disabled = false; err.textContent = m || ''; };
+      if (rec) return sb.auth.resetPasswordForEmail(f.email.value.trim(), { redirectTo: location.origin + location.pathname }).then(function (r) { if (r.error) return fin(r.error.message); btn.textContent = 'Enlace enviado ✓'; err.style.color = 'var(--good)'; err.textContent = 'Revisa tu correo (también la carpeta de spam).'; });
+      if (nueva) return sb.auth.updateUser({ password: f.password.value }).then(function (r) { if (r.error) return fin(r.error.message); aviso('Clave guardada'); history.replaceState(null, '', location.pathname); sb.auth.getSession().then(function (s) { TOKEN = s.data.session.access_token; entrar(); }); });
+      sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value }).then(function (r) {
+        if (r.error) return fin(/invalid/i.test(r.error.message) ? 'Correo o clave incorrectos.' : r.error.message);
+        TOKEN = r.data.session.access_token; entrar();
+      });
+    };
+  }
+  function entrar() {
+    app.innerHTML = '<p class="cargando">Cargando…</p>';
+    api('yo').then(function (j) {
+      S.yo = j; if (!j.puntos.length) { app.innerHTML = '<div class="vacio">Tu cuenta aún no tiene puntos de control asignados.</div>'; pintarQuien(); return; }
+      if (!j.puntos.some(function (p) { return p.id === S.punto; })) S.punto = j.puntos[0].id;
+      pintarQuien(); marco(); cargarTodo();
+    }).catch(function () {});
+  }
+  sb.auth.onAuthStateChange(function (ev, ses) { if (ses) TOKEN = ses.access_token; if (ev === 'PASSWORD_RECOVERY') login('', 'nueva'); });
+
+  // ---------- Estructura ----------
+  function marco() {
+    var p = P(), ps = S.yo.puntos;
+    document.getElementById('titulo').innerHTML = 'Control de velocidad<small>' + esc(p.cliente || '') + ' · ' + esc(p.nombre || '') + '</small>';
+    var per = [['hoy', 'Hoy'], ['ayer', 'Ayer'], ['7d', '7 días'], ['30d', '30 días'], ['rango', 'Elegir fechas']];
+    app.innerHTML = '<div class="entra">' +
+      '<div class="ttl" style="--i:0"><div><h2>' + esc(p.nombre || 'Control de velocidad') + '</h2><p>Límite <b>' + esc(p.limite_kmh) + ' km/h</b> · cada exceso queda registrado con foto y placa · aviso inmediato desde ' + umbral() + ' km/h' + (p.reincidencia_n ? ' o al ' + p.reincidencia_n + '.er exceso del día' : '') + '</p></div></div>' +
+      '<div class="barra" style="--i:1">' + (ps.length > 1 ? '<select id="selp">' + ps.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === S.punto ? ' selected' : '') + '>' + esc(x.nombre) + '</option>'; }).join('') + '</select>' : '') +
+      '<div class="seg" id="per">' + per.map(function (x) { return '<button data-p="' + x[0] + '" aria-pressed="' + (S.per === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<span id="fechas" style="display:' + (S.per === 'rango' ? 'inline-flex' : 'none') + ';gap:6px;align-items:center"><input type="date" id="d1" value="' + esc(S.d1) + '"> a <input type="date" id="d2" value="' + esc(S.d2) + '"><button class="g" id="aplicar">Ver</button></span>' +
+      '<button class="g" id="xls">⬇ Excel</button><span class="vivo" id="vivo"></span></div>' +
+      '<div id="resumen" style="--i:2"><p class="cargando"></p></div>' +
+      '<div class="tabs" role="tablist" style="--i:3"><button role="tab" data-t="exc" aria-selected="' + (S.tab === 'exc') + '">Excesos<span class="c" id="cexc">…</span></button><button role="tab" data-t="rei" aria-selected="' + (S.tab === 'rei') + '">Reincidentes<span class="c" id="crei">…</span></button></div>' +
+      '<div id="cont" style="--i:4"></div><div class="sis" id="sis"></div></div>';
+    var sp = document.getElementById('selp'); if (sp) sp.onchange = function () { S.punto = sp.value; guardar('nws-vel-punto', S.punto); marco(); cargarTodo(); };
+    document.getElementById('per').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.per = b.dataset.p; guardar('nws-vel-per', S.per); if (S.per === 'rango') { if (!S.d1) { var h = new Date(); S.d2 = h.toLocaleDateString('sv-SE'); h.setDate(h.getDate() - 6); S.d1 = h.toLocaleDateString('sv-SE'); } } marco(); cargarTodo(); };
+    var ap = document.getElementById('aplicar'); if (ap) ap.onclick = function () { S.d1 = document.getElementById('d1').value; S.d2 = document.getElementById('d2').value; if (!S.d1 || !S.d2 || S.d2 < S.d1) return aviso('Revisa las fechas.'); cargarTodo(); };
+    document.getElementById('xls').onclick = exportar;
+    document.querySelector('.tabs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); pintarCont(); };
+  }
+
+  function cargarTodo(silencioso) {
+    var r = rango();
+    document.getElementById('vivo').innerHTML = r.vivo ? '<i></i>En vivo · actualiza cada minuto' : '';
+    var pr = api('resumen', rq()).then(function (j) { S.res = j; pintarResumen(); });
+    var pl = silencioso && (S.filas.length > 60 || Object.keys(S.sel).length) ? Promise.resolve() : cargarLista(false, silencioso);
+    return Promise.all([pr, pl]).catch(function (e) { if (!silencioso) aviso(e.message); });
+  }
+  function cargarLista(mas, silencioso) {
+    var f = S.f;
+    if (!mas && !silencioso) document.getElementById('cont').innerHTML = '<p class="cargando"></p>';
+    return api('lista', Object.assign(rq(), { patente: f.patente || undefined, carril: f.carril || undefined, min_vel: f.min || undefined, estado: f.estado || undefined, offset: mas ? S.filas.length : 0, limite: 60 })).then(function (j) {
+      S.filas = mas ? S.filas.concat(j.filas) : j.filas; S.total = j.total; if (!mas) S.sel = {}; pintarCont();
+    });
+  }
+
+  // ---------- Resumen ----------
+  function pintarResumen() {
+    var r = S.res, p = P(), cont = document.getElementById('resumen'); if (!cont) return;
+    var pct = r.pasadas ? Math.round(r.excesos * 100 / r.pasadas) : 0;
+    var mx = r.max;
+    var kp = '<div class="kpis">' +
+      '<div class="kpi"><span>Vehículos detectados</span><b>' + num(r.pasadas) + '</b><small>' + esc(rango().t) + '</small></div>' +
+      '<div class="kpi am"><span>Excesos sobre ' + esc(p.limite_kmh) + ' km/h</span><b>' + num(r.excesos) + '</b><small>' + pct + '% de los vehículos' + (r.sin_patente ? ' · ' + r.sin_patente + ' sin patente' : '') + '</small></div>' +
+      '<div class="kpi rojo"><span>' + umbral() + ' km/h o más</span><b>' + num(r.graves) + '</b><small>Casos graves</small></div>' +
+      '<div class="kpi nar"><span>Velocidad máxima</span><b>' + (mx ? mx.v + ' <small style="display:inline;font-size:14px">km/h</small>' : '—') + '</b><small>' + (mx ? esc(mx.patente || 'Sin patente') + ' · ' + fh(mx.fecha) : 'Sin excesos') + '</small></div>' +
+      '<div class="kpi"><span>Pendientes de gestión</span><b>' + num(r.pendientes) + '</b><small>' + num((r.estados['Gestionado'] || 0) + (r.estados['Justificado'] || 0) + (r.estados['Sancionado'] || 0)) + ' ya gestionados</small></div></div>';
+    var car = (r.carriles || []).map(function (c) {
+      var pc = c.pasadas ? Math.round(c.excesos * 100 / c.pasadas) : 0;
+      return '<div class="carril"><div class="n">Carril ' + c.carril + '<b>' + esc(sentido(c.carril) || '—') + '</b></div><p><b>' + num(c.excesos) + '</b> excesos de ' + num(c.pasadas) + ' vehículos (' + pc + '%)</p><div class="barra2"><i style="width:' + pc + '%"></i></div>' +
+        '<p>Promedio <b>' + esc(c.promedio) + ' km/h</b> · 85% de los vehículos pasa a <b>' + Math.round(c.p85) + ' km/h</b> o menos</p></div>';
+    }).join('') || '<p class="nota">Sin datos en el período.</p>';
+    cont.innerHTML = kp + '<div class="grid2"><div class="panel"><h3>Vehículos y excesos<small id="escala"></small></h3>' + grafico(r.por_hora || []) + '<div class="ley"><span><i style="background:#c9d6e2"></i>Vehículos</span><span><i style="background:#dc2626"></i>Excesos</span></div></div>' +
+      '<div class="panel"><h3>Por carril</h3>' + car + '</div></div>';
+    document.getElementById('cexc').textContent = num(r.excesos); document.getElementById('crei').textContent = num((r.reincidentes || []).length);
+    var s = r.sistema, sis = document.getElementById('sis');
+    if (sis) {
+      var ok = s && s.ultimo_latido && Date.now() - new Date(s.ultimo_latido) < 15 * 6e4, cam = s && s.ultima_camara && Date.now() - new Date(s.ultima_camara) < 15 * 6e4;
+      sis.innerHTML = s ? '<span class="p' + (ok ? '' : ' mal') + '"><i></i>Equipo de captura ' + (ok ? 'en línea' : 'sin señal desde ' + fh(s.ultimo_latido)) + '</span><span class="p' + (cam ? '' : ' mal') + '"><i></i>Cámara ' + (cam ? 'transmitiendo' : 'sin datos desde ' + (s.ultima_camara ? fh(s.ultima_camara) : '—')) + '</span><span>Radar con precisión ±2 km/h. Los registros no constituyen sanción automática.</span>' : '';
+    }
+  }
+  function grafico(ph) {
+    var r = rango(), dias = (r.hasta - r.desde) / 864e5 > 2;
+    var mapa = {}, claves = [];
+    var key = function (d) { var x = new Date(d); if (dias) x.setHours(0, 0, 0, 0); else x.setMinutes(0, 0, 0); return +x; };
+    for (var t = key(r.desde); t < +r.hasta; t += dias ? 864e5 : 36e5) { var k2 = key(t); if (!(k2 in mapa)) { mapa[k2] = { p: 0, e: 0 }; claves.push(k2); } }
+    ph.forEach(function (h) { var k = key(new Date(h.h + ':00:00' + offsetCL(h.h))); if (!mapa[k]) { mapa[k] = { p: 0, e: 0 }; claves.push(k); } mapa[k].p += h.pasadas; mapa[k].e += h.excesos; });
+    claves.sort(function (a, b) { return a - b; });
+    var W = 760, H = 190, pb = 22, max = Math.max(1, Math.max.apply(null, claves.map(function (k) { return mapa[k].p; })));
+    var n = claves.length || 1, bw = W / n, svg = '';
+    claves.forEach(function (k, i) {
+      var v = mapa[k], hp = (H - pb - 6) * v.p / max, he = (H - pb - 6) * v.e / max, x = i * bw + bw * 0.15, w = bw * 0.7, d = new Date(k);
+      var lab = dias ? d.getDate() + '/' + (d.getMonth() + 1) : String(d.getHours()).padStart(2, '0');
+      svg += '<g><title>' + (dias ? d.toLocaleDateString('es-CL') : lab + ':00') + ' · ' + v.p + ' vehículos · ' + v.e + ' excesos</title>' +
+        '<rect class="bx" style="animation-delay:' + (i * 18) + 'ms" x="' + x + '" y="' + (H - pb - hp) + '" width="' + w + '" height="' + hp + '" rx="3" fill="#c9d6e2"/>' +
+        '<rect class="bx" style="animation-delay:' + (i * 18 + 120) + 'ms" x="' + (x + w * 0.18) + '" y="' + (H - pb - he) + '" width="' + (w * 0.64) + '" height="' + he + '" rx="2" fill="#dc2626"/>' +
+        (n <= 31 || i % Math.ceil(n / 24) === 0 ? '<text x="' + (x + w / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#5b6b80">' + lab + '</text>' : '') + '</g>';
+    });
+    setTimeout(function () { var e = document.getElementById('escala'); if (e) e.textContent = dias ? 'por día' : 'por hora'; });
+    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Vehículos y excesos por ' + (dias ? 'día' : 'hora') + '">' + svg + '</svg>';
+  }
+  // Las horas del resumen vienen en hora de Chile («2026-11-30T09»): se les agrega su desfase para ubicarlas bien.
+  function offsetCL(h) {
+    var d = new Date(h + ':00:00Z'), a = new Date(d.toLocaleString('en-US', { timeZone: TZ })), u = new Date(d.toLocaleString('en-US', { timeZone: 'UTC' }));
+    var m = Math.round((a - u) / 6e4), s = m < 0 ? '-' : '+'; m = Math.abs(m); return s + String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+
+  // ---------- Lista de excesos y reincidentes ----------
+  function pintarCont() {
+    var c = document.getElementById('cont'); if (!c) return;
+    if (S.tab === 'rei') return pintarReinc(c);
+    var f = S.f, g = S.yo.gestor, p = P();
+    var carr = Object.keys(p.carriles || {}).sort();
+    var html = '<div class="filtros"><input type="search" id="fpat" placeholder="Patente" value="' + esc(f.patente) + '" maxlength="8">' +
+      '<select id="fcar"><option value="">Todos los carriles</option>' + carr.map(function (k) { return '<option value="' + k + '"' + (String(f.carril) === k ? ' selected' : '') + '>Carril ' + k + ' · ' + esc(sentido(k)) + '</option>'; }).join('') + '</select>' +
+      '<select id="fest"><option value="">Todos los estados</option>' + S.yo.estados.map(function (e) { return '<option' + (f.estado === e ? ' selected' : '') + '>' + esc(e) + '</option>'; }).join('') + '</select>' +
+      '<label class="chk"><input type="checkbox" id="fmin"' + (f.min ? ' checked' : '') + '> Solo ' + umbral() + ' km/h o más</label>' +
+      (f.patente || f.carril || f.estado || f.min ? '<button class="enlace" id="flim">Limpiar filtros</button>' : '') +
+      '<span class="nota" style="margin:0 0 0 auto">' + num(S.total) + ' excesos</span></div>';
+    if (!S.filas.length) html += '<div class="vacio">No hay excesos con estos filtros en el período.</div>';
+    else html += '<div class="lista">' + S.filas.map(function (e) {
+      return '<div class="ev" data-id="' + e.id + '">' + (g ? '<input type="checkbox" data-sel="' + e.id + '"' + (S.sel[e.id] ? ' checked' : '') + ' aria-label="Seleccionar">' : '<span></span>') +
+        (e.foto ? '<img class="ft" loading="lazy" src="' + esc(e.foto) + '" alt="">' : '<div class="ft"></div>') +
+        '<div class="pl"><span class="pat' + (e.patente ? '' : ' sin') + '">' + esc(e.patente || 'Sin lectura') + '</span>' + (e.placa ? '<img loading="lazy" src="' + esc(e.placa) + '" alt="Placa">' : '') + '</div>' +
+        '<div class="dt"><b>' + fh(e.fecha_evento) + '</b> · Carril ' + esc(e.carril || '—') + (sentido(e.carril) ? ' · ' + esc(sentido(e.carril)) : '') + '<br><span class="est ' + (ESTCLS[e.estado] || 'e-p') + '">' + esc(ESTCORTO[e.estado] || e.estado) + '</span>' +
+        (e.correo_enviado_en ? ' <span title="Se envió aviso por correo">✉️</span>' : '') + (e.observacion ? ' <span style="color:var(--gray)">· ' + esc(e.observacion.slice(0, 60)) + '</span>' : '') + '</div>' +
+        '<div class="vel ' + velCls(e.velocidad_kmh) + '">' + esc(e.velocidad_kmh) + '<small style="font-size:11px"> km/h</small></div></div>';
+    }).join('') + '</div>' + (S.filas.length < S.total ? '<p style="text-align:center;margin:14px 0 0"><button class="g" id="mas">Ver más (' + num(S.total - S.filas.length) + ' restantes)</button></p>' : '');
+    var nsel = Object.keys(S.sel).length;
+    if (g && nsel) html += '<div class="masivo"><b>' + nsel + ' seleccionado' + (nsel > 1 ? 's' : '') + '</b><button data-m="Gestionado">Gestionado</button><button data-m="Justificado">Justificado</button><button data-m="Sancionado">Sancionado</button><button data-m="">Quitar selección</button></div>';
+    c.innerHTML = html;
+    var t; document.getElementById('fpat').oninput = function (ev) { clearTimeout(t); t = setTimeout(function () { S.f.patente = ev.target.value.trim().toUpperCase(); cargarLista(); }, 400); };
+    document.getElementById('fcar').onchange = function (ev) { S.f.carril = ev.target.value; cargarLista(); };
+    document.getElementById('fest').onchange = function (ev) { S.f.estado = ev.target.value; cargarLista(); };
+    document.getElementById('fmin').onchange = function (ev) { S.f.min = ev.target.checked ? umbral() : ''; cargarLista(); };
+    var fl = document.getElementById('flim'); if (fl) fl.onclick = function () { S.f = { patente: '', carril: '', min: '', estado: '' }; cargarLista(); };
+    var m = document.getElementById('mas'); if (m) m.onclick = function () { m.disabled = true; m.textContent = 'Cargando…'; cargarLista(true); };
+    c.querySelectorAll('.ev').forEach(function (el) { el.onclick = function (ev) { if (ev.target.matches('input')) return; abrir(el.dataset.id); }; });
+    c.querySelectorAll('[data-sel]').forEach(function (i) { i.onchange = function () { if (i.checked) S.sel[i.dataset.sel] = 1; else delete S.sel[i.dataset.sel]; pintarCont(); }; });
+    var ms = c.querySelector('.masivo'); if (ms) ms.onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; if (!b.dataset.m) { S.sel = {}; return pintarCont(); } gestionMasiva(b.dataset.m); };
+  }
+  function pintarReinc(c) {
+    var lst = (S.res && S.res.reincidentes) || [];
+    c.innerHTML = lst.length ? '<div class="panel"><p class="nota" style="margin:0 0 8px">Patentes con 2 o más excesos en el período. Haz clic para ver todos sus excesos.</p><table><thead><tr><th>Patente</th><th>Excesos</th><th>Máxima</th><th>Último paso</th></tr></thead><tbody>' +
+      lst.map(function (r) { return '<tr class="cl" data-p="' + esc(r.patente) + '"><td><span class="pat">' + esc(r.patente) + '</span></td><td><b>' + r.n + '</b></td><td><span class="vel ' + velCls(r.max) + '" style="font-size:14px;padding:2px 8px">' + esc(r.max) + ' km/h</span></td><td>' + fh(r.ultima) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+      : '<div class="vacio">Ninguna patente repite excesos en el período.</div>';
+    c.querySelectorAll('tr.cl').forEach(function (tr) { tr.onclick = function () { S.f = { patente: tr.dataset.p, carril: '', min: '', estado: '' }; S.tab = 'exc'; document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.t === 'exc'); }); cargarLista(); }; });
+  }
+
+  // ---------- Detalle y gestión ----------
+  function abrir(id) {
+    modal.innerHTML = '<div class="velo"><div class="modal"><p class="cargando" style="padding:30px"></p></div></div>';
+    modal.querySelector('.velo').onclick = function (e) { if (e.target.classList.contains('velo')) cerrar(); };
+    api('evento', { id: id }).then(function (e) {
+      var g = S.yo.gestor, sel = e.estado !== 'Pendiente de revisión' ? e.estado : '';
+      var otros = (e.patente_30d || []).filter(function (x) { return x.id !== e.id; });
+      modal.innerHTML = '<div class="velo"><div class="modal" role="dialog" aria-modal="true" aria-label="Detalle del exceso">' +
+        '<div class="mh"><span class="vel ' + velCls(e.velocidad_kmh) + '">' + esc(e.velocidad_kmh) + ' km/h</span><h3>' + esc(e.patente || 'Patente sin lectura') + '</h3><span class="est ' + (ESTCLS[e.estado] || 'e-p') + '">' + esc(e.estado) + '</span><button class="x" aria-label="Cerrar">×</button></div>' +
+        '<div class="mb"><div>' + (e.foto ? '<a href="' + esc(e.foto) + '" target="_blank" rel="noopener"><img class="foto" src="' + esc(e.foto) + '" alt="Foto del vehículo"></a>' : '<div class="vacio">Sin foto</div>') +
+        (e.placa ? '<div style="display:flex;align-items:center;gap:10px"><img class="placa" src="' + esc(e.placa) + '" alt="Placa"><span class="nota">Placa recortada por la cámara</span></div>' : '') + '</div>' +
+        '<div><dl class="dat"><dt>Fecha y hora</dt><dd>' + new Date(e.fecha_evento).toLocaleString('es-CL', { timeZone: TZ, hour12: false }) + '</dd><dt>Velocidad</dt><dd style="color:var(--bad)">' + esc(e.velocidad_kmh) + ' km/h (+' + Math.round(e.velocidad_kmh - e.limite_kmh) + ')</dd><dt>Límite</dt><dd>' + esc(e.limite_kmh) + ' km/h</dd>' +
+        '<dt>Carril</dt><dd>' + esc(e.carril || '—') + (sentido(e.carril) ? ' · ' + esc(sentido(e.carril)) : '') + '</dd>' + (e.tipo_vehiculo && e.tipo_vehiculo !== 'Unknown' ? '<dt>Vehículo</dt><dd>' + esc(tipoES(e.tipo_vehiculo)) + '</dd>' : '') +
+        '<dt>Aviso</dt><dd>' + (e.correo_enviado_en ? 'Correo enviado ' + hora(e.correo_enviado_en) : 'Solo registro (va en el informe diario)') + '</dd></dl>' +
+        (otros.length ? '<div class="nota"><b>' + otros.length + ' exceso' + (otros.length > 1 ? 's' : '') + ' más de esta patente en 30 días</b><div class="mini">' + otros.slice(0, 12).map(function (x) { return '<span>' + fh(x.fecha_evento) + ' · ' + x.velocidad_kmh + ' km/h</span>'; }).join('') + '</div></div>' : '') +
+        (g ? '<div class="gest" style="margin-top:12px"><h4>Gestión</h4><div class="ops">' + [['Gestionado', 'g1'], ['Justificado', 'g2'], ['Sancionado', 'g3']].map(function (o) { return '<button class="' + o[1] + '" data-e="' + o[0] + '" aria-pressed="' + (sel === o[0]) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
+          '<textarea id="com" placeholder="Comentario (ej.: se habló con el conductor, se informó a la transportista)">' + esc(e.observacion || '') + '</textarea><div style="display:flex;gap:8px;justify-content:space-between"><button class="enlace" id="repend"' + (e.estado === 'Pendiente de revisión' ? ' hidden' : '') + '>Volver a pendiente</button><button class="b" id="gok">Guardar</button></div></div>' : (e.observacion ? '<p><b>Comentario:</b> ' + esc(e.observacion) + '</p>' : '')) +
+        ((e.historial || []).length ? '<div class="hist"><b>Historial</b>' + e.historial.map(function (h) { return '<div><span class="est ' + (ESTCLS[h.estado] || 'e-p') + '">' + esc(h.estado) + '</span> ' + (h.comentario ? esc(h.comentario) : '') + '<br><small>' + esc(h.autor_nombre || '') + ' · ' + new Date(h.created_at).toLocaleString('es-CL', { timeZone: TZ, hour12: false }) + '</small></div>'; }).join('') + '</div>' : '') +
+        '</div></div></div></div>';
+      modal.querySelector('.x').onclick = cerrar;
+      modal.querySelector('.velo').onclick = function (ev) { if (ev.target.classList.contains('velo')) cerrar(); };
+      if (g) {
+        modal.querySelectorAll('.ops button').forEach(function (b) { b.onclick = function () { sel = b.dataset.e; modal.querySelectorAll('.ops button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
+        document.getElementById('gok').onclick = function () { if (!sel) return aviso('Elige Gestionado, Justificado o Sancionado.'); guardarGestion([e.id], sel, document.getElementById('com').value); };
+        document.getElementById('repend').onclick = function () { guardarGestion([e.id], 'Pendiente de revisión', document.getElementById('com').value); };
+      }
+    }).catch(function (er) { cerrar(); aviso(er.message); });
+  }
+  function cerrar() { modal.innerHTML = ''; }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.innerHTML) cerrar(); });
+  function guardarGestion(ids, estado, com) {
+    return api('gestionar', { ids: ids, estado: estado, comentario: com }).then(function (j) { aviso(j.n > 1 ? j.n + ' excesos marcados como ' + estado : 'Guardado: ' + estado); cerrar(); S.sel = {}; cargarTodo(true); }).catch(function (e) { aviso(e.message); });
+  }
+  function gestionMasiva(estado) {
+    var ids = Object.keys(S.sel);
+    modal.innerHTML = '<div class="velo"><div class="modal" style="max-width:460px"><div class="mh"><h3>Marcar ' + ids.length + ' como ' + esc(estado) + '</h3><button class="x" aria-label="Cerrar">×</button></div><div style="padding:16px 18px"><textarea id="comm" style="width:100%;min-height:80px" placeholder="Comentario para todos (opcional)"></textarea><p style="text-align:right;margin:10px 0 0"><button class="b" id="mok">Guardar</button></p></div></div></div>';
+    modal.querySelector('.x').onclick = cerrar;
+    document.getElementById('mok').onclick = function () { this.disabled = true; guardarGestion(ids, estado, document.getElementById('comm').value); };
+  }
+  var TIPOS = { LargeTruck: 'Camión grande', MidTruck: 'Camión mediano', SmallTruck: 'Camión pequeño', Truck: 'Camión', DumpTruck: 'Camión tolva', OilTankTruck: 'Camión cisterna', TankCar: 'Camión cisterna', LargeBus: 'Bus', MidBus: 'Bus mediano', Bus: 'Bus', MiniBus: 'Minibús', SaloonCar: 'Automóvil', Car: 'Automóvil', SUV: 'SUV', MPV: 'Monovolumen', Pickup: 'Camioneta', PickupTruck: 'Camioneta', Van: 'Furgón', MiniVan: 'Furgón', Motorcycle: 'Moto' };
+  function tipoES(t) { return TIPOS[t] || t || ''; }
+
+  // ---------- Excel ----------
+  function exportar() {
+    var b = document.getElementById('xls'); b.disabled = true; b.textContent = 'Preparando…';
+    var listo = function () { b.disabled = false; b.textContent = '⬇ Excel'; };
+    var lib = window.XLSX ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = function () { no(new Error('No se pudo cargar el generador de Excel.')); }; document.head.appendChild(s); });
+    Promise.all([lib, api('exportar', rq())]).then(function (x) {
+      var filas = x[1].filas, X = window.XLSX, p = P(), r = rango(), res = S.res || {};
+      var hoja = filas.map(function (e) {
+        var d = new Date(e.fecha_evento);
+        return { Fecha: d.toLocaleDateString('es-CL', { timeZone: TZ }), Hora: d.toLocaleTimeString('es-CL', { timeZone: TZ, hour12: false }), Patente: e.patente || 'Sin lectura', 'Velocidad (km/h)': Number(e.velocidad_kmh), 'Límite (km/h)': Number(e.limite_kmh),
+          'Exceso (km/h)': Number(e.velocidad_kmh) - Number(e.limite_kmh), Carril: e.carril || '', Sentido: sentido(e.carril), Vehículo: tipoES(e.tipo_vehiculo === 'Unknown' ? '' : e.tipo_vehiculo), Estado: e.estado || '', Comentario: e.observacion || '',
+          'Aviso por correo': e.correo_enviado_en ? 'Sí' : 'No', Foto: e.foto ? 'Ver foto' : '' };
+      });
+      var wb = X.utils.book_new();
+      var resu = [['Control de velocidad · ' + (p.nombre || '')], ['Cliente', p.cliente || ''], ['Período', r.desde.toLocaleString('es-CL', { hour12: false }) + ' a ' + r.hasta.toLocaleString('es-CL', { hour12: false })], ['Límite', p.limite_kmh + ' km/h'], [],
+        ['Vehículos detectados', res.pasadas || 0], ['Excesos', res.excesos || 0], [umbral() + ' km/h o más', res.graves || 0], ['Excesos sin patente', res.sin_patente || 0], ['Pendientes de gestión', res.pendientes || 0],
+        ['Velocidad máxima', res.max ? res.max.v + ' km/h · ' + (res.max.patente || 'sin patente') + ' · ' + fh(res.max.fecha) : '-']]
+        .concat((res.carriles || []).map(function (c) { return ['Carril ' + c.carril + ' · ' + sentido(c.carril), c.excesos + ' excesos de ' + c.pasadas + ' · promedio ' + c.promedio + ' km/h']; }))
+        .concat([[], ['Generado por NWS · NetWatch Solutions · los links a las fotos duran 7 días']]);
+      var w0 = X.utils.aoa_to_sheet(resu); w0['!cols'] = [{ wch: 26 }, { wch: 70 }]; X.utils.book_append_sheet(wb, w0, 'Resumen');
+      var w1 = X.utils.json_to_sheet(hoja.length ? hoja : [{ Fecha: 'Sin excesos en el período' }]);
+      filas.forEach(function (e, i) { var cel = w1[X.utils.encode_cell({ r: i + 1, c: 12 })]; if (e.foto && cel) cel.l = { Target: e.foto }; });
+      w1['!cols'] = [10, 9, 11, 15, 12, 12, 7, 9, 16, 20, 36, 15, 9].map(function (n) { return { wch: n }; }); w1['!autofilter'] = { ref: w1['!ref'] };
+      X.utils.book_append_sheet(wb, w1, 'Excesos');
+      var rei = (res.reincidentes || []).map(function (q) { return { Patente: q.patente, Excesos: q.n, 'Máxima (km/h)': Number(q.max), 'Último paso': fh(q.ultima) }; });
+      var w2 = X.utils.json_to_sheet(rei.length ? rei : [{ Patente: 'Sin reincidentes' }]);
+      X.utils.book_append_sheet(wb, w2, 'Reincidentes');
+      X.writeFile(wb, 'Control velocidad ' + (p.id || '') + ' ' + new Date().toLocaleDateString('sv-SE') + '.xlsx');
+      listo();
+    }).catch(function (e) { listo(); aviso(e.message); });
+  }
+
+  // ---------- Inicio ----------
+  setInterval(function () { if (S.yo && !modal.innerHTML && rango().vivo && document.visibilityState === 'visible') cargarTodo(true); }, 60000);
+  sb.auth.getSession().then(function (r) {
+    if (/type=recovery/.test(location.hash)) return;
+    var ses = r.data.session; if (ses) { TOKEN = ses.access_token; entrar(); } else login();
+  });
+})();
+</script>
+</body>
+</html>
