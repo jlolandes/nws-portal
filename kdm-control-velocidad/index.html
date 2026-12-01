@@ -759,8 +759,9 @@ table.mini2 td{padding:7px 6px}
       api('foto', { id: id }).then(function (j) {
         if (!box.isConnected || !q('[data-r=fotobox]')) return;
         if (j.url) { q('[data-r=fotobox]').innerHTML = '<a href="' + esc(j.url) + '" target="_blank" rel="noopener"><img class="foto" src="' + esc(j.url) + '" alt="Foto completa del vehículo"></a>'; msg.textContent = 'Resolución completa (toca para ampliar).'; btn.hidden = true; return; }
-        if (j.pendiente && Date.now() - t0 < 45000) return setTimeout(paso, 2000);
-        btn.disabled = false; msg.textContent = j.error || (j.pendiente ? 'El equipo no respondió a tiempo. Intenta de nuevo en un momento.' : 'No se pudo obtener la foto.');
+        var dt = Date.now() - t0;
+        if (j.pendiente && dt < 120000) { if (dt > 12000) msg.textContent = 'El equipo de la cámara está procesando vehículos; la foto llega en unos segundos más…'; return setTimeout(paso, dt < 20000 ? 2000 : 4000); }
+        btn.disabled = false; msg.textContent = j.error || (j.pendiente ? 'El equipo de la cámara no respondió en 2 minutos. Vuelve a tocar “Ver foto completa”: si llegó después, aparece al instante.' : 'No se pudo obtener la foto.');
       }).catch(function (er) { btn.disabled = false; msg.textContent = er.message; });
     })();
   }
