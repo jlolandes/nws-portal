@@ -444,6 +444,7 @@ table.mini2 td{padding:7px 6px}
       modal.querySelector('.velo').onclick = function (ev) { if (ev.target.classList.contains('velo')) cerrar(); };
       var vf = document.getElementById('verficha'); if (vf) vf.onclick = function () { ficha(e.patente); };
       document.getElementById('fotofull').onclick = function () { fotoCompleta(e.id, this); };
+      fotoCompleta(e.id, document.getElementById('fotofull'));   // la original se carga sola; mientras, se ve la miniatura
       if (g) {
         modal.querySelectorAll('.ops button').forEach(function (b) { b.onclick = function () { sel = b.dataset.e; modal.querySelectorAll('.ops button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
         document.getElementById('gok').onclick = function () { if (!sel) return aviso('Elige Gestionado, Justificado o Sancionado.'); guardarGestion([e.id], sel, document.getElementById('com').value); };
@@ -453,7 +454,7 @@ table.mini2 td{padding:7px 6px}
   }
   // Foto completa: la original vive en el equipo local (12 meses); se pide al vuelo y llega en unos segundos.
   function fotoCompleta(id, btn) {
-    var msg = document.getElementById('fotomsg'), t0 = Date.now(); btn.disabled = true; msg.textContent = 'Pidiendo la foto al equipo de la cámara…';
+    var msg = document.getElementById('fotomsg'), t0 = Date.now(); btn.disabled = true; msg.textContent = 'Cargando la foto en resolución completa…';
     (function paso() {
       if (!document.getElementById('fotobox')) return;
       api('foto', { id: id }).then(function (j) {
