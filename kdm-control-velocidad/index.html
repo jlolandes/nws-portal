@@ -91,6 +91,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line)}tr.cl{cursor:pointer}tr.c
 .ops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 .ops button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-weight:700;font-size:13px;cursor:pointer}
 .ops button[aria-pressed=true].g1{border-color:var(--good);background:var(--good-bg);color:var(--good)}.ops button[aria-pressed=true].g2{border-color:var(--info);background:var(--info-bg);color:var(--info)}.ops button[aria-pressed=true].g3{border-color:var(--vio);background:var(--vio-bg);color:var(--vio)}
+.envsug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.envsug button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--ink2)}.envsug button:hover{border-color:var(--cyan);color:var(--cyan)}
 .gest textarea{width:100%;min-height:62px;resize:vertical;margin-bottom:8px}
 .hist{font-size:13px;margin-top:12px}.hist div{padding:6px 0;border-top:1px dashed var(--line)}.hist small{color:var(--gray)}
 .mini{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.mini span{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:2px 7px}
@@ -437,7 +438,13 @@ table.mini2 td{padding:7px 6px}
         '<dt>Aviso</dt><dd>' + (e.correo_enviado_en ? 'Correo enviado ' + hora(e.correo_enviado_en) : 'Solo registro (va en el informe diario)') + '</dd></dl>' +
         (otros.length ? '<div class="nota"><b>' + otros.length + ' exceso' + (otros.length > 1 ? 's' : '') + ' más de esta patente en 30 días</b><div class="mini">' + otros.slice(0, 12).map(function (x) { return '<span>' + fh(x.fecha_evento) + ' · ' + x.velocidad_kmh + ' km/h</span>'; }).join('') + '</div></div>' : '') +
         (g ? '<div class="gest" style="margin-top:12px"><h4>Gestión</h4><div class="ops">' + [['Gestionado', 'g1'], ['Justificado', 'g2'], ['Sancionado', 'g3']].map(function (o) { return '<button class="' + o[1] + '" data-e="' + o[0] + '" aria-pressed="' + (sel === o[0]) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
-          '<textarea id="com" placeholder="Comentario (ej.: se habló con el conductor, se informó a la transportista)">' + esc(e.observacion || '') + '</textarea><div style="display:flex;gap:8px;justify-content:space-between"><button class="enlace" id="repend"' + (e.estado === 'Pendiente de revisión' ? ' hidden' : '') + '>Volver a pendiente</button><button class="b" id="gok">Guardar</button></div></div>' : (e.observacion ? '<p><b>Comentario:</b> ' + esc(e.observacion) + '</p>' : '')) +
+          '<textarea id="com" placeholder="Comentario (ej.: se habló con el conductor, se informó a la transportista)">' + esc(e.observacion || '') + '</textarea><div style="display:flex;gap:8px;justify-content:space-between;align-items:center"><button class="enlace" style="white-space:nowrap" id="repend"' + (e.estado === 'Pendiente de revisión' ? ' hidden' : '') + '>Volver a pendiente</button><span style="display:flex;gap:8px;margin-left:auto"><button class="g" id="envabrir" title="Enviar este exceso por correo">✉ Enviar</button><button class="b" id="gok">Guardar</button></span></div>' +
+          '<div id="envbox" hidden style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><h4>Enviar este exceso por correo</h4>' +
+          '<input id="envpara" style="width:100%" placeholder="correo@transportista.cl, jefe@kdm.cl" autocomplete="email"><div id="envsug" class="envsug"></div>' +
+          '<textarea id="envmsg" style="min-height:120px"></textarea>' +
+          (e.estado === 'Pendiente de revisión' ? '<label class="chk" style="font-size:13px"><input type="checkbox" id="envmarca" checked> Marcar como Gestionado al enviar</label>' : '') +
+          '<p class="nota" style="margin:6px 0 8px">Se envía con la foto, la placa y los datos. Las respuestas llegan a tu correo y el envío queda en el historial.</p>' +
+          '<p style="text-align:right;margin:0"><button class="b" id="envok">Enviar</button></p></div></div>' : (e.observacion ? '<p><b>Comentario:</b> ' + esc(e.observacion) + '</p>' : '')) +
         ((e.historial || []).length ? '<div class="hist"><b>Historial</b>' + e.historial.map(function (h) { return '<div><span class="est ' + (ESTCLS[h.estado] || 'e-p') + '">' + esc(h.estado) + '</span> ' + (h.comentario ? esc(h.comentario) : '') + '<br><small>' + esc(h.autor_nombre || '') + ' · ' + new Date(h.created_at).toLocaleString('es-CL', { timeZone: TZ, hour12: false }) + '</small></div>'; }).join('') + '</div>' : '') +
         '</div></div></div></div>';
       modal.querySelector('.x').onclick = cerrar;
@@ -449,6 +456,7 @@ table.mini2 td{padding:7px 6px}
         modal.querySelectorAll('.ops button').forEach(function (b) { b.onclick = function () { sel = b.dataset.e; modal.querySelectorAll('.ops button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
         document.getElementById('gok').onclick = function () { if (!sel) return aviso('Elige Gestionado, Justificado o Sancionado.'); guardarGestion([e.id], sel, document.getElementById('com').value); };
         document.getElementById('repend').onclick = function () { guardarGestion([e.id], 'Pendiente de revisión', document.getElementById('com').value); };
+        document.getElementById('envabrir').onclick = function () { panelEnvio(e); };
       }
     }).catch(function (er) { cerrar(); aviso(er.message); });
   }
@@ -464,6 +472,38 @@ table.mini2 td{padding:7px 6px}
         btn.disabled = false; msg.textContent = j.error || (j.pendiente ? 'El equipo no respondió a tiempo. Intenta de nuevo en un momento.' : 'No se pudo obtener la foto.');
       }).catch(function (er) { btn.disabled = false; msg.textContent = er.message; });
     })();
+  }
+  // Envío de un exceso puntual (transportista, jefatura): mensaje sugerido + destinatarios recientes y usuarios de la plataforma.
+  var RECIENTES = 'nws-vel-env';
+  function recientes() { try { return JSON.parse(localStorage.getItem(RECIENTES) || '[]'); } catch (x) { return []; } }
+  function panelEnvio(e) {
+    var box = document.getElementById('envbox'); box.hidden = !box.hidden; if (box.hidden) return;
+    var msg = document.getElementById('envmsg'), para = document.getElementById('envpara');
+    if (!msg.value) msg.value = (document.getElementById('com').value.trim() ? document.getElementById('com').value.trim() + '\n\n' : '') +
+      'Se informa que el vehículo patente ' + (e.patente || 'sin lectura') + ' registró ' + e.velocidad_kmh + ' km/h (límite ' + e.limite_kmh + ' km/h) el ' +
+      new Date(e.fecha_evento).toLocaleString('es-CL', { timeZone: TZ, hour12: false }).slice(0, 17) + ' en ' + String(P().nombre || 'la rampa') + (e.carril ? ', carril ' + e.carril + (sentido(e.carril) ? ' (' + sentido(e.carril).toLowerCase() + ')' : '') : '') +
+      '.\nSolicitamos tomar las medidas correspondientes con el conductor e informarnos.';
+    para.focus();
+    var pinta = function (lista) {
+      var ya = para.value.toLowerCase();
+      document.getElementById('envsug').innerHTML = lista.filter(function (x) { return ya.indexOf(x.email.toLowerCase()) < 0; }).slice(0, 10).map(function (x) {
+        return '<button type="button" data-m="' + esc(x.email) + '" title="' + esc(x.email) + '">+ ' + esc(x.nombre || x.email) + '</button>'; }).join('');
+      document.querySelectorAll('#envsug button').forEach(function (b) { b.onclick = function () { para.value = (para.value.trim() ? para.value.trim().replace(/[,;]$/, '') + ', ' : '') + b.dataset.m; pinta(lista); }; });
+    };
+    var base = recientes().map(function (m) { return { email: m, nombre: m }; });
+    pinta(base);
+    api('destinatarios').then(function (d) {
+      var vistos = {}; pinta(base.concat(d.lista.filter(function (x) { return x.email !== S.yo.email; })).filter(function (x) { var k = x.email.toLowerCase(); if (vistos[k]) return false; vistos[k] = 1; return true; }));
+    }).catch(function () {});
+    document.getElementById('envok').onclick = function () {
+      var lista = para.value.split(/[,;\s]+/).filter(function (x) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(x); });
+      if (!lista.length) return aviso('Escribe al menos un correo válido.');
+      var b = this, mk = document.getElementById('envmarca'); b.disabled = true; b.textContent = 'Enviando…';
+      api('enviar_evento', { id: e.id, para: lista, mensaje: msg.value, marcar: mk ? mk.checked : false }).then(function (j) {
+        try { var r = recientes(); j.para.forEach(function (m) { r = [m].concat(r.filter(function (x) { return x !== m; })); }); localStorage.setItem(RECIENTES, JSON.stringify(r.slice(0, 12))); } catch (x) {}
+        aviso('Enviado a ' + j.para.join(', ')); cerrar(); S.sel = {}; cargarTodo(true);
+      }).catch(function (er) { b.disabled = false; b.textContent = 'Enviar'; aviso(er.message); });
+    };
   }
   function cerrar() { modal.innerHTML = ''; }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.innerHTML) cerrar(); });
