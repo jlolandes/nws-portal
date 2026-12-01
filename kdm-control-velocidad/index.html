@@ -99,6 +99,26 @@ form.login{max-width:400px;margin:40px auto;background:var(--card);border:1px so
 form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:block;font-size:13px;font-weight:600;color:var(--gray);text-align:left}form.login input{width:100%;margin-top:4px}
 .enlace{background:none;border:0;color:var(--cyan);font-weight:600;cursor:pointer;padding:0;font-size:13px}
 .nota{font-size:12.5px;color:var(--gray);margin-top:6px}
+.kpis.k6{grid-template-columns:repeat(6,minmax(0,1fr))}.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi.ve{border-top-color:var(--good)}.kpi.ve b{color:var(--good)}
+.dl{display:block;font-style:normal;font-size:11.5px;font-weight:700;margin-top:4px;color:var(--gray)}.dl.mal{color:var(--bad)}.dl.bien{color:var(--good)}
+.lnk{background:none;border:0;padding:0;color:var(--cyan);font-weight:700;cursor:pointer;font-size:12.5px}.lnk:hover{text-decoration:underline}
+.buscar{display:flex;gap:6px}.buscar input{width:170px;text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.acc{display:inline-flex;gap:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.rg{display:grid;grid-template-columns:118px 1fr 52px 34px;gap:8px;align-items:center;font-size:13px;padding:4px 0}.rg b{text-align:right}.rg small{color:var(--gray);text-align:right}
+.barra2 i.r0{background:#16a34a}.barra2 i.r1,.barra2 i.r2{background:#f59e0b}.barra2 i.r3,.barra2 i.r4{background:#ea580c}.barra2 i.r5{background:#b91c1c}
+table.mini2 td{padding:7px 6px}
+.tops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.tops.t10{grid-template-columns:repeat(5,minmax(0,1fr))}
+.top1{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--card);transition:transform .2s,box-shadow .2s}.top1:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(10,61,98,.16)}
+.top1 img,.top1 .ph{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#dfe7ee}
+.top1 .pos{position:absolute;top:8px;left:8px;background:var(--brand);color:#fff;font:800 13px Montserrat;border-radius:8px;padding:2px 8px}
+.top1 .tx{padding:8px 10px;display:grid;gap:3px}.top1 .tx .vel{justify-self:start;font-size:15px;padding:2px 8px;min-width:0}.top1 small{color:var(--gray);font-size:12px}
+.fmes{display:flex;gap:6px;align-items:flex-end;height:120px;margin:6px 0}.fm{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%}.fm small{font-size:10.5px;color:var(--gray)}
+.fb{flex:1;width:100%;position:relative}.fb i{position:absolute;bottom:0;left:15%;width:70%;background:#c9d6e2;border-radius:3px 3px 0 0}.fb i.e{left:30%;width:40%;background:#dc2626}
+.dest{display:grid;gap:6px;max-height:300px;overflow:auto}.dest .chk{align-items:flex-start}
+@media (max-width:1200px){.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}.tops,.tops.t10{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.kpis.k6,.kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}.tops,.tops.t10{grid-template-columns:repeat(2,minmax(0,1fr))}.buscar input{width:120px}.acc{width:100%}}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:21px}.mb{grid-template-columns:1fr}
 .ev{grid-template-columns:22px 92px minmax(0,1fr) auto;gap:9px}.ev .ft{width:92px;height:56px}.ev .pl{grid-column:3;grid-row:1}.ev .dt{grid-column:2/4;grid-row:2}.ev .vel{grid-row:1/3;grid-column:4;min-width:70px;font-size:16px}
@@ -126,7 +146,7 @@ form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:b
   var hora = function (d) { return new Date(d).toLocaleTimeString('es-CL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }); };
   var fecha = function (d) { return new Date(d).toLocaleDateString('es-CL', { timeZone: TZ, day: '2-digit', month: '2-digit' }); };
   var fh = function (d) { return fecha(d) + ' ' + hora(d); };
-  var S = { yo: null, punto: leer('nws-vel-punto', ''), per: leer('nws-vel-per', 'hoy'), d1: '', d2: '', tab: 'exc', f: { patente: '', carril: '', min: '', estado: '' }, filas: [], total: 0, sel: {}, res: null, cargandoMas: false };
+  var S = { yo: null, punto: leer('nws-vel-punto', ''), per: leer('nws-vel-per', 'hoy'), d1: '', d2: '', tab: leer('nws-vel-tab', 'dash'), mes: '', anio: '', f: { patente: '', carril: '', min: '', estado: '' }, filas: [], total: 0, sel: {}, res: null, cargandoMas: false };
   var ESTCLS = { 'Pendiente de revisión': 'e-p', 'Gestionado': 'e-g', 'Justificado': 'e-j', 'Sancionado': 'e-s' };
   var ESTCORTO = { 'Pendiente de revisión': 'Pendiente', 'Gestionado': 'Gestionado', 'Justificado': 'Justificado', 'Sancionado': 'Sancionado' };
 
@@ -141,14 +161,18 @@ form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:b
   var velCls = function (v) { v = Number(v); var l = Number(P().limite_kmh || 15); return v >= umbral() ? 'v3' : v >= l + 10 ? 'v2' : 'v1'; };
 
   // ---------- Período ----------
+  var MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   function rango() {
     var ahora = new Date(), ini = new Date(); ini.setHours(0, 0, 0, 0);
+    var fin = function (d) { return d > ahora ? ahora : d; };
     if (S.per === 'hoy') return { desde: ini, hasta: ahora, vivo: true, t: 'Hoy' };
     if (S.per === 'ayer') { var a = new Date(ini); a.setDate(a.getDate() - 1); return { desde: a, hasta: ini, t: 'Ayer' }; }
     if (S.per === '7d') { var b = new Date(ini); b.setDate(b.getDate() - 6); return { desde: b, hasta: ahora, vivo: true, t: 'Últimos 7 días' }; }
     if (S.per === '30d') { var c = new Date(ini); c.setDate(c.getDate() - 29); return { desde: c, hasta: ahora, vivo: true, t: 'Últimos 30 días' }; }
+    if (S.per === 'mes') { var m = (S.mes || ahora.toISOString().slice(0, 7)).split('-'), m1 = new Date(+m[0], +m[1] - 1, 1), m2 = new Date(+m[0], +m[1], 1); return { desde: m1, hasta: fin(m2), vivo: m2 > ahora, t: MESES[m1.getMonth()] + ' ' + m1.getFullYear() }; }
+    if (S.per === 'anio') { var y = +(S.anio || ahora.getFullYear()), y1 = new Date(y, 0, 1), y2 = new Date(y + 1, 0, 1); return { desde: y1, hasta: fin(y2), vivo: y2 > ahora, t: 'Año ' + y }; }
     var d1 = S.d1 ? new Date(S.d1 + 'T00:00:00') : ini, d2 = S.d2 ? new Date(S.d2 + 'T00:00:00') : ini; d2.setDate(d2.getDate() + 1);
-    return { desde: d1, hasta: d2 > ahora ? ahora : d2, vivo: d2 > ahora, t: 'Del ' + d1.toLocaleDateString('es-CL') + ' al ' + new Date(d2 - 1).toLocaleDateString('es-CL') };
+    return { desde: d1, hasta: fin(d2), vivo: d2 > ahora, t: 'Del ' + d1.toLocaleDateString('es-CL') + ' al ' + new Date(d2 - 1).toLocaleDateString('es-CL') };
   }
   var rq = function () { var r = rango(); return { desde: r.desde.toISOString(), hasta: r.hasta.toISOString() }; };
 
@@ -191,96 +215,179 @@ form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:b
   sb.auth.onAuthStateChange(function (ev, ses) { if (ses) TOKEN = ses.access_token; if (ev === 'PASSWORD_RECOVERY') login('', 'nueva'); });
 
   // ---------- Estructura ----------
+  var TABS = [['dash', 'Dashboard'], ['exc', 'Excesos'], ['rank', 'Ranking'], ['rei', 'Reincidentes']];
+  function opcionesMes() {
+    var ini = new Date(P().created_at || Date.now()), h = new Date(), out = [];
+    for (var d = new Date(h.getFullYear(), h.getMonth(), 1); d >= new Date(ini.getFullYear(), ini.getMonth(), 1); d.setMonth(d.getMonth() - 1)) out.push([d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), MESES[d.getMonth()] + ' ' + d.getFullYear()]);
+    return out;
+  }
+  function opcionesAnio() { var ini = new Date(P().created_at || Date.now()).getFullYear(), out = []; for (var y = new Date().getFullYear(); y >= ini; y--) out.push(y); return out; }
   function marco() {
     var p = P(), ps = S.yo.puntos;
     document.getElementById('titulo').innerHTML = 'Control de velocidad<small>' + esc(p.cliente || '') + ' · ' + esc(p.nombre || '') + '</small>';
-    var per = [['hoy', 'Hoy'], ['ayer', 'Ayer'], ['7d', '7 días'], ['30d', '30 días'], ['rango', 'Elegir fechas']];
+    var per = [['hoy', 'Hoy'], ['ayer', 'Ayer'], ['7d', '7 días'], ['30d', '30 días'], ['mes', 'Mes'], ['anio', 'Año'], ['rango', 'Fechas']];
+    if (!S.mes) S.mes = new Date().toISOString().slice(0, 7); if (!S.anio) S.anio = String(new Date().getFullYear());
     app.innerHTML = '<div class="entra">' +
-      '<div class="ttl" style="--i:0"><div><h2>' + esc(p.nombre || 'Control de velocidad') + '</h2><p>Límite <b>' + esc(p.limite_kmh) + ' km/h</b> · cada exceso queda registrado con foto y placa · aviso inmediato desde ' + umbral() + ' km/h' + (p.reincidencia_n ? ' o al ' + p.reincidencia_n + '.er exceso del día' : '') + '</p></div></div>' +
+      '<div class="ttl" style="--i:0"><div><h2>' + esc(p.nombre || 'Control de velocidad') + '</h2><p>Límite <b>' + esc(p.limite_kmh) + ' km/h</b> · cada exceso queda registrado con foto y placa</p></div>' +
+      '<form class="buscar" id="fbus"><input type="search" id="bpat" placeholder="Buscar patente…" maxlength="8" aria-label="Buscar patente"><button class="b">Ver ficha</button></form></div>' +
       '<div class="barra" style="--i:1">' + (ps.length > 1 ? '<select id="selp">' + ps.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === S.punto ? ' selected' : '') + '>' + esc(x.nombre) + '</option>'; }).join('') + '</select>' : '') +
       '<div class="seg" id="per">' + per.map(function (x) { return '<button data-p="' + x[0] + '" aria-pressed="' + (S.per === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      '<span id="fechas" style="display:' + (S.per === 'rango' ? 'inline-flex' : 'none') + ';gap:6px;align-items:center"><input type="date" id="d1" value="' + esc(S.d1) + '"> a <input type="date" id="d2" value="' + esc(S.d2) + '"><button class="g" id="aplicar">Ver</button></span>' +
-      '<button class="g" id="xls">⬇ Excel</button><span class="vivo" id="vivo"></span></div>' +
-      '<div id="resumen" style="--i:2"><p class="cargando"></p></div>' +
-      '<div class="tabs" role="tablist" style="--i:3"><button role="tab" data-t="exc" aria-selected="' + (S.tab === 'exc') + '">Excesos<span class="c" id="cexc">…</span></button><button role="tab" data-t="rei" aria-selected="' + (S.tab === 'rei') + '">Reincidentes<span class="c" id="crei">…</span></button></div>' +
-      '<div id="cont" style="--i:4"></div><div class="sis" id="sis"></div></div>';
+      (S.per === 'mes' ? '<select id="selmes">' + opcionesMes().map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === S.mes ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' : '') +
+      (S.per === 'anio' ? '<select id="selanio">' + opcionesAnio().map(function (y) { return '<option' + (String(y) === String(S.anio) ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select>' : '') +
+      (S.per === 'rango' ? '<span style="display:inline-flex;gap:6px;align-items:center"><input type="date" id="d1" value="' + esc(S.d1) + '"> a <input type="date" id="d2" value="' + esc(S.d2) + '"><button class="g" id="aplicar">Ver</button></span>' : '') +
+      '<span class="acc"><button class="g" id="bpdf" title="Informe del período en PDF">⬇ PDF</button><button class="g" id="bxls" title="Detalle del período en Excel">⬇ Excel</button><button class="g" id="bmail" title="Enviar el informe por correo">✉ Enviar</button></span>' +
+      '<span class="vivo" id="vivo"></span></div>' +
+      '<div class="tabs" role="tablist" style="--i:2">' + TABS.map(function (t) { return '<button role="tab" data-t="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' + t[1] + '<span class="c" id="c-' + t[0] + '"></span></button>'; }).join('') + '</div>' +
+      '<div id="cont" style="--i:3"><p class="cargando"></p></div><div class="sis" id="sis"></div></div>';
     var sp = document.getElementById('selp'); if (sp) sp.onchange = function () { S.punto = sp.value; guardar('nws-vel-punto', S.punto); marco(); cargarTodo(); };
-    document.getElementById('per').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.per = b.dataset.p; guardar('nws-vel-per', S.per); if (S.per === 'rango') { if (!S.d1) { var h = new Date(); S.d2 = h.toLocaleDateString('sv-SE'); h.setDate(h.getDate() - 6); S.d1 = h.toLocaleDateString('sv-SE'); } } marco(); cargarTodo(); };
+    document.getElementById('per').onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return; S.per = b.dataset.p; guardar('nws-vel-per', S.per);
+      if (S.per === 'rango' && !S.d1) { var h = new Date(); S.d2 = h.toLocaleDateString('sv-SE'); h.setDate(h.getDate() - 6); S.d1 = h.toLocaleDateString('sv-SE'); }
+      marco(); cargarTodo();
+    };
+    var sm = document.getElementById('selmes'); if (sm) sm.onchange = function () { S.mes = sm.value; cargarTodo(); };
+    var sa = document.getElementById('selanio'); if (sa) sa.onchange = function () { S.anio = sa.value; cargarTodo(); };
     var ap = document.getElementById('aplicar'); if (ap) ap.onclick = function () { S.d1 = document.getElementById('d1').value; S.d2 = document.getElementById('d2').value; if (!S.d1 || !S.d2 || S.d2 < S.d1) return aviso('Revisa las fechas.'); cargarTodo(); };
-    document.getElementById('xls').onclick = exportar;
-    document.querySelector('.tabs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); pintarCont(); };
+    document.getElementById('bpdf').onclick = function () { descargar('pdf', this); };
+    document.getElementById('bxls').onclick = function () { descargar('xlsx', this); };
+    document.getElementById('bmail').onclick = enviarCorreo;
+    document.getElementById('fbus').onsubmit = function (e) { e.preventDefault(); var v = document.getElementById('bpat').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v.length < 4) return aviso('Escribe la patente completa.'); ficha(v); };
+    document.querySelector('.tabs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t; guardar('nws-vel-tab', S.tab); document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); pintarCont(); };
   }
 
   function cargarTodo(silencioso) {
     var r = rango();
-    document.getElementById('vivo').innerHTML = r.vivo ? '<i></i>En vivo · actualiza cada minuto' : '';
-    var pr = api('resumen', rq()).then(function (j) { S.res = j; pintarResumen(); });
-    var pl = silencioso && (S.filas.length > 60 || Object.keys(S.sel).length) ? Promise.resolve() : cargarLista(false, silencioso);
-    return Promise.all([pr, pl]).catch(function (e) { if (!silencioso) aviso(e.message); });
+    var v = document.getElementById('vivo'); if (v) v.innerHTML = r.vivo ? '<i></i>En vivo' : '';
+    if (!silencioso) document.getElementById('cont').innerHTML = '<p class="cargando"></p>';
+    var pr = api('resumen', rq()).then(function (j) { S.res = j; pintarContadores(); pintarSistema(); if (S.tab !== 'exc') pintarCont(); });
+    var pl = silencioso && (S.filas.length > 60 || Object.keys(S.sel).length) ? Promise.resolve() : cargarLista(false, true);
+    return Promise.all([pr, pl]).then(function () { if (S.tab === 'exc') pintarCont(); }).catch(function (e) { if (!silencioso) aviso(e.message); });
   }
-  function cargarLista(mas, silencioso) {
+  function cargarLista(mas, sinPintar) {
     var f = S.f;
-    if (!mas && !silencioso) document.getElementById('cont').innerHTML = '<p class="cargando"></p>';
+    if (!mas && !sinPintar && S.tab === 'exc') document.getElementById('cont').innerHTML = '<p class="cargando"></p>';
     return api('lista', Object.assign(rq(), { patente: f.patente || undefined, carril: f.carril || undefined, min_vel: f.min || undefined, estado: f.estado || undefined, offset: mas ? S.filas.length : 0, limite: 60 })).then(function (j) {
-      S.filas = mas ? S.filas.concat(j.filas) : j.filas; S.total = j.total; if (!mas) S.sel = {}; pintarCont();
+      S.filas = mas ? S.filas.concat(j.filas) : j.filas; S.total = j.total; if (!mas) S.sel = {}; if (!sinPintar && S.tab === 'exc') pintarCont();
     });
   }
+  function pintarContadores() {
+    var r = S.res; if (!r) return;
+    var set = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
+    set('c-exc', num(r.excesos)); set('c-rei', num((r.reincidentes || []).length)); set('c-rank', (r.top_velocidad || []).length ? 'Top ' + r.top_velocidad.length : '');
+  }
+  function pintarSistema() {
+    var s = S.res && S.res.sistema, sis = document.getElementById('sis'); if (!sis) return;
+    var ok = s && s.ultimo_latido && Date.now() - new Date(s.ultimo_latido) < 15 * 6e4, cam = s && s.ultima_camara && Date.now() - new Date(s.ultima_camara) < 15 * 6e4;
+    sis.innerHTML = s ? '<span class="p' + (ok ? '' : ' mal') + '"><i></i>Equipo de captura ' + (ok ? 'en línea' : 'sin señal desde ' + fh(s.ultimo_latido)) + '</span><span class="p' + (cam ? '' : ' mal') + '"><i></i>Cámara ' + (cam ? 'transmitiendo' : 'sin datos') + '</span><span>Radar con precisión ±2 km/h. Los registros no constituyen sanción automática.</span>' : '';
+  }
 
-  // ---------- Resumen ----------
-  function pintarResumen() {
-    var r = S.res, p = P(), cont = document.getElementById('resumen'); if (!cont) return;
-    var pct = r.pasadas ? Math.round(r.excesos * 100 / r.pasadas) : 0;
-    var mx = r.max;
-    var kp = '<div class="kpis">' +
-      '<div class="kpi"><span>Vehículos detectados</span><b>' + num(r.pasadas) + '</b><small>' + esc(rango().t) + '</small></div>' +
-      '<div class="kpi am"><span>Excesos sobre ' + esc(p.limite_kmh) + ' km/h</span><b>' + num(r.excesos) + '</b><small>' + pct + '% de los vehículos' + (r.sin_patente ? ' · ' + r.sin_patente + ' sin patente' : '') + '</small></div>' +
-      '<div class="kpi rojo"><span>' + umbral() + ' km/h o más</span><b>' + num(r.graves) + '</b><small>Casos graves</small></div>' +
-      '<div class="kpi nar"><span>Velocidad máxima</span><b>' + (mx ? mx.v + ' <small style="display:inline;font-size:14px">km/h</small>' : '—') + '</b><small>' + (mx ? esc(mx.patente || 'Sin patente') + ' · ' + fh(mx.fecha) : 'Sin excesos') + '</small></div>' +
-      '<div class="kpi"><span>Pendientes de gestión</span><b>' + num(r.pendientes) + '</b><small>' + num((r.estados['Gestionado'] || 0) + (r.estados['Justificado'] || 0) + (r.estados['Sancionado'] || 0)) + ' ya gestionados</small></div></div>';
-    var car = (r.carriles || []).map(function (c) {
-      var pc = c.pasadas ? Math.round(c.excesos * 100 / c.pasadas) : 0;
-      return '<div class="carril"><div class="n">Carril ' + c.carril + '<b>' + esc(sentido(c.carril) || '—') + '</b></div><p><b>' + num(c.excesos) + '</b> excesos de ' + num(c.pasadas) + ' vehículos (' + pc + '%)</p><div class="barra2"><i style="width:' + pc + '%"></i></div>' +
-        '<p>Promedio <b>' + esc(c.promedio) + ' km/h</b> · 85% de los vehículos pasa a <b>' + Math.round(c.p85) + ' km/h</b> o menos</p></div>';
+  // ---------- Dashboard ----------
+  function delta(a, b, malo) {
+    if (b == null || !b) return '';
+    var v = Math.round((a - b) * 100 / b); if (!v) return '<em class="dl">= período anterior</em>';
+    var mal = malo === false ? v < 0 : v > 0;
+    return '<em class="dl ' + (mal ? 'mal' : 'bien') + '">' + (v > 0 ? '▲ +' : '▼ ') + v + '% vs período anterior</em>';
+  }
+  function pintarDash(c) {
+    var r = S.res, p = P(), u = umbral(), a = r.anterior || {};
+    var pct = function (x, y) { return y ? Math.round(x * 100 / y) : 0; };
+    var cum = 100 - pct(r.excesos, r.pasadas), cumA = a.pasadas ? 100 - pct(a.excesos, a.pasadas) : null, mx = r.max;
+    var kp = '<div class="kpis k6">' +
+      '<div class="kpi"><span>Vehículos detectados</span><b>' + num(r.pasadas) + '</b><small>' + esc(rango().t) + '</small>' + delta(r.pasadas, a.pasadas, false) + '</div>' +
+      '<div class="kpi am"><span>Excesos sobre ' + esc(p.limite_kmh) + ' km/h</span><b>' + num(r.excesos) + '</b><small>' + pct(r.excesos, r.pasadas) + '% de los vehículos</small>' + delta(r.excesos, a.excesos) + '</div>' +
+      '<div class="kpi rojo"><span>' + u + ' km/h o más</span><b>' + num(r.graves) + '</b><small>Casos graves</small>' + delta(r.graves, a.graves) + '</div>' +
+      '<div class="kpi nar"><span>Velocidad máxima</span><b>' + (mx ? mx.v + '<small style="display:inline;font-size:14px"> km/h</small>' : '—') + '</b><small>' + (mx ? '<button class="lnk" data-pat="' + esc(mx.patente || '') + '">' + esc(mx.patente || 'Sin patente') + '</button> · ' + fh(mx.fecha) : 'Sin excesos') + '</small></div>' +
+      '<div class="kpi ' + (cum >= 85 ? 've' : 'am') + '"><span>Cumplimiento</span><b>' + cum + '%</b><small>dentro del límite · meta 85%</small>' + (cumA != null ? '<em class="dl ' + (cum >= cumA ? 'bien' : 'mal') + '">Período anterior: ' + cumA + '%</em>' : '') + '</div>' +
+      '<div class="kpi"><span>Pendientes de gestión</span><b>' + num(r.pendientes) + '</b><small>' + num(r.excesos - r.pendientes) + ' ya gestionados</small></div></div>';
+    var car = (r.carriles || []).map(function (cc) {
+      var pc = pct(cc.excesos, cc.pasadas);
+      return '<div class="carril"><div class="n">Carril ' + cc.carril + '<b>' + esc(sentido(cc.carril) || '—') + '</b></div><p><b>' + num(cc.excesos) + '</b> excesos de ' + num(cc.pasadas) + ' vehículos (' + pc + '%)</p><div class="barra2"><i style="width:' + pc + '%"></i></div>' +
+        '<p>Promedio <b>' + esc(cc.promedio) + ' km/h</b> · el 85% pasa a <b>' + Math.round(cc.p85) + ' km/h</b> o menos</p></div>';
     }).join('') || '<p class="nota">Sin datos en el período.</p>';
-    cont.innerHTML = kp + '<div class="grid2"><div class="panel"><h3>Vehículos y excesos<small id="escala"></small></h3>' + grafico(r.por_hora || []) + '<div class="ley"><span><i style="background:#c9d6e2"></i>Vehículos</span><span><i style="background:#dc2626"></i>Excesos</span></div></div>' +
-      '<div class="panel"><h3>Por carril</h3>' + car + '</div></div>';
-    document.getElementById('cexc').textContent = num(r.excesos); document.getElementById('crei').textContent = num((r.reincidentes || []).length);
-    var s = r.sistema, sis = document.getElementById('sis');
-    if (sis) {
-      var ok = s && s.ultimo_latido && Date.now() - new Date(s.ultimo_latido) < 15 * 6e4, cam = s && s.ultima_camara && Date.now() - new Date(s.ultima_camara) < 15 * 6e4;
-      sis.innerHTML = s ? '<span class="p' + (ok ? '' : ' mal') + '"><i></i>Equipo de captura ' + (ok ? 'en línea' : 'sin señal desde ' + fh(s.ultimo_latido)) + '</span><span class="p' + (cam ? '' : ' mal') + '"><i></i>Cámara ' + (cam ? 'transmitiendo' : 'sin datos desde ' + (s.ultima_camara ? fh(s.ultima_camara) : '—')) + '</span><span>Radar con precisión ±2 km/h. Los registros no constituyen sanción automática.</span>' : '';
+    var tot = (r.rangos || []).reduce(function (s, x) { return s + x.n; }, 0) || 1;
+    var rg = (r.rangos || []).map(function (x) { var w = Math.round(x.n * 100 / tot); return '<div class="rg"><span' + (x.o === 5 ? ' style="color:var(--bad);font-weight:700"' : '') + '>' + esc(x.r) + '</span><div class="barra2"><i class="r' + x.o + '" style="width:' + Math.max(w, 1) + '%"></i></div><b>' + num(x.n) + '</b><small>' + w + '%</small></div>'; }).join('');
+    var top5 = (r.top_velocidad || []).slice(0, 5).map(fichaTop).join('') || '<p class="nota">Sin excesos en el período.</p>';
+    var rei5 = (r.reincidentes || []).slice(0, 6).map(function (x) { return '<tr class="cl" data-pat="' + esc(x.patente) + '"><td><span class="pat">' + esc(x.patente) + '</span></td><td><b>' + x.n + '</b> excesos</td><td><span class="vel ' + velCls(x.max) + '" style="font-size:13px;padding:2px 8px">' + esc(x.max) + ' km/h</span></td></tr>'; }).join('');
+    c.innerHTML = kp +
+      '<div class="grid2"><div class="panel"><h3>Tendencia<small id="escala"></small></h3>' + tendencia() + '<div class="ley"><span><i style="background:#c9d6e2"></i>Vehículos</span><span><i style="background:#dc2626"></i>Excesos</span></div></div>' +
+      '<div class="panel"><h3>Por carril</h3>' + car + '</div></div>' +
+      '<div class="grid3"><div class="panel"><h3>Distribución de velocidades</h3>' + rg + '</div>' +
+      '<div class="panel"><h3>Horas críticas<small>excesos según hora del día</small></h3>' + horas() + '</div>' +
+      '<div class="panel"><h3>Reincidentes<button class="lnk" style="margin-left:auto" data-tab="rei">ver todos</button></h3>' + (rei5 ? '<table class="mini2"><tbody>' + rei5 + '</tbody></table>' : '<p class="nota">Ninguna patente repite excesos.</p>') + '</div></div>' +
+      '<div class="panel"><h3>Velocidades más altas<button class="lnk" style="margin-left:auto" data-tab="rank">ver ranking completo</button></h3><div class="tops">' + top5 + '</div></div>';
+    enlazar(c);
+  }
+  function fichaTop(t, i) {
+    return '<div class="top1" data-id="' + esc(t.id) + '">' + (t.foto ? '<img loading="lazy" src="' + esc(t.foto) + '" alt="">' : '<div class="ph"></div>') + '<span class="pos">' + (i + 1) + '</span>' +
+      '<div class="tx"><span class="vel ' + velCls(t.v) + '">' + esc(t.v) + ' km/h</span><b class="pat">' + esc(t.patente || 'Sin lectura') + '</b><small>' + fh(t.fecha) + ' · ' + esc(sentido(t.carril) || 'Carril ' + (t.carril || '—')) + '</small></div></div>';
+  }
+  function enlazar(c) {
+    c.querySelectorAll('[data-pat]').forEach(function (el) { el.onclick = function (e) { e.stopPropagation(); if (el.dataset.pat) ficha(el.dataset.pat); }; });
+    c.querySelectorAll('[data-tab]').forEach(function (el) { el.onclick = function () { S.tab = el.dataset.tab; document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.t === S.tab); }); pintarCont(); }; });
+    c.querySelectorAll('.top1').forEach(function (el) { el.onclick = function () { abrir(el.dataset.id); }; });
+  }
+  function serieTendencia() {
+    var r = S.res, ran = rango(), dias = (ran.hasta - ran.desde) / 864e5;
+    if (dias <= 3 && (r.por_hora || []).length) {
+      var mh = {}; (r.por_hora || []).forEach(function (h) { mh[h.h] = h; });
+      var out = [], d = new Date(ran.desde); d.setMinutes(0, 0, 0);
+      for (; d < ran.hasta; d.setHours(d.getHours() + 1)) { var k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0'); var v = mh[k] || {}; out.push({ l: String(d.getHours()).padStart(2, '0'), t: d.toLocaleDateString('es-CL') + ' ' + String(d.getHours()).padStart(2, '0') + ':00', p: v.pasadas || 0, e: v.excesos || 0 }); }
+      return { s: out, u: 'por hora' };
     }
+    var md = {}; (r.por_dia || []).forEach(function (x) { md[x.d] = x; });
+    if (dias > 62) {
+      var mm = {}; (r.por_dia || []).forEach(function (x) { var k = x.d.slice(0, 7); mm[k] = mm[k] || { p: 0, e: 0 }; mm[k].p += x.pasadas; mm[k].e += x.excesos; });
+      var o2 = [], dd = new Date(ran.desde.getFullYear(), ran.desde.getMonth(), 1);
+      for (; dd < ran.hasta; dd.setMonth(dd.getMonth() + 1)) { var km = dd.getFullYear() + '-' + String(dd.getMonth() + 1).padStart(2, '0'), vm = mm[km] || { p: 0, e: 0 }; o2.push({ l: MESES[dd.getMonth()].slice(0, 3), t: MESES[dd.getMonth()] + ' ' + dd.getFullYear(), p: vm.p, e: vm.e }); }
+      return { s: o2, u: 'por mes' };
+    }
+    var o = [], d2 = new Date(ran.desde);
+    for (; d2 < ran.hasta; d2.setDate(d2.getDate() + 1)) { var kd = d2.toLocaleDateString('sv-SE'), vd = md[kd] || {}; o.push({ l: d2.getDate() + '/' + (d2.getMonth() + 1), t: d2.toLocaleDateString('es-CL'), p: vd.pasadas || 0, e: vd.excesos || 0 }); }
+    return { s: o, u: 'por día' };
   }
-  function grafico(ph) {
-    var r = rango(), dias = (r.hasta - r.desde) / 864e5 > 2;
-    var mapa = {}, claves = [];
-    var key = function (d) { var x = new Date(d); if (dias) x.setHours(0, 0, 0, 0); else x.setMinutes(0, 0, 0); return +x; };
-    for (var t = key(r.desde); t < +r.hasta; t += dias ? 864e5 : 36e5) { var k2 = key(t); if (!(k2 in mapa)) { mapa[k2] = { p: 0, e: 0 }; claves.push(k2); } }
-    ph.forEach(function (h) { var k = key(new Date(h.h + ':00:00' + offsetCL(h.h))); if (!mapa[k]) { mapa[k] = { p: 0, e: 0 }; claves.push(k); } mapa[k].p += h.pasadas; mapa[k].e += h.excesos; });
-    claves.sort(function (a, b) { return a - b; });
-    var W = 760, H = 190, pb = 22, max = Math.max(1, Math.max.apply(null, claves.map(function (k) { return mapa[k].p; })));
-    var n = claves.length || 1, bw = W / n, svg = '';
-    claves.forEach(function (k, i) {
-      var v = mapa[k], hp = (H - pb - 6) * v.p / max, he = (H - pb - 6) * v.e / max, x = i * bw + bw * 0.15, w = bw * 0.7, d = new Date(k);
-      var lab = dias ? d.getDate() + '/' + (d.getMonth() + 1) : String(d.getHours()).padStart(2, '0');
-      svg += '<g><title>' + (dias ? d.toLocaleDateString('es-CL') : lab + ':00') + ' · ' + v.p + ' vehículos · ' + v.e + ' excesos</title>' +
-        '<rect class="bx" style="animation-delay:' + (i * 18) + 'ms" x="' + x + '" y="' + (H - pb - hp) + '" width="' + w + '" height="' + hp + '" rx="3" fill="#c9d6e2"/>' +
-        '<rect class="bx" style="animation-delay:' + (i * 18 + 120) + 'ms" x="' + (x + w * 0.18) + '" y="' + (H - pb - he) + '" width="' + (w * 0.64) + '" height="' + he + '" rx="2" fill="#dc2626"/>' +
-        (n <= 31 || i % Math.ceil(n / 24) === 0 ? '<text x="' + (x + w / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#5b6b80">' + lab + '</text>' : '') + '</g>';
+  function tendencia() {
+    var st = serieTendencia(), serie = st.s;
+    setTimeout(function () { var e = document.getElementById('escala'); if (e) e.textContent = st.u; });
+    if (!serie.length) return '<p class="nota">Sin datos.</p>';
+    var W = 760, H = 200, pb = 22, max = Math.max(1, Math.max.apply(null, serie.map(function (x) { return x.p; }))), n = serie.length, bw = W / n, svg = '';
+    serie.forEach(function (v, i) {
+      var hp = (H - pb - 6) * v.p / max, he = (H - pb - 6) * v.e / max, x = i * bw + bw * 0.15, w = bw * 0.7;
+      svg += '<g><title>' + esc(v.t) + ' · ' + num(v.p) + ' vehículos · ' + num(v.e) + ' excesos</title><rect class="bx" style="animation-delay:' + (i * 15) + 'ms" x="' + x + '" y="' + (H - pb - hp) + '" width="' + w + '" height="' + hp + '" rx="3" fill="#c9d6e2"/>' +
+        '<rect class="bx" style="animation-delay:' + (i * 15 + 120) + 'ms" x="' + (x + w * 0.18) + '" y="' + (H - pb - he) + '" width="' + (w * 0.64) + '" height="' + he + '" rx="2" fill="#dc2626"/>' +
+        (n <= 31 || i % Math.ceil(n / 24) === 0 ? '<text x="' + (x + w / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#5b6b80">' + esc(v.l) + '</text>' : '') + '</g>';
     });
-    setTimeout(function () { var e = document.getElementById('escala'); if (e) e.textContent = dias ? 'por día' : 'por hora'; });
-    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Vehículos y excesos por ' + (dias ? 'día' : 'hora') + '">' + svg + '</svg>';
+    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Tendencia de vehículos y excesos">' + svg + '</svg>';
   }
-  // Las horas del resumen vienen en hora de Chile («2026-11-30T09»): se les agrega su desfase para ubicarlas bien.
-  function offsetCL(h) {
-    var d = new Date(h + ':00:00Z'), a = new Date(d.toLocaleString('en-US', { timeZone: TZ })), u = new Date(d.toLocaleString('en-US', { timeZone: 'UTC' }));
-    var m = Math.round((a - u) / 6e4), s = m < 0 ? '-' : '+'; m = Math.abs(m); return s + String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  function horas() {
+    var hd = []; for (var h = 0; h < 24; h++) hd.push(((S.res.hora_dia || []).find(function (x) { return x.h === h; })) || { h: h, excesos: 0, pasadas: 0 });
+    var mx = Math.max(1, Math.max.apply(null, hd.map(function (x) { return x.excesos; }))), W = 360, H = 150, bw = W / 24, svg = '';
+    var pico = hd.reduce(function (a, b) { return b.excesos > a.excesos ? b : a; }, hd[0]);
+    hd.forEach(function (x, i) { var hh = (H - 22) * x.excesos / mx; svg += '<g><title>' + String(x.h).padStart(2, '0') + ':00 · ' + num(x.excesos) + ' excesos de ' + num(x.pasadas) + '</title><rect class="bx" x="' + (i * bw + 1.5) + '" y="' + (H - 18 - hh) + '" width="' + (bw - 3) + '" height="' + hh + '" rx="2" fill="' + (x === pico && x.excesos ? '#b91c1c' : '#f59e0b') + '"/>' + (i % 3 === 0 ? '<text x="' + (i * bw + bw / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10" fill="#5b6b80">' + String(i).padStart(2, '0') + '</text>' : '') + '</g>'; });
+    return '<svg class="chart" style="height:150px" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' + svg + '</svg>' + (pico.excesos ? '<p class="nota" style="margin:4px 0 0">Más excesos entre las <b>' + String(pico.h).padStart(2, '0') + ':00 y las ' + String(pico.h + 1).padStart(2, '0') + ':00</b> (' + num(pico.excesos) + ')</p>' : '');
   }
 
-  // ---------- Lista de excesos y reincidentes ----------
+  // ---------- Pestañas ----------
   function pintarCont() {
     var c = document.getElementById('cont'); if (!c) return;
+    if (S.tab !== 'exc' && !S.res) { c.innerHTML = '<p class="cargando"></p>'; return; }
+    if (S.tab === 'dash') return pintarDash(c);
+    if (S.tab === 'rank') return pintarRank(c);
     if (S.tab === 'rei') return pintarReinc(c);
+    pintarExc(c);
+  }
+  function pintarRank(c) {
+    var t = S.res.top_velocidad || [];
+    c.innerHTML = t.length ? '<div class="panel"><h3>10 velocidades más altas del período<small>' + esc(rango().t) + '</small></h3><div class="tops t10">' + t.map(fichaTop).join('') + '</div></div>' : '<div class="vacio">Sin excesos en el período.</div>';
+    enlazar(c);
+  }
+  function pintarReinc(c) {
+    var lst = (S.res && S.res.reincidentes) || [];
+    c.innerHTML = lst.length ? '<div class="panel"><p class="nota" style="margin:0 0 8px">Patentes con 2 o más excesos en el período, ordenadas por cantidad. Haz clic en una para ver su ficha.</p><table><thead><tr><th>#</th><th>Patente</th><th>Excesos</th><th>Máxima</th><th>Promedio</th><th>Último paso</th></tr></thead><tbody>' +
+      lst.map(function (r, i) { return '<tr class="cl" data-pat="' + esc(r.patente) + '"><td>' + (i + 1) + '</td><td><span class="pat">' + esc(r.patente) + '</span></td><td><b>' + r.n + '</b></td><td><span class="vel ' + velCls(r.max) + '" style="font-size:14px;padding:2px 8px">' + esc(r.max) + ' km/h</span></td><td>' + esc(r.prom) + ' km/h</td><td>' + fh(r.ultima) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+      : '<div class="vacio">Ninguna patente repite excesos en el período.</div>';
+    enlazar(c);
+  }
+  function pintarExc(c) {
     var f = S.f, g = S.yo.gestor, p = P();
     var carr = Object.keys(p.carriles || {}).sort();
     var html = '<div class="filtros"><input type="search" id="fpat" placeholder="Patente" value="' + esc(f.patente) + '" maxlength="8">' +
@@ -311,13 +418,6 @@ form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:b
     c.querySelectorAll('[data-sel]').forEach(function (i) { i.onchange = function () { if (i.checked) S.sel[i.dataset.sel] = 1; else delete S.sel[i.dataset.sel]; pintarCont(); }; });
     var ms = c.querySelector('.masivo'); if (ms) ms.onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; if (!b.dataset.m) { S.sel = {}; return pintarCont(); } gestionMasiva(b.dataset.m); };
   }
-  function pintarReinc(c) {
-    var lst = (S.res && S.res.reincidentes) || [];
-    c.innerHTML = lst.length ? '<div class="panel"><p class="nota" style="margin:0 0 8px">Patentes con 2 o más excesos en el período. Haz clic para ver todos sus excesos.</p><table><thead><tr><th>Patente</th><th>Excesos</th><th>Máxima</th><th>Último paso</th></tr></thead><tbody>' +
-      lst.map(function (r) { return '<tr class="cl" data-p="' + esc(r.patente) + '"><td><span class="pat">' + esc(r.patente) + '</span></td><td><b>' + r.n + '</b></td><td><span class="vel ' + velCls(r.max) + '" style="font-size:14px;padding:2px 8px">' + esc(r.max) + ' km/h</span></td><td>' + fh(r.ultima) + '</td></tr>'; }).join('') + '</tbody></table></div>'
-      : '<div class="vacio">Ninguna patente repite excesos en el período.</div>';
-    c.querySelectorAll('tr.cl').forEach(function (tr) { tr.onclick = function () { S.f = { patente: tr.dataset.p, carril: '', min: '', estado: '' }; S.tab = 'exc'; document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.t === 'exc'); }); cargarLista(); }; });
-  }
 
   // ---------- Detalle y gestión ----------
   function abrir(id) {
@@ -327,7 +427,7 @@ form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:b
       var g = S.yo.gestor, sel = e.estado !== 'Pendiente de revisión' ? e.estado : '';
       var otros = (e.patente_30d || []).filter(function (x) { return x.id !== e.id; });
       modal.innerHTML = '<div class="velo"><div class="modal" role="dialog" aria-modal="true" aria-label="Detalle del exceso">' +
-        '<div class="mh"><span class="vel ' + velCls(e.velocidad_kmh) + '">' + esc(e.velocidad_kmh) + ' km/h</span><h3>' + esc(e.patente || 'Patente sin lectura') + '</h3><span class="est ' + (ESTCLS[e.estado] || 'e-p') + '">' + esc(e.estado) + '</span><button class="x" aria-label="Cerrar">×</button></div>' +
+        '<div class="mh"><span class="vel ' + velCls(e.velocidad_kmh) + '">' + esc(e.velocidad_kmh) + ' km/h</span><h3>' + esc(e.patente || 'Patente sin lectura') + (e.patente ? ' <button class="lnk" id="verficha" style="font-size:13px">ver ficha</button>' : '') + '</h3><span class="est ' + (ESTCLS[e.estado] || 'e-p') + '">' + esc(e.estado) + '</span><button class="x" aria-label="Cerrar">×</button></div>' +
         '<div class="mb"><div>' + (e.foto ? '<a href="' + esc(e.foto) + '" target="_blank" rel="noopener"><img class="foto" src="' + esc(e.foto) + '" alt="Foto del vehículo"></a>' : '<div class="vacio">Sin foto</div>') +
         (e.placa ? '<div style="display:flex;align-items:center;gap:10px"><img class="placa" src="' + esc(e.placa) + '" alt="Placa"><span class="nota">Placa recortada por la cámara</span></div>' : '') + '</div>' +
         '<div><dl class="dat"><dt>Fecha y hora</dt><dd>' + new Date(e.fecha_evento).toLocaleString('es-CL', { timeZone: TZ, hour12: false }) + '</dd><dt>Velocidad</dt><dd style="color:var(--bad)">' + esc(e.velocidad_kmh) + ' km/h (+' + Math.round(e.velocidad_kmh - e.limite_kmh) + ')</dd><dt>Límite</dt><dd>' + esc(e.limite_kmh) + ' km/h</dd>' +
@@ -340,6 +440,7 @@ form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:b
         '</div></div></div></div>';
       modal.querySelector('.x').onclick = cerrar;
       modal.querySelector('.velo').onclick = function (ev) { if (ev.target.classList.contains('velo')) cerrar(); };
+      var vf = document.getElementById('verficha'); if (vf) vf.onclick = function () { ficha(e.patente); };
       if (g) {
         modal.querySelectorAll('.ops button').forEach(function (b) { b.onclick = function () { sel = b.dataset.e; modal.querySelectorAll('.ops button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
         document.getElementById('gok').onclick = function () { if (!sel) return aviso('Elige Gestionado, Justificado o Sancionado.'); guardarGestion([e.id], sel, document.getElementById('com').value); };
@@ -361,36 +462,55 @@ form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:b
   var TIPOS = { LargeTruck: 'Camión grande', MidTruck: 'Camión mediano', SmallTruck: 'Camión pequeño', Truck: 'Camión', DumpTruck: 'Camión tolva', OilTankTruck: 'Camión cisterna', TankCar: 'Camión cisterna', LargeBus: 'Bus', MidBus: 'Bus mediano', Bus: 'Bus', MiniBus: 'Minibús', SaloonCar: 'Automóvil', Car: 'Automóvil', SUV: 'SUV', MPV: 'Monovolumen', Pickup: 'Camioneta', PickupTruck: 'Camioneta', Van: 'Furgón', MiniVan: 'Furgón', Motorcycle: 'Moto' };
   function tipoES(t) { return TIPOS[t] || t || ''; }
 
-  // ---------- Excel ----------
-  function exportar() {
-    var b = document.getElementById('xls'); b.disabled = true; b.textContent = 'Preparando…';
-    var listo = function () { b.disabled = false; b.textContent = '⬇ Excel'; };
-    var lib = window.XLSX ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = function () { no(new Error('No se pudo cargar el generador de Excel.')); }; document.head.appendChild(s); });
-    Promise.all([lib, api('exportar', rq())]).then(function (x) {
-      var filas = x[1].filas, X = window.XLSX, p = P(), r = rango(), res = S.res || {};
-      var hoja = filas.map(function (e) {
-        var d = new Date(e.fecha_evento);
-        return { Fecha: d.toLocaleDateString('es-CL', { timeZone: TZ }), Hora: d.toLocaleTimeString('es-CL', { timeZone: TZ, hour12: false }), Patente: e.patente || 'Sin lectura', 'Velocidad (km/h)': Number(e.velocidad_kmh), 'Límite (km/h)': Number(e.limite_kmh),
-          'Exceso (km/h)': Number(e.velocidad_kmh) - Number(e.limite_kmh), Carril: e.carril || '', Sentido: sentido(e.carril), Vehículo: tipoES(e.tipo_vehiculo === 'Unknown' ? '' : e.tipo_vehiculo), Estado: e.estado || '', Comentario: e.observacion || '',
-          'Aviso por correo': e.correo_enviado_en ? 'Sí' : 'No', Foto: e.foto ? 'Ver foto' : '' };
-      });
-      var wb = X.utils.book_new();
-      var resu = [['Control de velocidad · ' + (p.nombre || '')], ['Cliente', p.cliente || ''], ['Período', r.desde.toLocaleString('es-CL', { hour12: false }) + ' a ' + r.hasta.toLocaleString('es-CL', { hour12: false })], ['Límite', p.limite_kmh + ' km/h'], [],
-        ['Vehículos detectados', res.pasadas || 0], ['Excesos', res.excesos || 0], [umbral() + ' km/h o más', res.graves || 0], ['Excesos sin patente', res.sin_patente || 0], ['Pendientes de gestión', res.pendientes || 0],
-        ['Velocidad máxima', res.max ? res.max.v + ' km/h · ' + (res.max.patente || 'sin patente') + ' · ' + fh(res.max.fecha) : '-']]
-        .concat((res.carriles || []).map(function (c) { return ['Carril ' + c.carril + ' · ' + sentido(c.carril), c.excesos + ' excesos de ' + c.pasadas + ' · promedio ' + c.promedio + ' km/h']; }))
-        .concat([[], ['Generado por NWS · NetWatch Solutions · los links a las fotos duran 7 días']]);
-      var w0 = X.utils.aoa_to_sheet(resu); w0['!cols'] = [{ wch: 26 }, { wch: 70 }]; X.utils.book_append_sheet(wb, w0, 'Resumen');
-      var w1 = X.utils.json_to_sheet(hoja.length ? hoja : [{ Fecha: 'Sin excesos en el período' }]);
-      filas.forEach(function (e, i) { var cel = w1[X.utils.encode_cell({ r: i + 1, c: 12 })]; if (e.foto && cel) cel.l = { Target: e.foto }; });
-      w1['!cols'] = [10, 9, 11, 15, 12, 12, 7, 9, 16, 20, 36, 15, 9].map(function (n) { return { wch: n }; }); w1['!autofilter'] = { ref: w1['!ref'] };
-      X.utils.book_append_sheet(wb, w1, 'Excesos');
-      var rei = (res.reincidentes || []).map(function (q) { return { Patente: q.patente, Excesos: q.n, 'Máxima (km/h)': Number(q.max), 'Último paso': fh(q.ultima) }; });
-      var w2 = X.utils.json_to_sheet(rei.length ? rei : [{ Patente: 'Sin reincidentes' }]);
-      X.utils.book_append_sheet(wb, w2, 'Reincidentes');
-      X.writeFile(wb, 'Control velocidad ' + (p.id || '') + ' ' + new Date().toLocaleDateString('sv-SE') + '.xlsx');
-      listo();
-    }).catch(function (e) { listo(); aviso(e.message); });
+  // ---------- Ficha de patente ----------
+  function ficha(pat) {
+    modal.innerHTML = '<div class="velo"><div class="modal"><p class="cargando" style="padding:30px"></p></div></div>';
+    api('patente', { patente: pat }).then(function (f) {
+      var meses = f.por_mes || [], mx = Math.max(1, Math.max.apply(null, meses.map(function (m) { return m.pasadas; }).concat([1])));
+      var bar = meses.map(function (m) { var a = m.m.split('-'); return '<div class="fm"><div class="fb"><i style="height:' + Math.round(m.pasadas * 100 / mx) + '%"></i><i class="e" style="height:' + Math.round(m.excesos * 100 / mx) + '%"></i></div><small>' + MESES[+a[1] - 1].slice(0, 3) + '</small><small>' + m.excesos + '/' + m.pasadas + '</small></div>'; }).join('');
+      var es = f.estados || {};
+      modal.innerHTML = '<div class="velo"><div class="modal" role="dialog" aria-modal="true" aria-label="Ficha de patente"><div class="mh"><h3>Ficha de la patente <span class="pat" style="font-size:20px">' + esc(f.patente) + '</span></h3><button class="x" aria-label="Cerrar">×</button></div>' +
+        (!f.pasadas ? '<div style="padding:20px"><div class="vacio">Esta patente no registra pasos en los últimos 12 meses.</div></div>' :
+        '<div class="mb"><div>' + (f.foto ? '<img class="foto" src="' + esc(f.foto) + '" alt="Último paso">' : '') + (f.placa ? '<img class="placa" src="' + esc(f.placa) + '" alt="Placa">' : '') + '<p class="nota">Último paso registrado: ' + fh(f.ultima) + '</p></div>' +
+        '<div><div class="kpis k3"><div class="kpi"><span>Pasos (12 meses)</span><b>' + num(f.pasadas) + '</b></div><div class="kpi am"><span>Excesos</span><b>' + num(f.excesos) + '</b><small>' + (f.pasadas ? Math.round(f.excesos * 100 / f.pasadas) : 0) + '% de sus pasos</small></div><div class="kpi rojo"><span>Máxima</span><b>' + esc(f.max) + '</b><small>promedio ' + esc(f.promedio) + ' km/h</small></div></div>' +
+        '<p class="nota" style="margin:4px 0 8px">Gestión: ' + ['Pendiente de revisión', 'Gestionado', 'Justificado', 'Sancionado'].map(function (k) { return '<span class="est ' + ESTCLS[k] + '">' + ESTCORTO[k] + ' ' + (es[k] || 0) + '</span>'; }).join(' ') + '</p>' +
+        (meses.length > 1 ? '<div class="fmes">' + bar + '</div><p class="nota">Por mes: excesos / pasos</p>' : '') +
+        '<div class="hist" style="max-height:260px;overflow:auto"><b>Excesos (' + (f.eventos || []).length + (f.excesos > 200 ? ' más recientes' : '') + ')</b>' + (f.eventos || []).map(function (e) { return '<div class="cl" data-id="' + e.id + '" style="cursor:pointer;display:flex;gap:8px;align-items:center"><span class="vel ' + velCls(e.v) + '" style="font-size:13px;padding:2px 8px;min-width:70px">' + esc(e.v) + ' km/h</span> ' + fh(e.fecha) + ' · ' + esc(sentido(e.carril) || '') + ' <span class="est ' + (ESTCLS[e.estado] || 'e-p') + '" style="margin-left:auto">' + esc(ESTCORTO[e.estado] || e.estado) + '</span></div>'; }).join('') + '</div>' +
+        '<p style="margin:12px 0 0"><button class="g" id="filpat">Ver sus excesos en la lista del período</button></p></div></div>') + '</div></div>';
+      modal.querySelector('.x').onclick = cerrar;
+      modal.querySelector('.velo').onclick = function (ev) { if (ev.target.classList.contains('velo')) cerrar(); };
+      modal.querySelectorAll('.hist [data-id]').forEach(function (el) { el.onclick = function () { abrir(el.dataset.id); }; });
+      var fp = document.getElementById('filpat'); if (fp) fp.onclick = function () { cerrar(); S.f = { patente: f.patente, carril: '', min: '', estado: '' }; S.tab = 'exc'; document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.t === 'exc'); }); cargarLista(); };
+    }).catch(function (e) { cerrar(); aviso(e.message); });
+  }
+
+  // ---------- PDF / Excel / correo ----------
+  function descargar(tipo, btn) {
+    var t0 = btn.textContent; btn.disabled = true; btn.textContent = 'Generando…';
+    api('archivo', Object.assign(rq(), { tipo: tipo })).then(function (j) {
+      var bin = atob(j.b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      var blob = new Blob([u], { type: tipo === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = j.nombre; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    }).catch(function (e) { aviso(e.message); }).then(function () { btn.disabled = false; btn.textContent = t0; });
+  }
+  function enviarCorreo() {
+    modal.innerHTML = '<div class="velo"><div class="modal" style="max-width:520px"><p class="cargando" style="padding:30px"></p></div></div>';
+    api('destinatarios').then(function (d) {
+      var r = rango();
+      modal.innerHTML = '<div class="velo"><div class="modal" style="max-width:520px" role="dialog" aria-modal="true"><div class="mh"><h3>Enviar informe por correo</h3><button class="x" aria-label="Cerrar">×</button></div><div style="padding:14px 18px 18px">' +
+        '<p class="nota" style="margin:0 0 10px">Se envía el informe de <b>' + esc(r.t) + '</b> en <b>PDF</b> y <b>Excel</b>.</p><div class="dest">' +
+        d.lista.map(function (x, i) { return '<label class="chk" style="display:flex"><input type="checkbox" value="' + esc(x.email) + '"' + (i === 0 ? ' checked' : '') + '> <span><b>' + esc(x.nombre || x.email) + '</b>' + (x.cargo ? ' · ' + esc(x.cargo) : '') + '<br><small style="color:var(--gray)">' + esc(x.email) + '</small></span></label>'; }).join('') + '</div>' +
+        (d.libre ? '<label style="display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--gray)">Otros correos (separados por coma)<input id="otros" style="width:100%;margin-top:4px" placeholder="nombre@empresa.cl"></label>' : '') +
+        '<p style="text-align:right;margin:14px 0 0"><button class="b" id="envok">Enviar</button></p></div></div></div>';
+      modal.querySelector('.x').onclick = cerrar;
+      document.getElementById('envok').onclick = function () {
+        var para = [].map.call(modal.querySelectorAll('.dest input:checked'), function (i) { return i.value; });
+        var o = document.getElementById('otros'); if (o && o.value.trim()) para = para.concat(o.value.split(/[,;\s]+/).filter(Boolean));
+        if (!para.length) return aviso('Elige al menos un destinatario.');
+        var b = this; b.disabled = true; b.textContent = 'Enviando…';
+        api('enviar', Object.assign(rq(), { para: para })).then(function (j) { cerrar(); aviso('Informe enviado a ' + j.para.length + ' destinatario' + (j.para.length > 1 ? 's' : '')); }).catch(function (e) { b.disabled = false; b.textContent = 'Enviar'; aviso(e.message); });
+      };
+    }).catch(function (e) { cerrar(); aviso(e.message); });
   }
 
   // ---------- Inicio ----------
