@@ -210,6 +210,7 @@ table.mini2 td{padding:7px 6px}
       S.yo = j; if (!j.puntos.length) { app.innerHTML = '<div class="vacio">Tu cuenta aún no tiene puntos de control asignados.</div>'; pintarQuien(); return; }
       if (!j.puntos.some(function (p) { return p.id === S.punto; })) S.punto = j.puntos[0].id;
       pintarQuien(); marco(); cargarTodo();
+      var qe = new URLSearchParams(location.search).get('evento'); if (qe) abrir(qe);
     }).catch(function () {});
   }
   sb.auth.onAuthStateChange(function (ev, ses) { if (ses) TOKEN = ses.access_token; if (ev === 'PASSWORD_RECOVERY') login('', 'nueva'); });
@@ -428,7 +429,8 @@ table.mini2 td{padding:7px 6px}
       var otros = (e.patente_30d || []).filter(function (x) { return x.id !== e.id; });
       modal.innerHTML = '<div class="velo"><div class="modal" role="dialog" aria-modal="true" aria-label="Detalle del exceso">' +
         '<div class="mh"><span class="vel ' + velCls(e.velocidad_kmh) + '">' + esc(e.velocidad_kmh) + ' km/h</span><h3>' + esc(e.patente || 'Patente sin lectura') + (e.patente ? ' <button class="lnk" id="verficha" style="font-size:13px">ver ficha</button>' : '') + '</h3><span class="est ' + (ESTCLS[e.estado] || 'e-p') + '">' + esc(e.estado) + '</span><button class="x" aria-label="Cerrar">×</button></div>' +
-        '<div class="mb"><div>' + (e.foto ? '<a href="' + esc(e.foto) + '" target="_blank" rel="noopener"><img class="foto" src="' + esc(e.foto) + '" alt="Foto del vehículo"></a>' : '<div class="vacio">Sin foto</div>') +
+        '<div class="mb"><div><div id="fotobox">' + (e.foto ? '<img class="foto" src="' + esc(e.foto) + '" alt="Foto del vehículo">' : '<div class="vacio">Foto guardada en el equipo de la cámara</div>') + '</div>' +
+        '<p style="margin:8px 0 0"><button class="lnk" id="fotofull">Ver foto completa</button> <span class="nota" id="fotomsg"></span></p>' +
         (e.placa ? '<div style="display:flex;align-items:center;gap:10px"><img class="placa" src="' + esc(e.placa) + '" alt="Placa"><span class="nota">Placa recortada por la cámara</span></div>' : '') + '</div>' +
         '<div><dl class="dat"><dt>Fecha y hora</dt><dd>' + new Date(e.fecha_evento).toLocaleString('es-CL', { timeZone: TZ, hour12: false }) + '</dd><dt>Velocidad</dt><dd style="color:var(--bad)">' + esc(e.velocidad_kmh) + ' km/h (+' + Math.round(e.velocidad_kmh - e.limite_kmh) + ')</dd><dt>Límite</dt><dd>' + esc(e.limite_kmh) + ' km/h</dd>' +
         '<dt>Carril</dt><dd>' + esc(e.carril || '—') + (sentido(e.carril) ? ' · ' + esc(sentido(e.carril)) : '') + '</dd>' + (e.tipo_vehiculo && e.tipo_vehiculo !== 'Unknown' ? '<dt>Vehículo</dt><dd>' + esc(tipoES(e.tipo_vehiculo)) + '</dd>' : '') +
@@ -441,12 +443,26 @@ table.mini2 td{padding:7px 6px}
       modal.querySelector('.x').onclick = cerrar;
       modal.querySelector('.velo').onclick = function (ev) { if (ev.target.classList.contains('velo')) cerrar(); };
       var vf = document.getElementById('verficha'); if (vf) vf.onclick = function () { ficha(e.patente); };
+      document.getElementById('fotofull').onclick = function () { fotoCompleta(e.id, this); };
       if (g) {
         modal.querySelectorAll('.ops button').forEach(function (b) { b.onclick = function () { sel = b.dataset.e; modal.querySelectorAll('.ops button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
         document.getElementById('gok').onclick = function () { if (!sel) return aviso('Elige Gestionado, Justificado o Sancionado.'); guardarGestion([e.id], sel, document.getElementById('com').value); };
         document.getElementById('repend').onclick = function () { guardarGestion([e.id], 'Pendiente de revisión', document.getElementById('com').value); };
       }
     }).catch(function (er) { cerrar(); aviso(er.message); });
+  }
+  // Foto completa: la original vive en el equipo local (12 meses); se pide al vuelo y llega en unos segundos.
+  function fotoCompleta(id, btn) {
+    var msg = document.getElementById('fotomsg'), t0 = Date.now(); btn.disabled = true; msg.textContent = 'Pidiendo la foto al equipo de la cámara…';
+    (function paso() {
+      if (!document.getElementById('fotobox')) return;
+      api('foto', { id: id }).then(function (j) {
+        if (!document.getElementById('fotobox')) return;
+        if (j.url) { document.getElementById('fotobox').innerHTML = '<a href="' + esc(j.url) + '" target="_blank" rel="noopener"><img class="foto" src="' + esc(j.url) + '" alt="Foto completa del vehículo"></a>'; msg.textContent = 'Foto en resolución completa (toca para ampliar).'; btn.hidden = true; return; }
+        if (j.pendiente && Date.now() - t0 < 45000) return setTimeout(paso, 2000);
+        btn.disabled = false; msg.textContent = j.error || (j.pendiente ? 'El equipo no respondió a tiempo. Intenta de nuevo en un momento.' : 'No se pudo obtener la foto.');
+      }).catch(function (er) { btn.disabled = false; msg.textContent = er.message; });
+    })();
   }
   function cerrar() { modal.innerHTML = ''; }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.innerHTML) cerrar(); });
