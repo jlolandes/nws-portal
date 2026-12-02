@@ -193,7 +193,7 @@ table.mini2 td{padding:7px 6px}
   var hora = function (d) { return new Date(d).toLocaleTimeString('es-CL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }); };
   var fecha = function (d) { return new Date(d).toLocaleDateString('es-CL', { timeZone: TZ, day: '2-digit', month: '2-digit' }); };
   var fh = function (d) { return fecha(d) + ' ' + hora(d); };
-  var S = { yo: null, punto: leer('nws-vel-punto', ''), per: leer('nws-vel-per', 'hoy'), d1: '', d2: '', tab: leer('nws-vel-tab', ''), mes: '', anio: '', f: { patente: '', carril: '', sev: '', estado: 'Pendiente de revisión', orden: 'velocidad' }, conteos: null, selId: null, filas: [], total: 0, sel: {}, res: null, cargandoMas: false };
+  var S = { yo: null, punto: leer('nws-vel-punto', ''), per: leer('nws-vel-per', 'hoy'), d1: leer('nws-vel-d1', ''), d2: leer('nws-vel-d2', ''), tab: leer('nws-vel-tab', ''), mes: '', anio: '', f: { patente: '', carril: '', sev: '', estado: 'Pendiente de revisión', orden: 'velocidad' }, conteos: null, selId: null, filas: [], total: 0, sel: {}, res: null, cargandoMas: false };
   var ESTCLS = { 'Pendiente de revisión': 'e-p', 'Gestionado': 'e-g', 'Justificado': 'e-j', 'Sancionado': 'e-s', 'Descartado': 'e-d' };
   var ESTCORTO = { 'Pendiente de revisión': 'Pendiente', 'Gestionado': 'Gestionado', 'Justificado': 'Justificado', 'Sancionado': 'Sancionado', 'Descartado': 'Descartado' };
 
@@ -218,7 +218,8 @@ table.mini2 td{padding:7px 6px}
     if (S.per === '30d') { var c = new Date(ini); c.setDate(c.getDate() - 29); return { desde: c, hasta: ahora, vivo: true, t: 'Últimos 30 días' }; }
     if (S.per === 'mes') { var m = (S.mes || ahora.toISOString().slice(0, 7)).split('-'), m1 = new Date(+m[0], +m[1] - 1, 1), m2 = new Date(+m[0], +m[1], 1); return { desde: m1, hasta: fin(m2), vivo: m2 > ahora, t: MESES[m1.getMonth()] + ' ' + m1.getFullYear() }; }
     if (S.per === 'anio') { var y = +(S.anio || ahora.getFullYear()), y1 = new Date(y, 0, 1), y2 = new Date(y + 1, 0, 1); return { desde: y1, hasta: fin(y2), vivo: y2 > ahora, t: 'Año ' + y }; }
-    var d1 = S.d1 ? new Date(S.d1 + 'T00:00:00') : ini, d2 = S.d2 ? new Date(S.d2 + 'T00:00:00') : ini; d2.setDate(d2.getDate() + 1);
+    if (!S.d1 || !S.d2) { var h7 = new Date(ini); S.d2 = h7.toLocaleDateString('sv-SE'); h7.setDate(h7.getDate() - 6); S.d1 = h7.toLocaleDateString('sv-SE'); }
+    var d1 = new Date(S.d1 + 'T00:00:00'), d2 = new Date(S.d2 + 'T00:00:00'); d2.setDate(d2.getDate() + 1);
     return { desde: d1, hasta: fin(d2), vivo: d2 > ahora, t: 'Del ' + d1.toLocaleDateString('es-CL') + ' al ' + new Date(d2 - 1).toLocaleDateString('es-CL') };
   }
   var rq = function () { var r = rango(); return { desde: r.desde.toISOString(), hasta: r.hasta.toISOString() }; };
@@ -274,6 +275,7 @@ table.mini2 td{padding:7px 6px}
   function marco() {
     var p = P(), ps = S.yo.puntos;
     document.getElementById('titulo').innerHTML = 'Control de velocidad<small>' + esc(p.cliente || '') + ' · ' + esc(p.nombre || '') + '</small>';
+    if (S.per === 'rango') rango();
     var per = [['hoy', 'Hoy'], ['ayer', 'Ayer'], ['7d', '7 días'], ['30d', '30 días'], ['mes', 'Mes'], ['anio', 'Año'], ['rango', 'Fechas']];
     if (!S.mes) S.mes = new Date().toISOString().slice(0, 7); if (!S.anio) S.anio = String(new Date().getFullYear());
     app.innerHTML = '<div class="entra">' +
@@ -296,7 +298,7 @@ table.mini2 td{padding:7px 6px}
     };
     var sm = document.getElementById('selmes'); if (sm) sm.onchange = function () { S.mes = sm.value; cargarTodo(); };
     var sa = document.getElementById('selanio'); if (sa) sa.onchange = function () { S.anio = sa.value; cargarTodo(); };
-    var ap = document.getElementById('aplicar'); if (ap) ap.onclick = function () { S.d1 = document.getElementById('d1').value; S.d2 = document.getElementById('d2').value; if (!S.d1 || !S.d2 || S.d2 < S.d1) return aviso('Revisa las fechas.'); cargarTodo(); };
+    var ap = document.getElementById('aplicar'); if (ap) ap.onclick = function () { S.d1 = document.getElementById('d1').value; S.d2 = document.getElementById('d2').value; if (!S.d1 || !S.d2 || S.d2 < S.d1) return aviso('Revisa las fechas: la fecha final no puede ser anterior a la inicial.'); guardar('nws-vel-d1', S.d1); guardar('nws-vel-d2', S.d2); cargarTodo(); };
     document.getElementById('bpdf').onclick = function () { descargar('pdf', this); };
     document.getElementById('bxls').onclick = function () { descargar('xlsx', this); };
     document.getElementById('bmail').onclick = enviarCorreo;
