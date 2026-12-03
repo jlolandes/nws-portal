@@ -1,0 +1,213 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1f3a">
+<title>Plataforma NWS · Demo de plano CCTV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#0b1f3a;--celeste:#1aa3e0;--tinta:#1f2937;--gris:#5b6675;--linea:#d9dee5;--fondo:#f2f4f7;--ok:#16a34a;--mal:#dc2626;--aviso:#d97706;--h:'Montserrat',Arial,sans-serif;--b:'Public Sans',Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--b);color:var(--tinta);background:var(--fondo);font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
+.demo{background:#fff7e6;border-bottom:1px solid #f1d7a6;color:#7a4b00;font-size:13px;text-align:center;padding:7px 14px}
+.demo b{letter-spacing:.06em}
+header{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px max(20px,env(safe-area-inset-left,0px)) 14px max(20px,env(safe-area-inset-right,0px))}
+header img{height:30px;background:#fff;padding:4px 8px;border-radius:4px}
+header h1{font-family:var(--h);font-size:18px;margin:0;font-weight:700}
+header h1 small{display:block;font-family:var(--b);font-weight:400;font-size:13px;color:#9fb4cc;margin-top:2px}
+.kpis{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.kpis div{font-size:12px;color:#9fb4cc;text-transform:uppercase;letter-spacing:.08em}
+.kpis b{display:block;font-family:var(--h);font-size:20px;color:#fff;letter-spacing:0;text-transform:none}
+.kpis .r b{color:#fca5a5}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:start;gap:16px;padding:16px max(20px,env(safe-area-inset-left,0px)) 24px max(20px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--linea);border-radius:8px}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--linea)}
+.barra .t{font-family:var(--h);font-weight:700;color:var(--navy);margin-right:auto}
+.chip{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--gris)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.plano{position:relative}
+svg#mapa{display:block;width:100%;height:auto;background:#fbfcfd}
+.zona{fill:#eef2f6;stroke:#9aa7b6;stroke-width:2}
+.zona.ext{fill:#f4f6f3;stroke:#b7c2b0;stroke-dasharray:6 5}
+.lbl{font:600 15px var(--b);fill:#6b7684;letter-spacing:.04em;text-transform:uppercase}
+.muro{stroke:#4b5563;stroke-width:6;fill:none}
+.puerta{stroke:#fbfcfd;stroke-width:8}
+.cable{stroke:var(--celeste);stroke-width:2.2;fill:none;stroke-dasharray:6 4;opacity:.9}
+.capa-red-off .cable,.capa-red-off .rackg{display:none}
+.capa-ia-off .ia{display:none}
+.fov{fill:rgba(26,163,224,.12);stroke:rgba(26,163,224,.35);stroke-width:1}
+.fov.mal{fill:rgba(220,38,38,.10);stroke:rgba(220,38,38,.35)}
+.ia{fill:rgba(217,119,6,.14);stroke:var(--aviso);stroke-width:2;stroke-dasharray:8 5}
+.ialine{stroke:var(--aviso);stroke-width:3;stroke-dasharray:10 6}
+.cam{cursor:pointer}
+.cam circle{fill:#fff;stroke:var(--navy);stroke-width:3}
+.cam text{font:700 12px var(--b);fill:var(--navy);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cam circle.st{stroke:#fff;stroke-width:2}.cam circle.st.ok{fill:#16a34a}.cam circle.st.mal{fill:#dc2626}
+.cam.sel circle:first-child{stroke:var(--celeste);stroke-width:5}
+.cam:focus{outline:none}.cam:focus-visible circle:first-child{stroke:var(--celeste);stroke-width:5}
+.rackg rect{fill:var(--navy)}.rackg text{font:700 11px var(--b);fill:#fff;text-anchor:middle}
+.ley{display:flex;flex-wrap:wrap;gap:14px;padding:10px 12px;border-top:1px solid var(--linea);font-size:13px;color:var(--gris)}
+.ley span{display:inline-flex;align-items:center;gap:6px}
+.ley i{width:12px;height:12px;border-radius:50%;display:inline-block}
+main>*{min-width:0}
+aside{display:flex;flex-direction:column;gap:16px}
+.ficha{padding:0;overflow:hidden}
+.ficha .foto{aspect-ratio:16/10;background:#dde3ea center/cover no-repeat;position:relative}
+.ficha .foto span{position:absolute;left:10px;bottom:10px;background:rgba(11,31,58,.85);color:#fff;font-size:12px;padding:4px 8px;border-radius:4px}
+.ficha .cab{padding:14px 16px 6px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ficha h2{font-family:var(--h);font-size:19px;color:var(--navy);margin:0}
+.ficha h2 small{display:block;font-family:var(--b);font-size:13px;color:var(--gris);font-weight:400;margin-top:3px}
+.estado{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.estado.ok{background:#dcfce7;color:#166534}.estado.mal{background:#fee2e2;color:#991b1b}
+dl{margin:0;padding:6px 16px 4px;display:grid;grid-template-columns:120px 1fr;font-size:14px}
+dt{color:var(--gris);padding:7px 0;border-bottom:1px solid #eef1f4}
+dd{margin:0;padding:7px 0;border-bottom:1px solid #eef1f4;font-variant-numeric:tabular-nums}
+.reglas{padding:10px 16px 16px}
+.reglas h3,.lista h3{font-family:var(--h);font-size:14px;color:var(--navy);margin:6px 0 8px}
+.regla{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 10px;background:#fff8ec;border-left:3px solid var(--aviso);margin-bottom:6px}
+.regla small{color:var(--gris);white-space:nowrap}
+.sinreglas{font-size:13.5px;color:var(--gris)}
+.lista{padding:12px 16px}
+.lista table{width:100%;border-collapse:collapse;font-size:13.5px}
+.lista td{padding:7px 4px;border-bottom:1px solid #eef1f4}
+.lista tr{cursor:pointer}.lista tr:hover td{background:#f5f8fb}
+.lista tr.sel td{background:#e8f5fc}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.hist{padding:12px 16px}
+.hist ol{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:13.5px;padding:8px 0;border-bottom:1px solid #eef1f4}
+.hist li span{color:var(--gris);font-variant-numeric:tabular-nums}
+.pie{text-align:center;font-size:13px;color:var(--gris);padding:0 20px 28px}
+.pie a{color:var(--celeste);font-weight:600}
+@media (max-width:980px){main{grid-template-columns:1fr}.kpis{margin-left:0}}
+@media (max-width:700px){.plano{overflow-x:auto;-webkit-overflow-scrolling:touch}#mapa{min-width:780px}.ley span:last-child{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="demo"><b>DEMO</b> · Instalación de ejemplo con datos ficticios, para mostrar cómo verá Dimarc su sistema en la Plataforma NWS.</div>
+<header>
+  <img src="../logo.png" alt="NWS">
+  <h1>Plataforma NWS · Plano CCTV<small>Instalación de ejemplo · Local comercial con bodega</small></h1>
+  <div class="kpis" aria-live="polite">
+    <div>Cámaras<b id="k-total">–</b></div>
+    <div>En línea<b id="k-ok">–</b></div>
+    <div class="r">Sin señal<b id="k-mal">–</b></div>
+    <div>Reglas IA activas<b id="k-ia">–</b></div>
+    <div>Grabación<b>30 días</b></div>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <div class="barra">
+      <span class="t">Plano de cámaras</span>
+      <button class="chip" type="button" id="b-red" aria-pressed="true">Red y rack</button>
+      <button class="chip" type="button" id="b-ia" aria-pressed="true">Zonas IA</button>
+      <button class="chip" type="button" id="b-fov" aria-pressed="true">Campo de visión</button>
+    </div>
+    <div class="plano" id="plano">
+      <svg id="mapa" viewBox="0 0 1000 640" role="img" aria-label="Plano de ejemplo con 12 cámaras">
+        <rect class="zona ext" x="20" y="470" width="960" height="150"/>
+        <text class="lbl" x="40" y="602">Estacionamiento y acceso</text>
+        <rect class="zona" x="20" y="20" width="560" height="430"/>
+        <text class="lbl" x="40" y="52">Bodega</text>
+        <rect class="zona" x="580" y="20" width="400" height="270"/>
+        <text class="lbl" x="600" y="52">Sala de ventas</text>
+        <rect class="zona" x="580" y="290" width="230" height="160"/>
+        <text class="lbl" x="600" y="322">Oficinas</text>
+        <rect class="zona" x="810" y="290" width="170" height="160"/>
+        <text class="lbl" x="826" y="322">Caja</text>
+        <path class="muro" d="M20 20H980V450H20Z"/>
+        <path class="muro" d="M580 20V450M580 290H980M810 290V450"/>
+        <path class="puerta" d="M250 450H330M880 450H940M580 150V210"/>
+        <g id="capa-ia"></g>
+        <g id="capa-fov"></g>
+        <g id="capa-cables"></g>
+        <g class="rackg" id="rack" transform="translate(690 395)"><rect x="-34" y="-20" width="68" height="40" rx="4"/><text y="4">RACK</text></g>
+        <g id="capa-cams"></g>
+      </svg>
+    </div>
+    <div class="ley"><span><i style="background:var(--ok)"></i>En línea</span><span><i style="background:var(--mal)"></i>Sin señal</span><span><i style="background:rgba(217,119,6,.5)"></i>Zona o línea con regla IA</span><span><i style="background:var(--celeste)"></i>Cable al rack</span><span style="margin-left:auto">Toque una cámara para ver su ficha</span></div>
+  </section>
+  <aside>
+    <section class="card ficha" id="ficha" aria-live="polite"></section>
+    <section class="card lista"><h3>Todas las cámaras</h3><table id="tabla"><tbody></tbody></table></section>
+    <section class="card hist"><h3 style="font-family:var(--h);font-size:14px;color:var(--navy);margin:6px 0 8px">Historial de mantención</h3><ol>
+      <li><span>04-11-2026</span>Visita preventiva: limpieza de 12 cámaras, ajuste de enfoque en C05 y C09, discos sanos.</li>
+      <li><span>18-10-2026</span>Incidencia remota: C11 sin señal por corte de energía, restablecida en 40 min.</li>
+      <li><span>07-10-2026</span>Visita preventiva: reglas de intrusión ajustadas en bodega, UPS revisada.</li>
+      <li><span>12-09-2026</span>Levantamiento inicial e informe de estado.</li>
+    </ol></section>
+  </aside>
+</main>
+<p class="pie">Esta demo usa datos de ejemplo. Con Dimarc, el plano se arma en la visita técnica con sus cámaras, fotos y conexiones reales. · <a href="../">Volver a la propuesta</a></p>
+<script>
+(function () {
+  var FOTOS = { ptz: '../presentacion/img/portada.jpg', poste: '../presentacion/img/escalera.jpg', techo: '../presentacion/img/tijera.jpg', rack: '../presentacion/img/rack1.jpg', sala: '../presentacion/img/monitoreo.jpg' };
+  var CAP = { ptz: 'Foto de instalación (ejemplo)', poste: 'Foto de instalación (ejemplo)', techo: 'Foto de instalación (ejemplo)', sala: 'Vista en sala de monitoreo (ejemplo)' };
+  var C = [
+    { n: 1, nom: 'Acceso vehicular', sector: 'Estacionamiento', tipo: 'PTZ 4 MP', modelo: 'Dahua SD49425XB', x: 120, y: 520, dir: 300, ok: true, foto: 'ptz', ia: [['Cruce de línea en portón', '20:00–08:00'], ['Lectura de patentes', '24 h']] },
+    { n: 2, nom: 'Estacionamiento oriente', sector: 'Estacionamiento', tipo: 'Bullet 4 MP', modelo: 'Dahua IPC-HFW2441S', x: 520, y: 500, dir: 20, ok: true, foto: 'poste', ia: [['Intrusión: personas y vehículos', '21:00–07:30']] },
+    { n: 3, nom: 'Estacionamiento poniente', sector: 'Estacionamiento', tipo: 'Bullet 4 MP', modelo: 'Dahua IPC-HFW2441S', x: 900, y: 500, dir: 200, ok: true, foto: 'poste', ia: [] },
+    { n: 4, nom: 'Andén de carga', sector: 'Bodega', tipo: 'Bullet 4 MP', modelo: 'Hikvision DS-2CD2T47G2', x: 290, y: 430, dir: 270, ok: true, foto: 'techo', ia: [['Cruce de línea en andén', '20:00–08:00']] },
+    { n: 5, nom: 'Bodega pasillo norte', sector: 'Bodega', tipo: 'Domo 4 MP', modelo: 'Hikvision DS-2CD2147G2', x: 60, y: 90, dir: 30, ok: true, foto: 'techo', ia: [['Intrusión en bodega', '20:00–08:00']] },
+    { n: 6, nom: 'Bodega pasillo sur', sector: 'Bodega', tipo: 'Domo 4 MP', modelo: 'Hikvision DS-2CD2147G2', x: 540, y: 400, dir: 210, ok: true, foto: 'techo', ia: [['Intrusión en bodega', '20:00–08:00']] },
+    { n: 7, nom: 'Bodega racks', sector: 'Bodega', tipo: 'Domo 4 MP', modelo: 'Hikvision DS-2CD2147G2', x: 300, y: 230, dir: 90, ok: true, foto: 'techo', ia: [['Permanencia mayor a 2 min', '24 h']] },
+    { n: 8, nom: 'Sala de ventas entrada', sector: 'Sala de ventas', tipo: 'Domo 4 MP', modelo: 'Dahua IPC-HDW2441T', x: 940, y: 60, dir: 150, ok: true, foto: 'sala', ia: [['Conteo de personas', 'Horario de atención']] },
+    { n: 9, nom: 'Sala de ventas pasillos', sector: 'Sala de ventas', tipo: 'Domo 4 MP', modelo: 'Dahua IPC-HDW2441T', x: 620, y: 260, dir: 330, ok: true, foto: 'sala', ia: [] },
+    { n: 10, nom: 'Caja', sector: 'Caja', tipo: 'Domo 4 MP', modelo: 'Dahua IPC-HDW2441T', x: 950, y: 420, dir: 225, ok: true, foto: 'sala', ia: [['Permanencia fuera de horario', '20:00–08:00']] },
+    { n: 11, nom: 'Oficinas pasillo', sector: 'Oficinas', tipo: 'Domo 2 MP', modelo: 'Dahua IPC-HDW1230T', x: 610, y: 420, dir: 330, ok: false, foto: 'sala', ia: [] },
+    { n: 12, nom: 'Perímetro poniente', sector: 'Bodega', tipo: 'Bullet 4 MP', modelo: 'Dahua IPC-HFW2441S', x: 40, y: 440, dir: 315, ok: true, foto: 'poste', ia: [['Cruce de línea en cerco', '24 h']] }
+  ];
+  var NS = 'http://www.w3.org/2000/svg', R = { x: 690, y: 395 };
+  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  var gIA = document.getElementById('capa-ia'), gF = document.getElementById('capa-fov'), gC = document.getElementById('capa-cables'), gK = document.getElementById('capa-cams');
+  // zonas IA de ejemplo
+  el('rect', { 'class': 'ia', x: 40, y: 70, width: 520, height: 360 }, gIA);
+  el('line', { 'class': 'ialine ia', x1: 60, y1: 470, x2: 240, y2: 470 }, gIA);
+  el('rect', { 'class': 'ia', x: 820, y: 330, width: 150, height: 110 }, gIA);
+  var sel = 0, tbody = document.querySelector('#tabla tbody');
+  C.forEach(function (c, i) {
+    c.ip = '192.168.10.' + (100 + c.n); c.canal = 'D' + c.n; c.puerto = 'SW1 · puerto ' + c.n;
+    c.m = Math.round((Math.hypot(c.x - R.x, c.y - R.y) / 9 * 1.3 + 5) / 5) * 5;
+    var a = c.dir * Math.PI / 180, s = 0.45, L = 120;
+    var p1 = [c.x + L * Math.cos(a - s), c.y + L * Math.sin(a - s)], p2 = [c.x + L * Math.cos(a + s), c.y + L * Math.sin(a + s)];
+    el('path', { 'class': 'fov' + (c.ok ? '' : ' mal'), d: 'M' + c.x + ' ' + c.y + 'L' + p1 + 'A' + L + ' ' + L + ' 0 0 1 ' + p2 + 'Z' }, gF);
+    el('path', { 'class': 'cable', d: 'M' + c.x + ' ' + c.y + 'L' + c.x + ' ' + R.y + 'L' + R.x + ' ' + R.y }, gC);
+    var g = el('g', { 'class': 'cam', tabindex: 0, role: 'button', 'aria-label': 'Cámara ' + c.n + ', ' + c.nom + (c.ok ? ', en línea' : ', sin señal') }, gK);
+    el('circle', { cx: c.x, cy: c.y, r: 15 }, g);
+    var t = el('text', { x: c.x, y: c.y }, g); t.textContent = c.n;
+    el('circle', { 'class': 'st ' + (c.ok ? 'ok' : 'mal'), cx: c.x + 11, cy: c.y - 11, r: 6 }, g);
+    g.addEventListener('click', function () { ver(i); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ver(i); } });
+    c.g = g;
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><span class="dot" style="background:' + (c.ok ? 'var(--ok)' : 'var(--mal)') + '"></span>C' + String(c.n).padStart(2, '0') + '</td><td>' + c.nom + '</td><td style="text-align:right;color:var(--gris)">' + (c.ia.length ? c.ia.length + ' regla' + (c.ia.length > 1 ? 's' : '') : '–') + '</td>';
+    tr.addEventListener('click', function () { ver(i); }); c.tr = tr; tbody.appendChild(tr);
+  });
+  document.getElementById('k-total').textContent = C.length;
+  document.getElementById('k-ok').textContent = C.filter(function (c) { return c.ok; }).length;
+  document.getElementById('k-mal').textContent = C.filter(function (c) { return !c.ok; }).length;
+  document.getElementById('k-ia').textContent = C.reduce(function (s, c) { return s + c.ia.length; }, 0);
+  function ver(i) {
+    sel = i; var c = C[i];
+    C.forEach(function (x, j) { x.g.classList.toggle('sel', j === i); x.tr.classList.toggle('sel', j === i); });
+    var reglas = c.ia.length ? c.ia.map(function (r) { return '<div class="regla"><span>' + r[0] + '</span><small>' + r[1] + '</small></div>'; }).join('') : '<p class="sinreglas">Sin reglas IA en esta cámara.</p>';
+    document.getElementById('ficha').innerHTML =
+      '<div class="foto" style="background-image:url(' + FOTOS[c.foto] + ')"><span>' + CAP[c.foto] + '</span></div>' +
+      '<div class="cab"><h2>C' + String(c.n).padStart(2, '0') + ' · ' + c.nom + '<small>' + c.sector + ' · ' + c.tipo + '</small></h2><span class="estado ' + (c.ok ? 'ok">En línea' : 'mal">Sin señal') + '</span></div>' +
+      '<dl><dt>Modelo</dt><dd>' + c.modelo + '</dd><dt>Dirección IP</dt><dd>' + c.ip + '</dd><dt>Canal grabador</dt><dd>' + c.canal + '</dd><dt>Conexión</dt><dd>' + c.puerto + ' · ' + c.m + ' m UTP Cat6</dd><dt>Última mantención</dt><dd>04-11-2026 · limpieza y enfoque</dd>' +
+      (c.ok ? '' : '<dt>Alerta</dt><dd style="color:var(--mal)">Sin señal desde hoy 09:12 · técnico NWS notificado</dd>') + '</dl>' +
+      '<div class="reglas"><h3>Reglas de inteligencia artificial</h3>' + reglas + '</div>';
+  }
+  function toggle(id, clase, capa) {
+    var b = document.getElementById(id);
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+      if (capa) document.getElementById(capa).style.display = on ? '' : 'none';
+      else document.getElementById('plano').classList.toggle(clase, !on);
+    });
+  }
+  toggle('b-red', 'capa-red-off'); toggle('b-ia', 'capa-ia-off'); toggle('b-fov', null, 'capa-fov');
+  ver(10);
+})();
+</script>
+</body></html>
