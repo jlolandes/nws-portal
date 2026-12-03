@@ -111,6 +111,7 @@ td.g{color:#0f8a5f;font-weight:700}
 #ctl span{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
 #giro{display:none}
 @media (orientation:portrait) and (max-width:700px){#giro{display:flex;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;right:10px;z-index:6;background:#fff;color:var(--navy);font:600 14px var(--b);padding:10px 14px;border-radius:6px;justify-content:space-between;gap:10px;align-items:center}#giro button{border:0;background:none;color:var(--celeste);font:700 14px var(--b)}}
+.rev.ia{grid-template-columns:repeat(3,1fr)}
 </style>
 </head>
 <body>
@@ -206,6 +207,17 @@ td.g{color:#0f8a5f;font-weight:700}
   <div class="banda"><span>Todo incluido en un valor fijo mensual</span><b>$330.000 + IVA</b></div>
 </div><div class="pie"><img src="../logo.png" alt=""><span>Propuesta Dimarc · Mantención CCTV y redes</span></div></section>
 
+<section class="s" aria-label="Cámaras con inteligencia artificial"><div class="pad">
+  <div class="k">Más que cámaras que graban</div>
+  <h2 style="margin-top:18px">Cámaras que vigilan, distinguen y avisan.</h2>
+  <div class="rev ia">
+    <div><h3>Inteligencia artificial</h3><ul><li>Detección de intrusos por zona y horario</li><li>Cruce de línea en accesos y cercos</li><li>Distingue personas y vehículos</li><li>Alertas con imagen al celular</li></ul></div>
+    <div><h3>Reglas para Dimarc</h3><ul><li>Vigilancia fuera de horario</li><li>Permanencia en bodega o caja</li><li>Lectura de patentes en accesos</li><li>Ajuste de reglas cada mes</li></ul></div>
+    <div><h3>Plataforma NWS</h3><ul><li>Plano interactivo de sus cámaras</li><li>Ficha: foto, modelo, IP y estado</li><li>Plano de red: rack y switches</li><li>Informes e historial en línea</li></ul></div>
+  </div>
+  <div class="banda"><span>Incluido en el plan mensual · en cámaras y grabadores compatibles</span><b>Sin costo adicional</b></div>
+</div><div class="pie"><img src="../logo.png" alt=""><span>Propuesta Dimarc · Mantención CCTV y redes</span></div></section>
+
 <section class="s" aria-label="Qué revisamos"><div class="pad">
   <div class="k">Alcance de la visita preventiva</div>
   <h2 style="margin-top:18px">Lo que revisamos en cada visita.</h2>
@@ -240,6 +252,7 @@ td.g{color:#0f8a5f;font-weight:700}
         <tr><td>Monitoreo remoto</td><td>$60.000</td></tr>
         <tr><td>Soporte técnico</td><td>$50.000</td></tr>
         <tr><td>Informe mensual</td><td>$40.000</td></tr>
+        <tr><td>Reglas con IA y Plataforma NWS</td><td class="g">Incluido</td></tr>
         <tr class="t"><td>Total neto mensual</td><td>$330.000</td></tr>
       </table>
       <div class="nota">Valores netos en pesos chilenos. Considera hasta 32 cámaras con un grabador y su red; se confirma en la visita técnica. Factura mensual a 30 días.</div>
@@ -270,7 +283,7 @@ td.g{color:#0f8a5f;font-weight:700}
 </div></section>
 
 </div></div>
-<div id="ctl"><button type="button" id="ant" aria-label="Diapositiva anterior">‹</button><span id="num">1 / 11</span><button type="button" id="sig" aria-label="Diapositiva siguiente">›</button><button type="button" id="full" aria-label="Pantalla completa">⤢</button></div>
+<div id="ctl"><button type="button" id="ant" aria-label="Diapositiva anterior">‹</button><span id="num">1 / 12</span><button type="button" id="sig" aria-label="Diapositiva siguiente">›</button><button type="button" id="full" aria-label="Pantalla completa">⤢</button></div>
 <script>
 (function () {
   var ss = [].slice.call(document.querySelectorAll('.s')), deck = document.getElementById('deck'), num = document.getElementById('num'), n = 0;

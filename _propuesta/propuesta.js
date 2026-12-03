@@ -38,6 +38,14 @@
            '<ul class="lista">' + s.incluye.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></article>';
        }).join('') + '</div></section>';
 
+  if (P.extra) {
+    h += '<section class="sec" id="extra"><div class="sec-cab"><div class="etiqueta">' + esc(P.extra.etiqueta || 'Valor agregado') + '</div><h2>' + esc(P.extra.titulo) + '</h2>' + (P.extra.bajada ? '<p>' + esc(P.extra.bajada) + '</p>' : '') + '</div><div class="sedes">' +
+         P.extra.bloques.map(function (s) {
+           return '<article class="sede"><h3>' + esc(s.nombre) + '</h3>' + (s.sub ? '<small style="color:var(--suave)">' + esc(s.sub) + '</small>' : '') +
+             '<ul class="lista">' + s.incluye.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></article>';
+         }).join('') + '</div>' + (P.extra.nota ? '<p style="margin-top:14px;color:var(--suave);font-size:.92em">' + esc(P.extra.nota) + '</p>' : '') + '</section>';
+  }
+
   h += '<section class="sec" id="plan"><div class="sec-cab"><div class="etiqueta">Plan de trabajo</div><h2>' + esc(P.plan_titulo || 'Cómo seguimos') + '</h2></div><div class="plan">' +
        P.plan.map(function (p) { return '<div class="paso ' + (p.estado || '') + '">' + (p.estado === 'ahora' ? '<em>Estamos aquí</em>' : '') + '<b>' + esc(p.t) + '</b><small>' + esc(p.d) + '</small></div>'; }).join('') + '</div></section>';
 

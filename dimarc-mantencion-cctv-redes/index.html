@@ -17,12 +17,12 @@ window.PROPUESTA = {
   fecha: '3 de diciembre de 2026', validez: '2 de enero de 2027',
   cliente: 'Dimarc · Av. Cerrillos 4030, local 31, PAC', contacto_cliente: 'Marlies Guajardo',
   linea: 'Mantención CCTV · Redes',
-  titulo: 'Sus cámaras grabando y su red funcionando, todos los meses.',
-  bajada: 'Un plan de mantención preventiva, monitoreo y soporte para las cámaras de seguridad y la red de Dimarc, que parte con una visita técnica de diagnóstico sin costo.',
+  titulo: 'Cámaras que no solo graban: detectan, avisan y quedan documentadas.',
+  bajada: 'Un plan mensual de mantención, monitoreo y soporte para las cámaras y la red de Dimarc, con reglas de inteligencia artificial configuradas a su medida y un plano en línea de todo su sistema. Parte con una visita técnica de diagnóstico sin costo.',
   resumen: [
     { t: 'Lo que necesita', d: 'Mantener en buen estado las cámaras de seguridad y la red, con un responsable técnico que revise los equipos y responda ante fallas.' },
-    { t: 'Lo que proponemos', d: 'Una visita técnica inicial sin costo y luego un plan mensual: visita preventiva en terreno, monitoreo remoto, soporte técnico e informe de estado.' },
-    { t: 'Lo que obtiene', d: 'Grabaciones disponibles cuando las necesite, fallas detectadas a tiempo y un informe mensual con el estado de cada equipo.' }
+    { t: 'Lo que proponemos', d: 'Una visita técnica inicial sin costo y luego un plan mensual: visita preventiva, monitoreo, soporte, informe, reglas de detección con IA y acceso a la Plataforma NWS.' },
+    { t: 'Lo que obtiene', d: 'Alertas de intrusos en su celular, grabaciones disponibles cuando las necesite, fallas detectadas a tiempo y un plano en línea con el estado de cada cámara.' }
   ],
   solucion: {
     titulo: 'Qué incluye el plan',
@@ -36,20 +36,34 @@ window.PROPUESTA = {
         incluye: ['Alertas de cámara sin señal, falla de disco y caída de red', 'Soporte remoto lunes a viernes, 09:00 a 18:00', 'Usuarios y acceso a las cámaras desde el celular', 'Informe mensual con fotos y recomendaciones'] }
     ]
   },
+  extra: {
+    etiqueta: 'Más que cámaras que graban',
+    titulo: 'Sus cámaras trabajando para Dimarc',
+    bajada: 'Una cámara bien configurada no solo graba: vigila, distingue lo importante y le avisa. Configuramos la analítica con inteligencia artificial de sus equipos y dejamos todo su sistema documentado en nuestra plataforma.',
+    bloques: [
+      { nombre: 'Cámaras con inteligencia artificial', sub: 'Analítica de video',
+        incluye: ['Detección de intrusos en zonas y horarios definidos', 'Cruce de línea en accesos, cercos y portones', 'Distingue personas y vehículos y reduce las falsas alarmas', 'Alertas con imagen al celular de los responsables', 'Búsqueda rápida de eventos en la grabación'] },
+      { nombre: 'Reglas a la medida de Dimarc', sub: 'Por zona, horario y riesgo',
+        incluye: ['Vigilancia activa fuera del horario de trabajo', 'Permanencia o merodeo en zonas sensibles: bodega, caja, estacionamiento', 'Lectura de patentes en accesos (con cámara compatible)', 'Conteo de personas o vehículos', 'Revisión y ajuste de las reglas en cada visita mensual'] },
+      { nombre: 'Plataforma NWS de planos', sub: 'Su sistema en línea',
+        incluye: ['Plano interactivo de sus instalaciones con cada cámara ubicada', 'Ficha por cámara: foto, modelo, IP, sector y estado', 'Plano de la red: rack, switches y conexiones', 'Informes de mantención e historial de visitas en línea', 'Acceso desde el computador o el celular'] }
+    ],
+    nota: 'La analítica con IA se configura en las cámaras y grabadores compatibles; si algún equipo no la soporta, se lo indicamos en el informe inicial con una alternativa cotizada aparte.'
+  },
   plan_titulo: 'Cómo partimos',
   plan: [
     { t: 'Propuesta', d: 'Revisión de esta propuesta por Dimarc.', estado: 'ahora' },
     { t: 'Visita técnica', d: 'Diagnóstico sin costo en Av. Cerrillos 4030: miércoles 9 de diciembre a las 10:00.' },
-    { t: 'Informe inicial', d: 'Estado de cada equipo y confirmación del valor del plan.' },
+    { t: 'Informe inicial', d: 'Estado de cada equipo, plano en la Plataforma NWS y propuesta de reglas con IA.' },
     { t: 'Inicio del plan', d: 'Dentro de 5 días hábiles desde la aceptación.' },
-    { t: 'Mantención mensual', d: 'Visita, monitoreo, soporte e informe cada mes.' }
+    { t: 'Mantención mensual', d: 'Visita, monitoreo, soporte, ajuste de reglas e informe cada mes.' }
   ],
   inversion: {
     titulo: 'Inversión',
     bajada: 'Valores netos en pesos chilenos. La visita técnica inicial no tiene costo.',
     grupos: [
-      { id: 'plan', nombre: 'Plan mensual de mantención CCTV y redes', detalle: 'Visita preventiva, monitoreo, soporte e informe', pago: 'mensual',
-        items: [['Visita técnica de levantamiento y diagnóstico (inicial)', 1, 0], ['Visita mensual preventiva en terreno', 1, 180000], ['Monitoreo remoto de cámaras, grabación y red', 1, 60000], ['Soporte técnico remoto y atención de incidencias', 1, 50000], ['Informe mensual de estado', 1, 40000]] }
+      { id: 'plan', nombre: 'Plan mensual de mantención CCTV y redes', detalle: 'Visita preventiva, monitoreo, soporte, informe, reglas con IA y Plataforma NWS', pago: 'mensual',
+        items: [['Visita técnica de levantamiento y diagnóstico (inicial)', 1, 0], ['Visita mensual preventiva en terreno', 1, 180000], ['Monitoreo remoto de cámaras, grabación y red', 1, 60000], ['Soporte técnico remoto y atención de incidencias', 1, 50000], ['Informe mensual de estado', 1, 40000], ['Configuración y ajuste de reglas con IA (cámaras compatibles)', 1, 0], ['Acceso a la Plataforma NWS de planos e informes', 1, 0]] }
     ],
     nota_mensual: 'Con contrato anual: $297.000 neto al mes ($353.430 con IVA), 10 % de descuento.'
   },
@@ -57,7 +71,8 @@ window.PROPUESTA = {
     { v: '16 años', d: 'en telecomunicaciones, redes y CCTV' },
     { v: '300+', d: 'usuarios con soporte a nivel nacional' },
     { v: 'Dahua · Hikvision', d: 'partners tecnológicos de NWS' },
-    { v: 'En terreno', d: 'atendemos en sus instalaciones' }
+    { v: 'En terreno', d: 'atendemos en sus instalaciones' },
+    { v: 'Plataforma propia', d: 'planos, informes y proyectos en línea' }
   ],
   condiciones: [
     ['Forma de pago', 'Factura mensual a 30 días.'],
