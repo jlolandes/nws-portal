@@ -101,6 +101,10 @@ td.g{color:#0f8a5f;font-weight:700}
 .contacto{margin-top:60px;padding-top:26px;border-top:1px solid rgba(255,255,255,.2);font-size:21px;color:#b9c6d6;line-height:1.6}
 .contacto b{color:#fff;font-size:24px}
 .fin .logo{position:absolute;top:80px;left:110px;height:50px;background:#fff;padding:8px 14px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:290px 290px;gap:14px;margin-top:34px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:#000}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;background:linear-gradient(180deg,transparent,rgba(11,31,58,.88));color:#fff;font-size:18px;font-weight:600}
 #ctl{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px);opacity:.55;transition:opacity .2s;display:flex;align-items:center;gap:6px;background:rgba(11,31,58,.92);padding:6px;border-radius:6px;z-index:5;font:600 14px var(--b);color:#c7d3e2}
 #ctl button{background:transparent;border:0;color:#fff;font:600 18px var(--b);width:40px;height:36px;cursor:pointer;border-radius:4px}
 #ctl:hover,#ctl:focus-within{opacity:1}#ctl button:hover{background:rgba(255,255,255,.12)}#ctl button:focus-visible{outline:2px solid var(--celeste)}
@@ -124,7 +128,7 @@ td.g{color:#0f8a5f;font-weight:700}
     </div>
     <div class="meta"><div>Cotización<b>NWS-COT-DIMARC-2026-01</b></div><div>Fecha<b>Diciembre 2026</b></div><div>Preparada por<b>Jerry Lolandes</b></div></div>
   </div>
-  <div class="foto" style="background-image:url(img/poste.jpg)" role="img" aria-label="Cámara de seguridad instalada en poste"></div>
+  <div class="foto" style="background-image:url(img/portada.jpg)" role="img" aria-label="Técnico NWS instalando cámara PTZ en altura"></div>
 </section>
 
 <section class="s" aria-label="Por qué un plan de mantención"><div class="pad">
@@ -155,9 +159,22 @@ td.g{color:#0f8a5f;font-weight:700}
     </div>
     <div class="marcas">Partners tecnológicos<b>Dahua  Hikvision  UniFi  Cisco  MikroTik  Fortinet  Starlink  Microsoft</b></div>
   </div>
-  <div class="foto" style="width:40%;background-image:url(img/visita.jpg)" role="img" aria-label="Técnicos NWS en terreno"></div>
+  <div class="foto" style="width:40%;background-image:url(img/altura.jpg)" role="img" aria-label="Técnico NWS trabajando en alzahombre"></div>
   <div class="pie" style="right:calc(40% + 80px)"><span>NetWatch Solutions SpA</span></div>
 </section>
+
+<section class="s" aria-label="Trabajos realizados"><div class="pad">
+  <div class="k">Trabajos realizados</div>
+  <h2 style="margin-top:18px">Así trabajamos en terreno.</h2>
+  <div class="gal">
+    <figure><img src="img/rack1.jpg" alt="Rack de comunicaciones ordenado con fibra, switch y patch panel"><figcaption>Rack de fibra y red, ordenado y rotulado</figcaption></figure>
+    <figure><img src="img/monitoreo.jpg" alt="Sala de monitoreo con muro de cámaras"><figcaption>Sala de monitoreo con muro de cámaras</figcaption></figure>
+    <figure><img src="img/rack3.jpg" alt="Rack con switches Cisco y grabadores Hikvision y Dahua"><figcaption>Grabadores y switches de un sistema CCTV</figcaption></figure>
+    <figure><img src="img/escalera.jpg" alt="Técnico instalando cámara en poste de iluminación"><figcaption>Instalación de cámaras en postes</figcaption></figure>
+    <figure><img src="img/rack2.jpg" alt="Gabinete de red con router, switch y UPS"><figcaption>Gabinete de red con respaldo de energía</figcaption></figure>
+    <figure><img src="img/muro.jpg" alt="Pantalla con vista de cámaras de un patio de camiones"><figcaption>Vista de cámaras para el equipo de seguridad</figcaption></figure>
+  </div>
+</div><div class="pie"><img src="../logo.png" alt=""><span>Propuesta Dimarc · Mantención CCTV y redes</span></div></section>
 
 <section class="s" aria-label="Servicios"><div class="pad">
   <div class="k">Servicios</div>
@@ -241,7 +258,7 @@ td.g{color:#0f8a5f;font-weight:700}
     <p style="font-size:22px">Revisamos cada equipo en 2 a 3 horas y en 3 días hábiles entregamos un informe de estado con fotos y el valor definitivo del plan.</p>
     <div class="req"><b>Para la visita:</b> una persona de Dimarc que nos acompañe, acceso al rack y al grabador y, si las tienen, las claves de los equipos.</div>
   </div>
-  <div class="foto" style="width:40%;background-image:url(img/cielo.jpg)" role="img" aria-label="Poste con cámara de seguridad en planta industrial"></div>
+  <div class="foto" style="width:40%;background-image:url(img/tijera.jpg)" role="img" aria-label="Técnico NWS tendiendo cableado en altura"></div>
 </section>
 
 <section class="s fin" aria-label="Contacto"><div class="pad">
@@ -253,7 +270,7 @@ td.g{color:#0f8a5f;font-weight:700}
 </div></section>
 
 </div></div>
-<div id="ctl"><button type="button" id="ant" aria-label="Diapositiva anterior">‹</button><span id="num">1 / 10</span><button type="button" id="sig" aria-label="Diapositiva siguiente">›</button><button type="button" id="full" aria-label="Pantalla completa">⤢</button></div>
+<div id="ctl"><button type="button" id="ant" aria-label="Diapositiva anterior">‹</button><span id="num">1 / 11</span><button type="button" id="sig" aria-label="Diapositiva siguiente">›</button><button type="button" id="full" aria-label="Pantalla completa">⤢</button></div>
 <script>
 (function () {
   var ss = [].slice.call(document.querySelectorAll('.s')), deck = document.getElementById('deck'), num = document.getElementById('num'), n = 0;
