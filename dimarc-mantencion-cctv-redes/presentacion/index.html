@@ -1,324 +1,277 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#06122a">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1f3a">
 <title>Presentación · Dimarc · NWS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{--noche:#06122a;--navy:#0b1f3a;--celeste:#1aa3e0;--cian:#5cc8f5;--texto:#eef5ff;--suave:#9fbcd8;--rec:#ff4d5e;--ok:#3ddc97;--warn:#ffb020;--d:'Montserrat','Segoe UI',Arial,sans-serif;color-scheme:dark}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--noche);color:var(--texto);font-family:var(--d);overflow:hidden}
-.stage{position:relative;height:100%;background:radial-gradient(110% 80% at 15% 0%,#12386e 0%,var(--noche) 60%)}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(92,200,245,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(92,200,245,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 80%)}
-.scan{position:absolute;left:0;right:0;height:140px;background:linear-gradient(180deg,transparent,rgba(92,200,245,.07),transparent);animation:scan 7s linear infinite;pointer-events:none}
-@keyframes scan{from{top:-140px}to{top:100%}}
-.hud{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 16px);left:max(18px,env(safe-area-inset-left,0px));right:max(18px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;color:var(--suave);text-transform:uppercase}
-.hud img{height:30px;background:#eef5ff;padding:4px 8px;border-radius:8px}
-.rec{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}.rec i{width:9px;height:9px;border-radius:50%;background:var(--rec);animation:blink 1.2s steps(2) infinite}
-@keyframes blink{50%{opacity:.15}}
-.scene{position:absolute;inset:0;display:grid;place-items:safe center;padding:76px max(22px,env(safe-area-inset-left,0px)) 92px max(22px,env(safe-area-inset-right,0px));opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;overflow-y:auto}
-.scene.on{opacity:1;visibility:visible;transition:opacity .7s ease}
-.box{width:min(1040px,100%);display:flex;flex-direction:column;gap:20px}
-.eyebrow{font-size:clamp(12px,1.5vw,14px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--cian)}
-h1,h2{margin:0;font-weight:800;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(38px,7.4vw,88px)}h2{font-size:clamp(28px,4.8vw,56px)}
-h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,var(--cian),var(--celeste));-webkit-background-clip:text;background-clip:text;color:transparent}
-p{margin:0;font-size:clamp(16px,2vw,21px);line-height:1.5;color:var(--suave);max-width:62ch}
-.on .up{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
-.on .up:nth-child(2){animation-delay:.15s}.on .up:nth-child(3){animation-delay:.3s}.on .up:nth-child(4){animation-delay:.45s}.on .up:nth-child(5){animation-delay:.6s}.on .up:nth-child(6){animation-delay:.75s}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.card{background:rgba(255,255,255,.045);border:1px solid rgba(92,200,245,.22);border-radius:18px;padding:20px;min-width:0}
-/* portada */
-.lente{width:clamp(90px,14vw,150px);aspect-ratio:1;border-radius:50%;border:3px solid var(--celeste);display:grid;place-items:center;position:relative;box-shadow:0 0 60px rgba(26,163,224,.35)}
-.lente::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(92,200,245,.45);animation:gira 18s linear infinite}
-.lente i{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bff0ff,var(--cian) 35%,#0b4f7a 75%);box-shadow:0 0 30px var(--cian);animation:mira 6s ease-in-out infinite}
-@keyframes gira{to{transform:rotate(360deg)}}@keyframes mira{0%,100%{transform:translate(0,0)}30%{transform:translate(18%,-8%)}65%{transform:translate(-16%,10%)}}
-.port{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center}
-/* cifras */
-.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.cifra b{display:block;font-size:clamp(40px,6vw,68px);line-height:1;font-variant-numeric:tabular-nums}
-.cifra span{display:block;margin-top:8px;font-size:14px;color:var(--suave);line-height:1.4}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid rgba(92,200,245,.35);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--texto);background:rgba(26,163,224,.08)}
-/* servicios */
-.serv{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}.serv .card{padding:14px 16px}
-.serv .card{display:flex;flex-direction:column;gap:8px;transition:transform .25s,border-color .25s}
-.serv .card:hover{transform:translateY(-4px);border-color:var(--cian)}
-.serv svg{width:28px;height:28px;stroke:var(--cian);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.serv b{font-size:17px}.serv small{font-size:13.5px;color:var(--suave);line-height:1.45}
-.serv .nuevo{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.06)}.serv .nuevo svg{stroke:var(--ok)}
-.on .serv .card{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
-/* ciclo */
-.ciclo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:p}
-.ciclo .card{position:relative;padding-top:46px}
-.ciclo .card::before{counter-increment:p;content:counter(p);position:absolute;top:14px;left:20px;width:26px;height:26px;border-radius:50%;background:var(--celeste);color:var(--navy);font-weight:800;font-size:14px;display:grid;place-items:center}
-.ciclo b{display:block;font-size:19px;margin-bottom:6px}.ciclo small{font-size:14.5px;color:var(--suave);line-height:1.5}
-.ciclo .card .f{position:absolute;top:18px;right:18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cian);font-weight:600}
-/* checklist */
-.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.check .card b{display:block;font-size:17px;margin-bottom:10px;color:var(--cian)}
-.check ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.check li{display:flex;gap:10px;font-size:14.5px;line-height:1.4;color:var(--texto);opacity:0}
-.check li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:rgba(61,220,151,.15);color:var(--ok);font-size:12px;font-weight:800;display:grid;place-items:center}
-.on .check li{animation:up .5s ease both}
-/* panel monitoreo */
-.panel{background:#081a36;border:1px solid rgba(92,200,245,.3);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.ptop{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(92,200,245,.18);font-size:13px;color:var(--suave)}
-.ptop b{color:var(--texto);font-size:14px}
-.pbody{display:grid;grid-template-columns:1.6fr 1fr;gap:0}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px}
-.tile{aspect-ratio:16/8.5;border-radius:8px;background:linear-gradient(135deg,#123a63,#0a2342);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
-.tile::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px)}
-.tile span{position:absolute;left:6px;bottom:5px;font-size:10px;color:#cfe6ff;z-index:1}
-.tile i{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);z-index:1}
-.tile.al{border-color:var(--warn)}.tile.al i{background:var(--warn);box-shadow:0 0 10px var(--warn);animation:blink 1s steps(2) infinite}
-.tile.al::before{content:"SIN SEÑAL";position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--warn);letter-spacing:.1em;z-index:1}
-.eventos{border-left:1px solid rgba(92,200,245,.18);padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px}
-.ev{display:flex;gap:10px;align-items:flex-start;line-height:1.35;color:var(--suave);opacity:0}
-.ev b{color:var(--texto);font-weight:600}.ev .t{flex:none;font-variant-numeric:tabular-nums;color:var(--cian);font-size:12px;padding-top:1px}
-.on .ev{animation:up .5s ease both}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(92,200,245,.18)}
-.kpis div{padding:12px 16px;font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.08em}.kpis b{display:block;font-size:22px;color:var(--texto);letter-spacing:0;text-transform:none;margin-top:2px}
-.nota{font-size:12.5px;color:var(--suave);opacity:.8}
-/* compromiso */
-.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.comp .card b{display:block;font-size:clamp(26px,3.4vw,38px);line-height:1.05;color:var(--cian)}
-.comp .card span{display:block;margin-top:10px;font-size:15px;color:var(--texto);line-height:1.45}
-/* inversión */
-.inv{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:stretch}
-.lineas{display:grid;gap:10px;font-variant-numeric:tabular-nums}
-.linea{display:flex;justify-content:space-between;gap:16px;font-size:clamp(15px,1.9vw,19px);padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1)}
-.linea span:last-child{white-space:nowrap}.linea.gratis span:last-child{color:var(--ok);font-weight:700}
-.precio{background:var(--celeste);color:var(--navy);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.precio small{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.precio b{font-size:clamp(40px,6vw,66px);line-height:1;font-variant-numeric:tabular-nums}
-.precio span{font-size:15px;font-weight:600}
-.precio .anual{margin-top:10px;padding-top:12px;border-top:1px solid rgba(11,31,58,.25);font-size:15px}
-/* visita */
-.visita{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,36px);align-items:center}
-.cal{width:clamp(130px,16vw,170px);border-radius:18px;overflow:hidden;background:#eef5ff;color:var(--navy);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.cal div:first-child{background:var(--rec);color:#fff;font-weight:700;letter-spacing:.14em;font-size:13px;padding:8px}
-.cal b{display:block;font-size:clamp(60px,8vw,84px);line-height:1;padding:12px 0 2px}.cal span{display:block;font-weight:600;padding-bottom:6px}.cal em{display:block;font-style:normal;font-weight:800;font-size:22px;padding-bottom:14px;color:var(--celeste)}
-.lleva{display:grid;gap:8px;margin-top:6px}.lleva div{display:flex;gap:10px;font-size:15.5px;color:var(--texto)}.lleva div::before{content:"→";color:var(--cian);font-weight:700}
-/* cierre */
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.cta a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px}
-.cta a.p{background:var(--celeste);color:var(--navy)}.cta a.s{border:1px solid rgba(255,255,255,.3);color:var(--texto)}
-.cta a:focus-visible{outline:2px solid var(--cian);outline-offset:3px}
-.firma{font-size:15px;color:var(--suave)}.firma strong{color:var(--texto)}
-/* barra */
-.barra{position:absolute;z-index:3;padding-top:22px;background:linear-gradient(180deg,transparent,var(--noche) 45%);left:max(18px,env(safe-area-inset-left,0px));right:max(18px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;align-items:center;gap:10px}
-.segs{flex:1;display:flex;gap:6px}.seg{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;cursor:pointer}.seg i{display:block;height:100%;width:0;background:var(--cian)}
-.btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--texto);font:600 13px var(--d);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--cian)}.btn:focus-visible{outline:2px solid var(--cian);outline-offset:2px}
-.num{font-size:12px;color:var(--suave);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
-@media (max-width:760px){.serv{grid-template-columns:1fr 1fr}.serv small{display:none}.serv b{font-size:15px}.tiles{gap:6px;padding:10px}.port,.visita{grid-template-columns:1fr}.inv,.pbody{grid-template-columns:1fr}.eventos{border-left:0;border-top:1px solid rgba(92,200,245,.18)}.tiles{grid-template-columns:repeat(3,1fr)}.hud .lbl{display:none}.btn.opt{display:none}}
-@media (prefers-reduced-motion:reduce){.on .up,.on .serv .card,.on .check li,.on .ev{animation:none;opacity:1}.check li,.ev{opacity:1}.scene,.scene.on{transition:none}.rec i,.scan,.lente::before,.lente i,.tile.al i{animation:none}}
+:root{--navy:#0b1f3a;--celeste:#1aa3e0;--tinta:#1f2937;--gris:#5b6675;--linea:#d9dee5;--papel:#ffffff;--h:'Montserrat',Arial,sans-serif;--b:'Public Sans',Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#2a2f36;font-family:var(--b);color:var(--tinta);overflow:hidden}
+#vista{position:fixed;inset:0;display:grid;place-items:center}
+#deck{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.s{position:absolute;inset:0;background:var(--papel);display:none;overflow:hidden}
+.s.on{display:block}
+h1,h2,h3{font-family:var(--h);color:var(--navy);margin:0;letter-spacing:-.01em}
+h1{font-size:76px;line-height:1.04;font-weight:800}
+h2{font-size:54px;line-height:1.08;font-weight:800}
+h3{font-size:26px;font-weight:700}
+p{margin:0;font-size:25px;line-height:1.55;color:var(--gris)}
+.k{font-family:var(--h);font-size:17px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--celeste)}
+.pad{position:absolute;inset:0;padding:88px 110px 110px}
+.pie{position:absolute;left:110px;right:110px;bottom:40px;display:flex;justify-content:flex-start;gap:28px;align-items:center;font-size:16px;color:#8a94a3;border-top:1px solid var(--linea);padding-top:16px}
+.pie img{height:26px}
+.raya{width:72px;height:6px;background:var(--celeste);margin:26px 0 30px}
+.foto{position:absolute;top:0;bottom:0;right:0;background-size:cover;background-position:center}
+.port .izq{position:absolute;left:0;top:0;bottom:0;width:58%;padding:80px 90px 70px 110px;display:flex;flex-direction:column}
+.port .logo{height:58px;align-self:flex-start}
+.port .cuerpo{margin-top:auto;margin-bottom:auto}
+.port .meta{display:flex;gap:48px;font-size:19px;color:var(--gris);border-top:1px solid var(--linea);padding-top:22px}
+.port .meta b{display:block;color:var(--navy);font-size:21px;margin-top:4px}
+.port .foto{width:42%}
+.port .foto::after{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--celeste)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:10px}
+.puntos{display:flex;flex-direction:column}
+.punto{display:grid;grid-template-columns:70px 1fr;padding:26px 0;border-top:1px solid var(--linea)}
+.punto:last-child{border-bottom:1px solid var(--linea)}
+.punto span{font-family:var(--h);font-weight:800;font-size:22px;color:var(--celeste);padding-top:3px}
+.punto b{display:block;font-size:26px;color:var(--navy);margin-bottom:6px}
+.punto div{font-size:21px;color:var(--gris);line-height:1.5}
+.navy{background:var(--navy)}
+.navy h2{color:#fff}.navy p{color:#b9c6d6}.navy .pie{border-color:rgba(255,255,255,.18);color:#8ea3bd}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid rgba(255,255,255,.2)}
+.cifras div{padding:30px 30px 0 0}
+.cifras b{display:block;font-family:var(--h);font-size:66px;font-weight:800;color:#fff;line-height:1}
+.cifras span{display:block;font-size:20px;color:#b9c6d6;margin-top:12px;line-height:1.45}
+.marcas{margin-top:56px;font-size:19px;color:#8ea3bd}
+.marcas b{display:block;color:#fff;font-family:var(--h);font-size:24px;font-weight:700;letter-spacing:.02em;margin-top:10px;word-spacing:18px}
+.serv{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;margin-top:40px}
+.sv{display:grid;grid-template-columns:250px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--linea);align-items:baseline}
+.sv b{font-family:var(--h);font-size:22px;color:var(--navy)}
+.sv div{font-size:19px;color:var(--gris);line-height:1.45}
+.serv .col{display:flex;flex-direction:column}
+.ciclo{display:grid;grid-template-columns:repeat(4,1fr);margin-top:90px;position:relative}
+.ciclo::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--linea)}
+.paso{padding-right:44px;position:relative}
+.paso i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-family:var(--h);font-weight:800;font-size:20px;position:relative}
+.paso small{display:block;margin-top:28px;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--celeste)}
+.paso b{display:block;font-family:var(--h);font-size:30px;color:var(--navy);margin:8px 0 14px}
+.paso div{font-size:22px;line-height:1.5;color:var(--gris)}
+.rev{display:grid;grid-template-columns:repeat(4,1fr);margin-top:50px;border-top:3px solid var(--navy)}
+.rev>div{padding:26px 30px 0 0}
+.rev h3{font-size:24px;margin-bottom:18px}
+.rev ul{margin:0;padding:0;list-style:none}
+.rev li{font-size:22px;line-height:1.4;padding:15px 0 15px 32px;border-bottom:1px solid var(--linea);position:relative;color:var(--tinta)}
+.rev li::before{content:"";position:absolute;left:2px;top:23px;width:12px;height:7px;border-left:2.5px solid var(--celeste);border-bottom:2.5px solid var(--celeste);transform:rotate(-45deg)}
+.comp{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border-top:1px solid var(--linea)}
+.comp>div{padding:34px 50px 34px 0;border-bottom:1px solid var(--linea)}
+.comp>div:nth-child(odd){border-right:1px solid var(--linea)}.comp>div:nth-child(even){padding-left:50px}
+.comp b{display:block;font-family:var(--h);font-size:40px;font-weight:800;color:var(--navy);line-height:1.1}
+.comp span{display:block;margin-top:10px;font-size:21px;color:var(--gris);line-height:1.5}
+.inv{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;margin-top:44px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:22px}
+td{padding:17px 0;border-bottom:1px solid var(--linea)}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.t td{border-top:3px solid var(--navy);border-bottom:0;font-weight:700;color:var(--navy);padding-top:20px}
+td.g{color:#0f8a5f;font-weight:700}
+.precio{background:var(--navy);color:#fff;padding:44px 46px}
+.precio small{font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8fd3f3}
+.precio b{display:block;font-family:var(--h);font-size:84px;font-weight:800;line-height:1;margin:14px 0 8px;font-variant-numeric:tabular-nums}
+.precio span{font-size:21px;color:#c7d3e2}
+.precio .an{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2);font-size:21px;color:#c7d3e2;line-height:1.5}
+.precio .an strong{color:#fff;font-size:24px}
+.banda{position:absolute;left:110px;right:110px;bottom:120px;display:flex;justify-content:space-between;align-items:center;background:#f2f5f8;border-left:6px solid var(--celeste);padding:24px 32px;font-size:22px;color:var(--tinta)}.banda b{font-family:var(--h);color:var(--navy);font-size:26px}
+.nota{margin-top:26px;font-size:18px;color:var(--gris)}
+.vis .izq{position:absolute;left:0;top:0;bottom:0;width:60%;padding:88px 80px 110px 110px}
+.vis .foto{width:40%}
+.fecha{display:flex;align-items:stretch;margin:40px 0 36px;border:2px solid var(--navy)}
+.fecha .d{background:var(--navy);color:#fff;padding:20px 30px;text-align:center;font-family:var(--h)}
+.fecha .d span{display:block;font-size:16px;font-weight:700;letter-spacing:.16em}
+.fecha .d b{display:block;font-size:72px;font-weight:800;line-height:1}
+.fecha .t{padding:20px 30px;display:flex;flex-direction:column;justify-content:center}
+.fecha .t b{font-family:var(--h);font-size:34px;color:var(--navy)}
+.fecha .t span{font-size:20px;color:var(--gris);margin-top:6px}
+.req{font-size:21px;color:var(--tinta);line-height:1.55;margin-top:22px}
+.req b{color:var(--navy)}
+.fin{background:var(--navy)}
+.fin .pad{display:flex;flex-direction:column;justify-content:center}
+.fin h2{color:#fff;font-size:64px;max-width:1100px}
+.fin p{color:#b9c6d6;margin-top:24px;max-width:1000px}
+.links{display:flex;gap:18px;margin-top:50px}
+.links a{font-family:var(--h);font-weight:700;font-size:21px;text-decoration:none;padding:18px 30px;border:2px solid #fff;color:#fff}
+.links a.p{background:var(--celeste);border-color:var(--celeste);color:var(--navy)}
+.links a:focus-visible{outline:3px solid #8fd3f3;outline-offset:3px}
+.contacto{margin-top:60px;padding-top:26px;border-top:1px solid rgba(255,255,255,.2);font-size:21px;color:#b9c6d6;line-height:1.6}
+.contacto b{color:#fff;font-size:24px}
+.fin .logo{position:absolute;top:80px;left:110px;height:50px;background:#fff;padding:8px 14px}
+#ctl{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px);opacity:.55;transition:opacity .2s;display:flex;align-items:center;gap:6px;background:rgba(11,31,58,.92);padding:6px;border-radius:6px;z-index:5;font:600 14px var(--b);color:#c7d3e2}
+#ctl button{background:transparent;border:0;color:#fff;font:600 18px var(--b);width:40px;height:36px;cursor:pointer;border-radius:4px}
+#ctl:hover,#ctl:focus-within{opacity:1}#ctl button:hover{background:rgba(255,255,255,.12)}#ctl button:focus-visible{outline:2px solid var(--celeste)}
+#ctl span{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+#giro{display:none}
+@media (orientation:portrait) and (max-width:700px){#giro{display:flex;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;right:10px;z-index:6;background:#fff;color:var(--navy);font:600 14px var(--b);padding:10px 14px;border-radius:6px;justify-content:space-between;gap:10px;align-items:center}#giro button{border:0;background:none;color:var(--celeste);font:700 14px var(--b)}}
 </style>
 </head>
 <body>
-<div class="stage" id="stage">
-  <div class="grid-bg" aria-hidden="true"></div><div class="scan" aria-hidden="true"></div>
-  <div class="hud"><img src="../logo.png" alt="NWS · NetWatch Solutions"><span class="lbl">Propuesta para Dimarc</span><span class="rec"><i></i><span id="reloj">REC 00:00</span></span></div>
+<div id="giro"><span>Gire el teléfono para ver la presentación más grande.</span><button type="button" onclick="this.parentNode.remove()">Cerrar</button></div>
+<div id="vista"><div id="deck">
 
-  <!-- 1 Portada -->
-  <section class="scene on" aria-label="Portada"><div class="box">
-    <div class="port">
-      <div class="lente up" aria-hidden="true"><i></i></div>
-      <div style="display:flex;flex-direction:column;gap:18px">
-        <div class="eyebrow up">Propuesta NWS-COT-DIMARC-2026-01 · Diciembre 2026</div>
-        <h1 class="up">Dimarc, <em>siempre a la vista.</em></h1>
-        <p class="up">Cámaras grabando, red funcionando y un equipo técnico que se adelanta a las fallas. Esta es nuestra propuesta de mantención para sus instalaciones de Av. Cerrillos.</p>
-      </div>
+<section class="s port on" aria-label="Portada">
+  <div class="izq">
+    <img class="logo" src="../logo.png" alt="NWS · NetWatch Solutions">
+    <div class="cuerpo">
+      <div class="k">Propuesta para Dimarc</div>
+      <div class="raya"></div>
+      <h1>Mantención de cámaras de seguridad y redes</h1>
+      <p style="margin-top:30px;max-width:760px">Un plan mensual para que sus cámaras graben, su red funcione y cada falla tenga un responsable.</p>
     </div>
-  </div></section>
-
-  <!-- 2 El problema -->
-  <section class="scene" aria-label="Por qué mantener"><div class="box">
-    <div class="eyebrow up">Lo que no se revisa, falla en silencio</div>
-    <h2 class="up">Una cámara se necesita <em>el día que algo pasa.</em></h2>
-    <p class="up">Un lente sucio, un disco lleno, un switch caído o una cámara desenfocada casi nunca avisan. Se descubren cuando hay que buscar una grabación y no está. La mantención existe para que ese día todo funcione.</p>
-    <div class="cifras up">
-      <div class="card cifra"><b>1</b><span>visita preventiva en terreno cada mes</span></div>
-      <div class="card cifra"><b>Remoto</b><span>monitoreo de cámaras, grabación y red</span></div>
-      <div class="card cifra"><b>1</b><span>informe mensual con el estado de cada equipo</span></div>
-    </div>
-  </div></section>
-
-  <!-- 3 Quiénes somos -->
-  <section class="scene" aria-label="Quiénes somos"><div class="box">
-    <div class="eyebrow up">NetWatch Solutions SpA</div>
-    <h2 class="up">Ingeniería en terreno, <em>no un call center.</em></h2>
-    <div class="cifras up">
-      <div class="card cifra"><b>16 años</b><span>en telecomunicaciones, redes y CCTV</span></div>
-      <div class="card cifra"><b>300+</b><span>usuarios con soporte a nivel nacional</span></div>
-      <div class="card cifra"><b>En terreno</b><span>trabajamos en sus instalaciones, con un responsable directo</span></div>
-    </div>
-    <div class="chips up"><span>Dahua</span><span>Hikvision</span><span>UniFi</span><span>Cisco</span><span>MikroTik</span><span>Fortinet</span><span>Starlink</span><span>Microsoft</span></div>
-    <p class="up" style="font-size:15px">Partners tecnológicos · Clientes industriales, de logística y de servicios en la Región Metropolitana.</p>
-  </div></section>
-
-  <!-- 4 Servicios -->
-  <section class="scene" aria-label="Servicios"><div class="box">
-    <div class="eyebrow up">Todo lo que hacemos</div>
-    <h2 class="up">De la cámara <em>a la inteligencia artificial.</em></h2>
-    <div class="serv up">
-      <div class="card" style="animation-delay:.2s"><svg viewBox="0 0 24 24"><path d="M3 7h12l4-3v10l-4-3H3z"/><path d="M7 11v5h4"/></svg><b>CCTV</b><small>Instalación, ampliación y mantención de cámaras, grabadores, cámaras de patente y detección de humo.</small></div>
-      <div class="card" style="animation-delay:.28s"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></svg><b>Redes</b><small>Cableado Cat6 y fibra, racks, switches, routers y WiFi corporativo.</small></div>
-      <div class="card" style="animation-delay:.36s"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Seguridad y conectividad</b><small>Firewall, VPN, enlaces de radio e internet satelital.</small></div>
-      <div class="card" style="animation-delay:.44s"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Soporte TI</b><small>Usuarios y equipos, correo y Microsoft 365, respaldo y antivirus.</small></div>
-      <div class="card nuevo" style="animation-delay:.52s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>Desarrollo web y digitalización</b><small>Páginas web, portales para clientes y servicios digitalizados: cotizaciones, órdenes e informes en línea.</small></div>
-      <div class="card nuevo" style="animation-delay:.6s"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4"/></svg><b>ERP y automatización con IA</b><small>Gestión de la empresa en un ERP y procesos automatizados con inteligencia artificial: reportes, correos y aprobaciones.</small></div>
-      <div class="card" style="animation-delay:.68s"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg><b>Insumos</b><small>Computadores, impresoras, discos, licencias y repuestos.</small></div>
-    </div>
-  </div></section>
-
-  <!-- 5 Cómo funciona -->
-  <section class="scene" aria-label="Cómo funciona el plan"><div class="box">
-    <div class="eyebrow up">El plan mensual, paso a paso</div>
-    <h2 class="up">Un ciclo que <em>se repite cada mes.</em></h2>
-    <div class="ciclo up">
-      <div class="card"><span class="f">En terreno</span><b>Visita preventiva</b><small>Limpieza, enfoque y revisión de cada cámara, del grabador, la red y la energía.</small></div>
-      <div class="card"><span class="f">Remoto</span><b>Monitoreo</b><small>Alertas de cámara sin señal, disco con falla o red caída, antes de que alguien lo note.</small></div>
-      <div class="card"><span class="f">Hábil</span><b>Soporte</b><small>Respuesta el mismo día hábil, recuperación de video y ajustes de usuarios y accesos.</small></div>
-      <div class="card"><span class="f">Mensual</span><b>Informe</b><small>Estado por equipo, fotos, incidencias atendidas y recomendaciones.</small></div>
-    </div>
-  </div></section>
-
-  <!-- 6 Qué revisamos -->
-  <section class="scene" aria-label="Qué revisamos"><div class="box">
-    <div class="eyebrow up">Qué revisamos en cada visita</div>
-    <h2 class="up">Nada queda <em>al azar.</em></h2>
-    <div class="check up">
-      <div class="card"><b>Cámaras</b><ul><li style="animation-delay:.4s">Limpieza de domo y lente</li><li style="animation-delay:.5s">Enfoque y ángulo</li><li style="animation-delay:.6s">Visión nocturna</li><li style="animation-delay:.7s">Conectores y fuentes</li></ul></div>
-      <div class="card"><b>Grabador</b><ul><li style="animation-delay:.8s">Discos y días de grabación</li><li style="animation-delay:.9s">Búsqueda y respaldo de video</li><li style="animation-delay:1s">Usuarios y claves</li><li style="animation-delay:1.1s">Fecha y hora sincronizadas</li></ul></div>
-      <div class="card"><b>Red</b><ul><li style="animation-delay:1.2s">Switches y puertos PoE</li><li style="animation-delay:1.3s">Caídas y latencia</li><li style="animation-delay:1.4s">Acceso remoto y app</li><li style="animation-delay:1.5s">Rotulado de cables</li></ul></div>
-      <div class="card"><b>Energía y rack</b><ul><li style="animation-delay:1.6s">UPS y autonomía</li><li style="animation-delay:1.7s">Regletas y protecciones</li><li style="animation-delay:1.8s">Orden del rack</li><li style="animation-delay:1.9s">Limpieza de polvo</li></ul></div>
-    </div>
-  </div></section>
-
-  <!-- 7 Monitoreo -->
-  <section class="scene" aria-label="Monitoreo remoto"><div class="box">
-    <div class="eyebrow up">Monitoreo remoto NWS</div>
-    <h2 class="up">Nos enteramos <em>antes que usted.</em></h2>
-    <div class="panel up">
-      <div class="ptop"><b>Panel NWS · Dimarc</b><span>Ejemplo ilustrativo</span></div>
-      <div class="pbody">
-        <div class="tiles" id="tiles"></div>
-        <div class="eventos">
-          <div class="ev" style="animation-delay:.6s"><span class="t">08:02</span><span><b>Grabación verificada</b> · todas las cámaras grabando</span></div>
-          <div class="ev" style="animation-delay:1.2s"><span class="t">11:47</span><span><b>Cámara 07 sin señal</b> · alerta enviada al técnico NWS</span></div>
-          <div class="ev" style="animation-delay:1.8s"><span class="t">11:52</span><span><b>Diagnóstico remoto</b> · puerto PoE reiniciado</span></div>
-          <div class="ev" style="animation-delay:2.4s"><span class="t">11:55</span><span><b>Cámara 07 en línea</b> · se informa a Dimarc</span></div>
-        </div>
-      </div>
-      <div class="kpis"><div>Cámaras en línea<b id="kon">11 / 12</b></div><div>Grabación<b>30 días</b></div><div>Disco<b>Sano</b></div></div>
-    </div>
-    <p class="nota up">Panel y eventos de ejemplo; los valores reales se definen tras la visita técnica.</p>
-  </div></section>
-
-  <!-- 8 Compromiso -->
-  <section class="scene" aria-label="Nuestro compromiso"><div class="box">
-    <div class="eyebrow up">Nuestro compromiso</div>
-    <h2 class="up">Reglas claras <em>desde el primer día.</em></h2>
-    <div class="comp up">
-      <div class="card"><b>Mismo día</b><span>primera respuesta remota en día hábil</span></div>
-      <div class="card"><b>48 h</b><span>hábiles para visita correctiva en terreno, si la falla lo requiere</span></div>
-      <div class="card"><b>Sin sorpresas</b><span>repuestos y reparaciones siempre con cotización y aprobación previa</span></div>
-      <div class="card"><b>Confidencial</b><span>sus grabaciones y claves se usan solo para el servicio</span></div>
-    </div>
-  </div></section>
-
-  <!-- 9 Inversión -->
-  <section class="scene" aria-label="Inversión"><div class="box">
-    <div class="eyebrow up">Inversión · valores netos en CLP</div>
-    <div class="inv up">
-      <div class="card lineas">
-        <div class="linea gratis"><span>Visita técnica y diagnóstico inicial</span><span>Sin costo</span></div>
-        <div class="linea"><span>Visita mensual preventiva en terreno</span><span>$180.000</span></div>
-        <div class="linea"><span>Monitoreo remoto</span><span>$60.000</span></div>
-        <div class="linea"><span>Soporte técnico</span><span>$50.000</span></div>
-        <div class="linea"><span>Informe mensual</span><span>$40.000</span></div>
-        <div class="linea"><span><b>Total neto mensual</b></span><span><b>$330.000</b></span></div>
-      </div>
-      <div class="precio"><small>Plan mensual</small><b>$330.000</b><span>+ IVA · $392.700 IVA incluido</span>
-        <div class="anual"><b style="font-size:inherit">Contrato anual: $297.000 + IVA al mes</b><br>10 % de descuento · $353.430 IVA incluido</div></div>
-    </div>
-    <p class="up" style="font-size:15px">Hasta 32 cámaras con un grabador y su red; se confirma en la visita técnica. Factura mensual a 30 días.</p>
-  </div></section>
-
-  <!-- 10 Visita -->
-  <section class="scene" aria-label="Visita técnica"><div class="box">
-    <div class="eyebrow up">El primer paso</div>
-    <div class="visita">
-      <div class="cal up" aria-label="Lunes 7 de diciembre de 2026, 10:00"><div>DICIEMBRE</div><b>7</b><span>Lunes</span><em>10:00</em></div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <h2 class="up">Visita técnica <em>sin costo.</em></h2>
-        <p class="up">Av. Cerrillos 4030, local 31. En 2 a 3 horas revisamos cada equipo y en 3 días hábiles les entregamos un informe de estado con fotos y el valor definitivo del plan.</p>
-        <div class="lleva up"><div>Una persona de Dimarc que nos acompañe</div><div>Acceso al rack y al grabador</div><div>Claves de los equipos, si las tienen</div></div>
-      </div>
-    </div>
-  </div></section>
-
-  <!-- 11 Cierre -->
-  <section class="scene" aria-label="Contacto"><div class="box">
-    <div class="eyebrow up">NetWatch Solutions</div>
-    <h2 class="up">Seguridad · Conectividad ·<br><em>Continuidad operacional</em></h2>
-    <p class="up">Gracias por considerarnos. Confirmen la visita del lunes y partimos.</p>
-    <div class="cta up"><a class="p" href="../">Ver la propuesta y aceptar →</a><a class="s" href="../NWS-COT-DIMARC-2026-01.pdf" target="_blank" rel="noopener">Cotización PDF</a><a class="s" href="../NWS-COT-DIMARC-2026-01-Anexo-A.pdf" target="_blank" rel="noopener">Anexo A</a></div>
-    <p class="firma up"><strong>Jerry Lolandes</strong> · Jefe de Proyecto · jlolandes@nws.cl · +56 9 9327 5874 · www.nws.cl</p>
-  </div></section>
-
-  <div class="barra">
-    <button class="btn" id="ant" type="button" aria-label="Anterior">←</button>
-    <div class="segs" id="segs"></div>
-    <span class="num" id="num">1 / 11</span>
-    <button class="btn" id="sig" type="button" aria-label="Siguiente">→</button>
-    <button class="btn opt" id="pausa" type="button">Pausar</button>
+    <div class="meta"><div>Cotización<b>NWS-COT-DIMARC-2026-01</b></div><div>Fecha<b>Diciembre 2026</b></div><div>Preparada por<b>Jerry Lolandes</b></div></div>
   </div>
-</div>
+  <div class="foto" style="background-image:url(img/poste.jpg)" role="img" aria-label="Cámara de seguridad instalada en poste"></div>
+</section>
+
+<section class="s" aria-label="Por qué un plan de mantención"><div class="pad">
+  <div class="dos">
+    <div>
+      <div class="k">Por qué un plan de mantención</div>
+      <div class="raya"></div>
+      <h2>Las fallas de un sistema de cámaras casi nunca avisan.</h2>
+      <p style="margin-top:30px">Se descubren el día que se necesita una grabación. La mantención periódica existe para que ese día todo esté funcionando.</p>
+    </div>
+    <div class="puntos">
+      <div class="punto"><span>01</span><div><b>Imagen</b>Lentes sucios, cámaras movidas o desenfocadas y visión nocturna que dejó de funcionar.</div></div>
+      <div class="punto"><span>02</span><div><b>Grabación</b>Discos llenos o con falla, grabaciones que se detienen y fecha y hora desajustadas.</div></div>
+      <div class="punto"><span>03</span><div><b>Red y energía</b>Switches o puertos caídos, cables sueltos y equipos sin respaldo ante cortes de luz.</div></div>
+    </div>
+  </div>
+</div><div class="pie"><img src="../logo.png" alt=""><span>Propuesta Dimarc · Mantención CCTV y redes</span></div></section>
+
+<section class="s navy" aria-label="Quiénes somos">
+  <div class="pad" style="right:40%;padding-right:80px">
+    <div class="k" style="color:#8fd3f3">Quiénes somos</div>
+    <div class="raya"></div>
+    <h2>NetWatch Solutions: ingeniería en terreno, con un responsable directo.</h2>
+    <div class="cifras">
+      <div><b>16</b><span>años en telecomunicaciones, redes y CCTV</span></div>
+      <div><b>300+</b><span>usuarios con soporte a nivel nacional</span></div>
+      <div><b>1</b><span>jefe de proyecto a cargo de su cuenta</span></div>
+    </div>
+    <div class="marcas">Partners tecnológicos<b>Dahua  Hikvision  UniFi  Cisco  MikroTik  Fortinet  Starlink  Microsoft</b></div>
+  </div>
+  <div class="foto" style="width:40%;background-image:url(img/visita.jpg)" role="img" aria-label="Técnicos NWS en terreno"></div>
+  <div class="pie" style="right:calc(40% + 80px)"><span>NetWatch Solutions SpA</span></div>
+</section>
+
+<section class="s" aria-label="Servicios"><div class="pad">
+  <div class="k">Servicios</div>
+  <h2 style="margin-top:18px">Todo lo que su empresa necesita en tecnología, con un solo proveedor.</h2>
+  <div class="serv">
+    <div class="col">
+      <div class="sv"><b>CCTV</b><div>Instalación, ampliación y mantención de cámaras, grabadores, cámaras de patente y detección de humo.</div></div>
+      <div class="sv"><b>Redes</b><div>Cableado Cat6 y fibra óptica, racks, switches, routers y WiFi corporativo.</div></div>
+      <div class="sv"><b>Seguridad y conectividad</b><div>Firewall, VPN, enlaces de radio e internet satelital.</div></div>
+      <div class="sv"><b>Soporte TI</b><div>Usuarios y equipos, correo y Microsoft 365, respaldo y antivirus.</div></div>
+    </div>
+    <div class="col">
+      <div class="sv"><b>Páginas web y digitalización</b><div>Sitios web, portales para clientes y servicios en línea: cotizaciones, órdenes de trabajo e informes.</div></div>
+      <div class="sv"><b>ERP y automatización con IA</b><div>Gestión de la empresa en un ERP y procesos automatizados: reportes, correos, aprobaciones y tareas repetitivas.</div></div>
+      <div class="sv"><b>Insumos</b><div>Computadores, notebooks, impresoras y tóner, discos, licencias y repuestos.</div></div>
+    </div>
+  </div>
+</div><div class="pie"><img src="../logo.png" alt=""><span>Propuesta Dimarc · Mantención CCTV y redes</span></div></section>
+
+<section class="s" aria-label="El plan mensual"><div class="pad">
+  <div class="k">El plan mensual</div>
+  <h2 style="margin-top:18px">Cuatro servicios que se repiten cada mes.</h2>
+  <div class="ciclo">
+    <div class="paso"><i>01</i><small>En terreno</small><b>Visita preventiva</b><div>Un técnico revisa y limpia cada cámara, el grabador, la red y la energía.</div></div>
+    <div class="paso"><i>02</i><small>Remoto</small><b>Monitoreo</b><div>Alertas de cámara sin señal, disco con falla o caída de la red.</div></div>
+    <div class="paso"><i>03</i><small>Horario hábil</small><b>Soporte</b><div>Atención de incidencias, recuperación de video y ajustes de usuarios y accesos.</div></div>
+    <div class="paso"><i>04</i><small>Fin de mes</small><b>Informe</b><div>Estado de cada equipo, fotos de los trabajos y recomendaciones.</div></div>
+  </div>
+  <div class="banda"><span>Todo incluido en un valor fijo mensual</span><b>$330.000 + IVA</b></div>
+</div><div class="pie"><img src="../logo.png" alt=""><span>Propuesta Dimarc · Mantención CCTV y redes</span></div></section>
+
+<section class="s" aria-label="Qué revisamos"><div class="pad">
+  <div class="k">Alcance de la visita preventiva</div>
+  <h2 style="margin-top:18px">Lo que revisamos en cada visita.</h2>
+  <div class="rev">
+    <div><h3>Cámaras</h3><ul><li>Limpieza de domo y lente</li><li>Enfoque y ángulo de visión</li><li>Visión nocturna</li><li>Conectores y fuentes</li></ul></div>
+    <div><h3>Grabador</h3><ul><li>Estado de los discos</li><li>Días de grabación disponibles</li><li>Búsqueda y respaldo de video</li><li>Usuarios, claves, fecha y hora</li></ul></div>
+    <div><h3>Red</h3><ul><li>Switches y puertos PoE</li><li>Caídas y latencia</li><li>Acceso remoto y app</li><li>Orden y rotulado de cables</li></ul></div>
+    <div><h3>Energía y rack</h3><ul><li>UPS y autonomía</li><li>Regletas y protecciones</li><li>Orden del rack</li><li>Limpieza de polvo</li></ul></div>
+  </div>
+  <div class="banda"><span>Cada visita termina con un acta firmada y fotos de los trabajos realizados.</span><b>Acta + fotos</b></div>
+</div><div class="pie"><img src="../logo.png" alt=""><span>Propuesta Dimarc · Mantención CCTV y redes</span></div></section>
+
+<section class="s" aria-label="Condiciones de trabajo"><div class="pad">
+  <div class="k">Condiciones de trabajo</div>
+  <h2 style="margin-top:18px">Cómo trabajamos con Dimarc.</h2>
+  <div class="comp">
+    <div><b>El mismo día hábil</b><span>primera respuesta remota ante una incidencia. Si se requiere terreno, visita correctiva dentro de 48 horas hábiles.</span></div>
+    <div><b>Aprobación previa</b><span>todo repuesto o reparación se cotiza antes y se ejecuta solo con su aprobación por escrito.</span></div>
+    <div><b>Acta en cada visita</b><span>visita mensual agendada con 48 horas de aviso, en horario hábil, con acta firmada al término.</span></div>
+    <div><b>Confidencialidad</b><span>sus grabaciones y claves se usan solo para el servicio y no se comparten con terceros.</span></div>
+  </div>
+</div><div class="pie"><img src="../logo.png" alt=""><span>Propuesta Dimarc · Mantención CCTV y redes</span></div></section>
+
+<section class="s" aria-label="Inversión"><div class="pad">
+  <div class="k">Inversión</div>
+  <h2 style="margin-top:18px">Plan mensual de mantención CCTV y redes.</h2>
+  <div class="inv">
+    <div>
+      <table>
+        <tr><td>Visita técnica y diagnóstico inicial</td><td class="g">Sin costo</td></tr>
+        <tr><td>Visita mensual preventiva en terreno</td><td>$180.000</td></tr>
+        <tr><td>Monitoreo remoto</td><td>$60.000</td></tr>
+        <tr><td>Soporte técnico</td><td>$50.000</td></tr>
+        <tr><td>Informe mensual</td><td>$40.000</td></tr>
+        <tr class="t"><td>Total neto mensual</td><td>$330.000</td></tr>
+      </table>
+      <div class="nota">Valores netos en pesos chilenos. Considera hasta 32 cámaras con un grabador y su red; se confirma en la visita técnica. Factura mensual a 30 días.</div>
+    </div>
+    <div class="precio"><small>Valor mensual</small><b>$330.000</b><span>+ IVA · $392.700 IVA incluido</span>
+      <div class="an"><strong>Contrato anual: $297.000 + IVA al mes</strong><br>10 % de descuento · $353.430 IVA incluido</div></div>
+  </div>
+</div><div class="pie"><img src="../logo.png" alt=""><span>Propuesta Dimarc · Mantención CCTV y redes</span></div></section>
+
+<section class="s vis" aria-label="Visita técnica">
+  <div class="izq">
+    <div class="k">Primer paso</div>
+    <div class="raya"></div>
+    <h2>Visita técnica de diagnóstico, sin costo.</h2>
+    <div class="fecha"><div class="d"><span>DIC</span><b>7</b></div><div class="t"><b>Lunes 7 de diciembre · 10:00</b><span>Av. Cerrillos 4030, local 31, Pedro Aguirre Cerda</span></div></div>
+    <p style="font-size:22px">Revisamos cada equipo en 2 a 3 horas y en 3 días hábiles entregamos un informe de estado con fotos y el valor definitivo del plan.</p>
+    <div class="req"><b>Para la visita:</b> una persona de Dimarc que nos acompañe, acceso al rack y al grabador y, si las tienen, las claves de los equipos.</div>
+  </div>
+  <div class="foto" style="width:40%;background-image:url(img/cielo.jpg)" role="img" aria-label="Poste con cámara de seguridad en planta industrial"></div>
+</section>
+
+<section class="s fin" aria-label="Contacto"><div class="pad">
+  <img class="logo" src="../logo.png" alt="NWS · NetWatch Solutions">
+  <h2>Gracias por considerarnos.</h2>
+  <p>Confirmen la visita del lunes y en una semana Dimarc tendrá el diagnóstico completo de sus cámaras y su red.</p>
+  <div class="links"><a class="p" href="../">Ver la propuesta y aceptar</a><a href="../NWS-COT-DIMARC-2026-01.pdf" target="_blank" rel="noopener">Cotización PDF</a><a href="../NWS-COT-DIMARC-2026-01-Anexo-A.pdf" target="_blank" rel="noopener">Anexo A</a></div>
+  <div class="contacto"><b>Jerry Lolandes</b> · Jefe de Proyecto, NetWatch Solutions SpA<br>jlolandes@nws.cl · +56 9 9327 5874 · www.nws.cl</div>
+</div></section>
+
+</div></div>
+<div id="ctl"><button type="button" id="ant" aria-label="Diapositiva anterior">‹</button><span id="num">1 / 10</span><button type="button" id="sig" aria-label="Diapositiva siguiente">›</button><button type="button" id="full" aria-label="Pantalla completa">⤢</button></div>
 <script>
 (function () {
-  var esc = [].slice.call(document.querySelectorAll('.scene'));
-  var dur = [6000, 8000, 8000, 10000, 8500, 9000, 9500, 8000, 9500, 9000, 8000];
-  var segs = document.getElementById('segs'), reloj = document.getElementById('reloj'), num = document.getElementById('num'), btnP = document.getElementById('pausa');
-  var tiles = document.getElementById('tiles');
-  for (var c = 1; c <= 12; c++) { var t = document.createElement('div'); t.className = 'tile'; t.innerHTML = '<i></i><span>CAM ' + (c < 10 ? '0' : '') + c + '</span>'; if (c === 7) t.id = 'c7'; tiles.appendChild(t); }
-  esc.forEach(function (_, i) { var s = document.createElement('div'); s.className = 'seg'; s.title = 'Ir a ' + (i + 1); s.appendChild(document.createElement('i')); s.onclick = function () { ir(i); }; segs.appendChild(s); });
-  var barras = segs.querySelectorAll('.seg i'), actual = 0, inicio = performance.now(), pausado = false, pausaEn = 0, demo = [];
-  function monitoreo() {
-    demo.forEach(clearTimeout); demo = [];
-    var c7 = document.getElementById('c7'), k = document.getElementById('kon');
-    c7.classList.remove('al'); k.textContent = '12 / 12';
-    demo.push(setTimeout(function () { c7.classList.add('al'); k.textContent = '11 / 12'; }, 1200));
-    demo.push(setTimeout(function () { c7.classList.remove('al'); k.textContent = '12 / 12'; }, 2600));
-  }
-  function ir(n) {
-    n = Math.max(0, Math.min(esc.length - 1, n));
-    esc.forEach(function (e, i) { e.classList.toggle('on', i === n); });
-    barras.forEach(function (b, i) { b.style.width = i < n ? '100%' : '0%'; });
-    actual = n; inicio = performance.now(); pausaEn = 0; num.textContent = (n + 1) + ' / ' + esc.length;
-    if (esc[n].getAttribute('aria-label') === 'Monitoreo remoto') monitoreo();
-  }
-  function tick(t) {
-    if (!pausado) {
-      var p = Math.min(1, (t - inicio) / dur[actual]);
-      barras[actual].style.width = (p * 100) + '%';
-      var s = 0; for (var i = 0; i < actual; i++) s += dur[i]; s = Math.floor((s + p * dur[actual]) / 1000);
-      reloj.textContent = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-      if (p >= 1) { if (actual < esc.length - 1) ir(actual + 1); else { pausado = true; btnP.textContent = 'Repetir'; } }
-    }
-    requestAnimationFrame(tick);
-  }
-  function pausar(v) { pausado = v; if (v) { pausaEn = performance.now() - inicio; btnP.textContent = 'Reproducir'; } else { inicio = performance.now() - pausaEn; btnP.textContent = 'Pausar'; } }
-  btnP.onclick = function () { if (btnP.textContent === 'Repetir') { ir(0); pausar(false); } else pausar(!pausado); };
-  document.getElementById('ant').onclick = function () { ir(actual - 1); };
-  document.getElementById('sig').onclick = function () { ir(actual + 1); };
+  var ss = [].slice.call(document.querySelectorAll('.s')), deck = document.getElementById('deck'), num = document.getElementById('num'), n = 0;
+  function ajustar() { var k = Math.min(innerWidth / 1600, innerHeight / 900); deck.style.transform = 'scale(' + k + ')'; }
+  function ir(i) { n = Math.max(0, Math.min(ss.length - 1, i)); ss.forEach(function (s, j) { s.classList.toggle('on', j === n); }); num.textContent = (n + 1) + ' / ' + ss.length; try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) {} }
+  document.getElementById('ant').onclick = function () { ir(n - 1); };
+  document.getElementById('sig').onclick = function () { ir(n + 1); };
+  document.getElementById('full').onclick = function () { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); };
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') ir(actual + 1);
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') ir(actual - 1);
-    else if (e.key === ' ') { e.preventDefault(); btnP.click(); }
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) > -1) { e.preventDefault(); ir(n + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) > -1) { e.preventDefault(); ir(n - 1); }
+    else if (e.key === 'Home') ir(0); else if (e.key === 'End') ir(ss.length - 1);
   });
-  var x0 = null; document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  document.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) ir(actual + (dx < 0 ? 1 : -1)); x0 = null; });
-  requestAnimationFrame(tick);
+  document.getElementById('vista').addEventListener('click', function (e) { if (e.target.closest('a')) return; ir(e.clientX > innerWidth / 2 ? n + 1 : n - 1); });
+  var x0 = null; addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) ir(n + (dx < 0 ? 1 : -1)); x0 = null; });
+  addEventListener('resize', ajustar); ajustar();
+  var h = parseInt(location.hash.slice(1), 10); ir(isNaN(h) ? 0 : h - 1);
 })();
 </script>
 </body></html>
