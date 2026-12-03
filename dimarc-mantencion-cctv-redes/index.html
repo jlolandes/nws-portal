@@ -18,10 +18,10 @@ window.PROPUESTA = {
   cliente: 'Dimarc · Av. Cerrillos 4030, local 31, PAC', contacto_cliente: 'Marlies Guajardo',
   linea: 'Mantención CCTV · Redes',
   titulo: 'Cámaras que no solo graban: detectan, avisan y quedan documentadas.',
-  bajada: 'Un plan mensual de mantención, monitoreo y soporte para las cámaras y la red de Dimarc, con reglas de inteligencia artificial configuradas a su medida y un plano en línea de todo su sistema. Parte con una visita técnica de diagnóstico sin costo.',
+  bajada: 'Un plan mensual de mantención, monitoreo y soporte para las cámaras y la red de Dimarc, más un mes de prueba sin costo del Módulo Cámaras Inteligentes: reglas de inteligencia artificial a su medida y un plano en línea de todo su sistema. Parte con una visita técnica de diagnóstico sin costo.',
   resumen: [
     { t: 'Lo que necesita', d: 'Mantener en buen estado las cámaras de seguridad y la red, con un responsable técnico que revise los equipos y responda ante fallas.' },
-    { t: 'Lo que proponemos', d: 'Una visita técnica inicial sin costo y luego un plan mensual: visita preventiva, monitoreo, soporte, informe, reglas de detección con IA y acceso a la Plataforma NWS.' },
+    { t: 'Lo que proponemos', d: 'Una visita técnica inicial sin costo, un plan mensual de mantención y un mes de prueba sin costo del Módulo Cámaras Inteligentes, que después Dimarc decide si mantiene.' },
     { t: 'Lo que obtiene', d: 'Alertas de intrusos en su celular, grabaciones disponibles cuando las necesite, fallas detectadas a tiempo y un plano en línea con el estado de cada cámara.' }
   ],
   solucion: {
@@ -37,7 +37,7 @@ window.PROPUESTA = {
     ]
   },
   extra: {
-    etiqueta: 'Más que cámaras que graban',
+    etiqueta: 'Módulo Cámaras Inteligentes · primer mes sin costo',
     titulo: 'Sus cámaras trabajando para Dimarc',
     bajada: 'Una cámara bien configurada no solo graba: vigila, distingue lo importante y le avisa. Configuramos la analítica con inteligencia artificial de sus equipos y dejamos todo su sistema documentado en nuestra plataforma.',
     bloques: [
@@ -48,24 +48,27 @@ window.PROPUESTA = {
       { nombre: 'Plataforma NWS de planos', sub: 'Su sistema en línea',
         incluye: ['Plano interactivo de sus instalaciones con cada cámara ubicada', 'Ficha por cámara: foto, modelo, IP, sector y estado', 'Plano de la red: rack, switches y conexiones', 'Informes de mantención e historial de visitas en línea', 'Acceso desde el computador o el celular'] }
     ],
-    nota: 'La analítica con IA se configura en las cámaras y grabadores compatibles; si algún equipo no la soporta, se lo indicamos en el informe inicial con una alternativa cotizada aparte.'
+    nota: 'Primer mes sin costo para que Dimarc lo pruebe. Desde el segundo mes, $90.000 + IVA al mes, solo si Dimarc lo confirma por escrito; si no, se desactivan la Plataforma NWS y el ajuste de reglas, sin costo. La analítica se configura en cámaras y grabadores compatibles; si algún equipo no la soporta, se lo indicamos en el informe inicial.'
   },
   plan_titulo: 'Cómo partimos',
   plan: [
     { t: 'Propuesta', d: 'Revisión de esta propuesta por Dimarc.', estado: 'ahora' },
     { t: 'Visita técnica', d: 'Diagnóstico sin costo en Av. Cerrillos 4030: miércoles 9 de diciembre a las 10:00.' },
-    { t: 'Informe inicial', d: 'Estado de cada equipo, plano en la Plataforma NWS y propuesta de reglas con IA.' },
+    { t: 'Informe inicial', d: 'Estado de cada equipo, plano en la Plataforma NWS y reglas con IA activas para el mes de prueba.' },
     { t: 'Inicio del plan', d: 'Dentro de 5 días hábiles desde la aceptación.' },
-    { t: 'Mantención mensual', d: 'Visita, monitoreo, soporte, ajuste de reglas e informe cada mes.' }
+    { t: 'Mantención mensual', d: 'Visita, monitoreo, soporte e informe cada mes. Al cierre del primer mes, Dimarc decide si mantiene el Módulo Cámaras Inteligentes.' }
   ],
   inversion: {
     titulo: 'Inversión',
     bajada: 'Valores netos en pesos chilenos. La visita técnica inicial no tiene costo.',
     grupos: [
-      { id: 'plan', nombre: 'Plan mensual de mantención CCTV y redes', detalle: 'Visita preventiva, monitoreo, soporte, informe, reglas con IA y Plataforma NWS', pago: 'mensual',
-        items: [['Visita técnica de levantamiento y diagnóstico (inicial)', 1, 0], ['Visita mensual preventiva en terreno', 1, 180000], ['Monitoreo remoto de cámaras, grabación y red', 1, 60000], ['Soporte técnico remoto y atención de incidencias', 1, 50000], ['Informe mensual de estado', 1, 40000], ['Configuración y ajuste de reglas con IA (cámaras compatibles)', 1, 0], ['Acceso a la Plataforma NWS de planos e informes', 1, 0]] }
+      { id: 'plan', nombre: 'Plan mensual de mantención CCTV y redes', detalle: 'Visita preventiva, monitoreo, soporte e informe', pago: 'mensual',
+        items: [['Visita técnica de levantamiento y diagnóstico (inicial)', 1, 0], ['Visita mensual preventiva en terreno', 1, 180000], ['Monitoreo remoto de cámaras, grabación y red', 1, 60000], ['Soporte técnico remoto y atención de incidencias', 1, 50000], ['Informe mensual de estado', 1, 40000]] }
+,
+      { id: 'ia', opcional: true, marcado: false, nombre: 'Módulo Cámaras Inteligentes (opcional)', detalle: 'Primer mes sin costo · marque para mantenerlo desde el segundo mes', pago: 'mensual',
+        items: [['Reglas con IA: configuración, revisión de alertas y ajuste mensual (cámaras compatibles)', 1, 90000], ['Plataforma NWS de planos, fichas e informes en línea', 1, 0]] }
     ],
-    nota_mensual: 'Con contrato anual: $297.000 neto al mes ($353.430 con IVA), 10 % de descuento.'
+    nota_mensual: 'Con contrato anual, el plan baja a $297.000 neto al mes (10 % de descuento). El Módulo Cámaras Inteligentes no se cobra el primer mes.'
   },
   porque: [
     { v: '16 años', d: 'en telecomunicaciones, redes y CCTV' },
