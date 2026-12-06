@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Plano satelital · KDM ETQ estacionamiento de camiones</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;background:#0b1f3a;color:#fff}
+header{padding:12px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+h1{font-size:18px;margin:0}header p{margin:3px 0 0;color:#b8c6dd;font-size:13px}
+#map{position:absolute;top:64px;left:0;right:0;bottom:0}
+.lg{position:absolute;z-index:500;bottom:16px;left:12px;background:rgba(11,31,58,.92);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;max-width:300px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.pin{background:none;border:0}.pin div{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 13px Inter,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px #0009}
+.lbl{background:rgba(11,31,58,.88);color:#fff;border:0;border-radius:6px;font:600 12px Inter,sans-serif;box-shadow:none;padding:3px 7px}
+.lbl:before{display:none}
+.ttl{color:#0b1f3a;font:13px/1.45 Inter,sans-serif}.ttl b{display:block;font-size:14px}
+@media(max-width:600px){#map{top:84px}.lg{font-size:12px;max-width:230px}}
+</style></head><body>
+<header><div><h1>Plano satelital · Estacionamiento de camiones ETQ (Zyklus)</h1><p>NWS-COT-KDM-2026-10 Rev. 1 · KDM S.A., Quilicura · −33.369676, −70.700801 · ubicaciones a confirmar en recorrido con KDM</p></div></header>
+<div id="map"></div>
+<div class="lg"><b>Leyenda</b><br>
+<i style="background:#f5a623"></i>Estacionamiento de camiones<br>
+<i style="background:#1aa3e0"></i>Cámaras dual 8 MP + PTZ 4 MP (1–3)<br>
+<i style="background:#00b06b"></i>Cámara provisoria PT Dual D1 (P)<br>
+<i style="background:#7c4dff"></i>Enlace Hikvision 5 GHz AP ↔ CPE<br>
+<i style="background:#e5484d"></i>Nodo IP66: switch PoE, UPS, tablero</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const map=L.map('map',{zoomControl:true,attributionControl:true}).setView([-33.36995,-70.70095],18);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Imagen © Esri, Maxar · Propuesta NWS'}).addTo(map);
+const pin=(ll,txt,col,tip,info)=>L.marker(ll,{icon:L.divIcon({className:'pin',html:`<div style="background:${col}">${txt}</div>`,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map).bindTooltip(tip,{permanent:true,direction:'right',offset:[14,0],className:'lbl'}).bindPopup(`<div class="ttl">${info}</div>`);
+L.polygon([[-33.369294,-70.701828],[-33.369327,-70.701071],[-33.369926,-70.700394],[-33.370093,-70.700593],[-33.369926,-70.701469],[-33.36956,-70.701867]],{color:'#f5a623',weight:2,fillOpacity:.18,dashArray:'6 4'}).addTo(map).bindTooltip('Estacionamiento de camiones',{permanent:true,direction:'center',className:'lbl'});
+const fov=(c,deg,r,col)=>{const p=[c];for(let a=deg-45;a<=deg+45;a+=5){const t=a*Math.PI/180;p.push([c[0]+r*Math.cos(t)/111320,c[1]+r*Math.sin(t)/(111320*Math.cos(c[0]*Math.PI/180))])}L.polygon(p,{color:col,weight:1,fillOpacity:.15,interactive:false}).addTo(map)};
+const C1=[-33.369594,-70.700633],C2=[-33.36948,-70.701748],C3=[-33.370039,-70.700529],P=[-33.369826,-70.700712],N=[-33.369773,-70.700752],AP=[-33.370479,-70.70119];
+fov(C1,250,55,'#1aa3e0');fov(C2,110,60,'#1aa3e0');fov(C3,305,55,'#1aa3e0');
+const cam='Dahua DH-SDT3E410-8P · 8 MP fijo + PTZ 4 MP 10×, autotracking, luz y sirena · reglas IVS 20:00–07:00';
+pin(C1,'1','#1aa3e0','Cámara 1 · estructura vía férrea','<b>Cámara 1</b>Estructura junto a la vía férrea, mirando al estacionamiento.<br>'+cam);
+pin(C2,'2','#1aa3e0','Cámara 2 · esquina contenedores','<b>Cámara 2</b>Esquina opuesta, lado contenedores.<br>'+cam);
+pin(C3,'3','#1aa3e0','Cámara 3 · cerco vía férrea','<b>Cámara 3</b>Cerco del lado de la vía férrea.<br>'+cam);
+pin(P,'P','#00b06b','Provisoria PT Dual D1 · .32','<b>Cámara provisoria</b>Dahua PT Dual D1 (DH-P5D-5F-PV) · 192.168.230.32 · operativa desde el 06-12-2026.');
+pin(N,'N','#e5484d','Nodo IP66 + CPE .31','<b>Nodo Zyklus</b>Gabinete IP66 con switch PoE, UPS y tablero.<br>CPE Hikvision 192.168.230.31');
+pin(AP,'AP','#7c4dff','AP .30 · Plataforma','<b>AP Plataforma</b>Hikvision DS-3WF3000-EI-5AC/P · 192.168.230.30 · llega a la red del NVR.');
+const d=Math.round(map.distance(AP,N));
+L.polyline([AP,N],{color:'#7c4dff',weight:4,dashArray:'8 6'}).addTo(map).bindTooltip(`Enlace 5 GHz · ≈${d} m`,{permanent:true,className:'lbl'});
+[C1,C2,C3,P].forEach(c=>L.polyline([N,c],{color:'#ffffff',weight:2,opacity:.7}).addTo(map));
+</script></body></html>

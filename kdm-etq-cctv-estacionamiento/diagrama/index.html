@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Esquema de red · KDM ETQ estacionamiento de camiones</title>
+<style>body{margin:0;background:#f5f7fa;font-family:Inter,system-ui,sans-serif;color:#0b1f3a}header{padding:16px 20px 4px}h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:#55607a;font-size:13px}
+.w{padding:8px 12px 20px}svg{width:100%;height:auto;max-width:1200px;display:block;margin:auto;background:#fff;border-radius:12px;box-shadow:0 2px 14px #0b1f3a14}
+text{font-family:Inter,system-ui,sans-serif}.t{font-size:15px;font-weight:700;fill:#0b1f3a}.s{font-size:12px;fill:#4a5874}.ip{font-size:12px;font-weight:700;fill:#0b7cb3}.zn{font-size:13px;font-weight:800;letter-spacing:.12em;fill:#66758c}
+table{width:calc(100% - 24px);max-width:1200px;margin:16px auto;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:14px}th{background:#0b1f3a;color:#fff;text-align:left;padding:9px}td{padding:8px 9px;border-bottom:1px solid #e3e8f0}</style></head><body>
+<header><h1>Esquema de red y alertas · CCTV estacionamiento de camiones ETQ</h1><p>NWS-COT-KDM-2026-10 Rev. 1 · red CCTV 192.168.230.0/24 · IP de cámaras definitivas a asignar en la instalación</p></header>
+<div class="w"><svg viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7cb3"/></marker></defs>
+<rect x="20" y="20" width="360" height="520" rx="16" fill="#eef4fb"/><text x="40" y="50" class="zn">PLATAFORMA · RED KDM</text>
+<rect x="760" y="20" width="420" height="520" rx="16" fill="#fff6ea"/><text x="780" y="50" class="zn">ZYKLUS · ESTACIONAMIENTO</text>
+<g><rect x="50" y="80" width="300" height="70" rx="10" fill="#fff" stroke="#0b1f3a" stroke-width="1.5"/><text x="66" y="108" class="t">NVR existente KDM</text><text x="66" y="130" class="s">Grabación 24/7 · +1 disco 8 TB (≈30 días)</text></g>
+<g><rect x="50" y="190" width="300" height="70" rx="10" fill="#fff" stroke="#0b1f3a" stroke-width="1.5"/><text x="66" y="218" class="t">Switch Dahua 8 PoE (llegada)</text><text x="66" y="240" class="s">Conecta el enlace a la red del NVR</text></g>
+<g><rect x="50" y="300" width="300" height="70" rx="10" fill="#f1ecff" stroke="#7c4dff" stroke-width="1.5"/><text x="66" y="328" class="t">AP Hikvision DS-3WF3000</text><text x="66" y="350" class="ip">192.168.230.30</text></g>
+<g><rect x="50" y="420" width="140" height="90" rx="10" fill="#fff" stroke="#0b1f3a" stroke-width="1.5"/><text x="64" y="448" class="t">Central</text><text x="64" y="468" class="s">Monitor con</text><text x="64" y="484" class="s">popup de alarma</text></g>
+<g><rect x="210" y="420" width="140" height="90" rx="10" fill="#fff" stroke="#0b1f3a" stroke-width="1.5"/><text x="224" y="448" class="t">App DMSS</text><text x="224" y="468" class="s">Aviso al celular</text><text x="224" y="484" class="s">de supervisores</text></g>
+<line x1="200" y1="150" x2="200" y2="190" stroke="#0b1f3a" stroke-width="3"/><line x1="200" y1="260" x2="200" y2="300" stroke="#0b1f3a" stroke-width="3"/>
+<path d="M50 115 H34 V465 H44" fill="none" stroke="#0b7cb3" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M350 115 H366 V465 H356" fill="none" stroke="#0b7cb3" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M350 335 C 520 290, 610 290, 790 335" fill="none" stroke="#7c4dff" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="570" y="250" text-anchor="middle" class="t" fill="#7c4dff">Enlace inalámbrico 5 GHz · ≈90 m</text><text x="570" y="270" text-anchor="middle" class="s">867 Mbps · SSID NWS-ENLACE-ZIKLUS · WPA2</text>
+<g><rect x="790" y="300" width="360" height="70" rx="10" fill="#f1ecff" stroke="#7c4dff" stroke-width="1.5"/><text x="806" y="328" class="t">CPE Hikvision DS-3WF3000</text><text x="806" y="350" class="ip">192.168.230.31</text></g>
+<g><rect x="790" y="190" width="360" height="80" rx="10" fill="#fff" stroke="#e5484d" stroke-width="1.5"/><text x="806" y="218" class="t">Nodo gabinete IP66</text><text x="806" y="240" class="s">Switch industrial 8 PoE · UPS 1000 VA · tablero IP65</text><text x="806" y="258" class="s">Protectores de sobretensión PoE</text></g>
+<line x1="970" y1="270" x2="970" y2="300" stroke="#0b1f3a" stroke-width="3"/>
+<g font-size="12"><rect x="790" y="80" width="105" height="80" rx="10" fill="#e6f4fb" stroke="#1aa3e0"/><text x="802" y="104" class="t">Cámara 1</text><text x="802" y="124" class="s">8 MP + PTZ</text><text x="802" y="142" class="s">vía férrea</text>
+<rect x="917" y="80" width="105" height="80" rx="10" fill="#e6f4fb" stroke="#1aa3e0"/><text x="929" y="104" class="t">Cámara 2</text><text x="929" y="124" class="s">8 MP + PTZ</text><text x="929" y="142" class="s">contenedores</text>
+<rect x="1044" y="80" width="105" height="80" rx="10" fill="#e6f4fb" stroke="#1aa3e0"/><text x="1056" y="104" class="t">Cámara 3</text><text x="1056" y="124" class="s">8 MP + PTZ</text><text x="1056" y="142" class="s">cerco férrea</text></g>
+<line x1="842" y1="160" x2="842" y2="190" stroke="#1aa3e0" stroke-width="3"/><line x1="970" y1="160" x2="970" y2="190" stroke="#1aa3e0" stroke-width="3"/><line x1="1096" y1="160" x2="1096" y2="190" stroke="#1aa3e0" stroke-width="3"/>
+<g><rect x="790" y="420" width="360" height="90" rx="10" fill="#e5f5ee" stroke="#0f8a5f" stroke-width="1.5"/><text x="806" y="448" class="t">Cámara provisoria PT Dual D1</text><text x="806" y="468" class="ip">192.168.230.32</text><text x="806" y="488" class="s">Operativa desde el 06-12 · fuente 12 V propia</text></g>
+<line x1="1000" y1="370" x2="1000" y2="420" stroke="#0f8a5f" stroke-width="3"/>
+<text x="570" y="420" text-anchor="middle" class="s">De 20:00 a 07:00 la cámara detecta persona o vehículo →</text><text x="570" y="438" text-anchor="middle" class="s">enciende luz y sirena, el PTZ lo sigue y el NVR avisa</text><text x="570" y="456" text-anchor="middle" class="s">a la central y a la app DMSS.</text>
+</svg></div>
+<table><tr><th>Equipo</th><th>Ubicación</th><th>IP</th><th>Estado</th></tr>
+<tr><td>AP Hikvision DS-3WF3000-EI-5AC/P</td><td>Plataforma</td><td>192.168.230.30</td><td>Configurado 06-12</td></tr>
+<tr><td>CPE Hikvision DS-3WF3000-EI-5AC/P</td><td>Zyklus</td><td>192.168.230.31</td><td>Configurado 06-12</td></tr>
+<tr><td>Cámara PT Dual D1 (provisoria)</td><td>Zyklus</td><td>192.168.230.32</td><td>Configurada 06-12</td></tr>
+<tr><td>Cámaras 1 a 3 DH-SDT3E410-8P</td><td>Estacionamiento</td><td>A asignar</td><td>Propuesta</td></tr>
+<tr><td>Nodo IP66 (switch, UPS, tablero)</td><td>Zyklus</td><td>—</td><td>Propuesta</td></tr></table>
+</body></html>
