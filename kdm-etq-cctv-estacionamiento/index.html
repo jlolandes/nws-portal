@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<title>Propuesta NWS · KDM ETQ · CCTV estacionamiento de camiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../_propuesta/propuesta.css">
+</head>
+<body>
+<script>
+window.PROPUESTA = {
+  numero: 'NWS-COT-KDM-2026-10', erp: 'COT-2026-9903',
+  fecha: '6 de diciembre de 2026', validez: '5 de enero de 2027',
+  cliente: 'KDM S.A. · Estación de Transferencia Quilicura', contacto_cliente: 'Cristián Sepúlveda',
+  linea: 'Seguridad · CCTV',
+  titulo: 'Los camiones vigilados toda la noche, con aviso apenas alguien se acerque.',
+  bajada: 'Tres cámaras Dahua TiOC de alta resolución sobre el estacionamiento de camiones de ETQ, con luz y sirena disuasivas y alertas automáticas a la central y al celular.',
+  resumen: [
+    { t: 'Lo que necesita', d: 'La noche del 04 al 05-12 forzaron las cabinas de dos tractos (KR-GD92 y JX-ZF80). La cámara 64 cubre la zona, pero desde muy lejos para identificar personas.' },
+    { t: 'Lo que proponemos', d: '3 cámaras 8 MP + 4 MP con zoom 10× y seguimiento automático, en un nodo propio con switch PoE, UPS y tablero, enlazado por radio al NVR existente.' },
+    { t: 'Lo que obtiene', d: 'Imagen a color de noche, alertas solo por personas o vehículos entre 20:00 y 07:00, disuasión en el lugar y unos 30 días de grabación.' }
+  ],
+  solucion: {
+    titulo: '3 cámaras en los puntos críticos',
+    bajada: 'Ubicaciones propuestas sobre la vista de la cámara 64; se confirman con KDM antes de instalar. Vea el plano en la sección de documentos.',
+    bloques: [
+      { nombre: 'Cámaras nocturnas', sub: 'Estacionamiento de camiones', cifra: 3, unidad: 'cámaras',
+        incluye: ['Dahua dual-sensor 8 MP + 4 MP TiOC (DH-SDT3E410-8P-MB-A-PV1)', 'Zoom óptico 10× que sigue a la persona detectada', 'Luz y sirena disuasivas', 'Soportes, cajas de conexión e instalación'] },
+      { nombre: 'Red y energía', sub: 'Nodo exterior junto a la vía férrea', cifra: 1, unidad: 'nodo',
+        incluye: ['Enlace punto a punto 5 GHz (2 radios LOCOM5)', '2 switches PoE (nodo y llegada al NVR)', 'Gabinete IP66, UPS y tablero eléctrico', 'Cableado UTP Cat6 exterior y canalización'] },
+      { nombre: 'Alertas', sub: 'Activas de 20:00 a 07:00', cifra: 30, unidad: 'días de grabación',
+        incluye: ['Cruce de línea e intrusión (solo personas y vehículos)', 'Aviso en app DMSS y popup en la central', 'Disco 8 TB adicional para el NVR', 'Pruebas nocturnas, capacitación y as-built'] }
+    ]
+  },
+  plan: [
+    { t: 'Revisión del incidente', d: 'Revisión de cámaras y registro de llegada de los tractos.', estado: 'hecho' },
+    { t: 'Propuesta', d: 'Esta propuesta con plano y animación.', estado: 'ahora' },
+    { t: 'Confirmación de ubicaciones', d: 'Recorrido con KDM y orden de compra.' },
+    { t: 'Instalación', d: '7 días hábiles desde la OC, con alza hombre de KDM.' },
+    { t: 'Entrega', d: 'Pruebas de noche, capacitación a la central y as-built.' }
+  ],
+  inversion: {
+    titulo: 'Inversión',
+    bajada: 'Valores netos en pesos chilenos, iguales a la cotización NWS-COT-KDM-2026-10.',
+    grupos: [
+      { id: 'cam', nombre: 'A. Cámaras de seguridad nocturnas', detalle: '3 cámaras dual-sensor TiOC', pago: 'unico',
+        items: [['Cámara IP Dahua dual-sensor 8MP + 4MP TiOC, zoom 10×, autotracking', 3, 335300], ['Soporte de muro o poste para cámara', 3, 45000], ['Caja de conexiones exterior Dahua', 3, 10302], ['Instalación, orientación y configuración de cámara', 3, 65000]] },
+      { id: 'cab', nombre: 'B. Cableado y canalización', detalle: 'Metrajes estimados, se ajustan en terreno', pago: 'unico',
+        items: [['Cable UTP Cat6 exterior Dahua, caja 305 m', 1, 155400], ['Tendido de cableado UTP (m)', 180, 3500], ['Canalización conduit y flexible (m)', 72, 3500], ['Protector de sobretensión PoE exterior', 2, 25000]] },
+      { id: 'red', nombre: 'C. Enlace inalámbrico, red y energía', detalle: 'Nodo IP66 y enlace PtP al NVR', pago: 'unico',
+        items: [['Radio Ubiquiti LOCOM5 5 GHz (enlace PtP)', 2, 90474], ['Instalación y alineación de enlace PtP', 1, 80000], ['Switch industrial Dahua 8 PoE + SFP (nodo)', 1, 93200], ['Switch Dahua 8 PoE 110 W (llegada al NVR)', 1, 65100], ['Gabinete exterior IP66 con bandeja', 1, 180000], ['UPS Global Link 1000 VA', 1, 47600], ['Tablero eléctrico IP65 con protecciones † (referencial)', 1, 250000], ['Disco 8 TB SkyHawk para el NVR', 1, 223000]] },
+      { id: 'cfg', nombre: 'D. Configuración de alertas y entrega', detalle: 'Reglas IVS nocturnas y documentación', pago: 'unico',
+        items: [['Configuración NVR y reglas IVS nocturnas, disuasión, avisos DMSS y popup', 1, 350000], ['Documentación final: as-built, rotulado y planilla de IP', 1, 150000]] }
+    ],
+    nota_unico: 'Pago único. Referencia: 12 cuotas de $404.010 o 24 cuotas de $202.005 IVA incluido, sin interés.'
+  },
+  porque: [
+    { v: '16 años', d: 'en telecomunicaciones, redes y seguridad' },
+    { v: 'Ya en ETQ', d: 'mantenemos el CCTV de KDM y conocemos su red y su NVR' },
+    { v: 'Dahua', d: 'partner con soporte y repuestos en Chile' },
+    { v: '12 meses', d: 'de garantía en equipos, según fabricante' }
+  ],
+  condiciones: [
+    ['Forma de pago', '30 días desde la recepción conforme.'],
+    ['Plazo', '7 días hábiles desde la orden de compra, sujeto a stock.'],
+    ['Garantía', '12 meses en equipos (según fabricante) y 90 días en instalación.'],
+    ['No incluye', 'Postes nuevos u obras civiles, empalme eléctrico nuevo, monitor de la central y alza hombre (la facilita KDM).'],
+    ['Validez', '30 días desde la emisión. Valores netos más IVA.']
+  ],
+  documentos: [
+    { nombre: 'Cotización en PDF', url: 'NWS-COT-KDM-2026-10.pdf' },
+    { nombre: 'Presentación', url: 'presentacion/' },
+    { nombre: 'Plano de cámaras', url: 'plano/' },
+    { nombre: 'Animación de la solución', url: 'animacion.mp4' }
+  ],
+  aceptar_texto: 'Al aceptar, KDM S.A. autoriza a NWS a coordinar la confirmación de ubicaciones y la instalación.',
+  nws: { nombre: 'Jerry Lolandes', cargo: 'Jefe de Proyecto', email: 'jlolandes@nws.cl', fono: '+56 9 9327 5874', wa: '56993275874' }
+};
+</script>
+<script src="../_propuesta/propuesta.js"></script>
+</body>
+</html>

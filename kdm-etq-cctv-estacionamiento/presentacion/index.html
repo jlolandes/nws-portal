@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Presentación · KDM ETQ · CCTV estacionamiento</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#06142a;font-family:Inter,system-ui,sans-serif;color:#fff;overflow:hidden}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6vh 7vw;opacity:0;transform:translateX(40px);transition:.5s;pointer-events:none}
+.s.on{opacity:1;transform:none;pointer-events:auto}
+.k{color:#5fb8ff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(12px,1.4vw,16px)}
+h1{font-size:clamp(28px,4.6vw,60px);margin:.3em 0;line-height:1.1}h2{font-size:clamp(22px,3.2vw,42px);margin:.2em 0 .5em}
+p,li{font-size:clamp(15px,1.8vw,22px);color:#d3def0;line-height:1.5}
+.g{display:grid;grid-template-columns:1fr 1.4fr;gap:4vw;align-items:center}.g img{width:100%;border-radius:12px;box-shadow:0 10px 40px #0008}
+.full img{width:100%;max-height:66vh;object-fit:contain;border-radius:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}.card{background:#0f2a50;border-radius:14px;padding:2.2vw}.card b{font-size:clamp(28px,3.4vw,48px);color:#00d68f;display:block}
+.big{font-size:clamp(36px,6vw,80px);font-weight:800}.nav{position:fixed;bottom:16px;right:20px;display:flex;gap:8px;z-index:9}
+.nav button{background:#16345e;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px}.n{position:fixed;bottom:28px;left:24px;color:#7f93b5;font-size:14px}
+img.logo{height:46px;margin-bottom:3vh;align-self:flex-start;background:#fff;padding:6px 10px;border-radius:6px}
+@media(max-width:700px){.g,.cards{grid-template-columns:1fr}.s{overflow:auto;justify-content:flex-start}}
+</style></head><body>
+<section class="s on"><img class="logo" src="../logo.png" alt="NWS"><div class="k">KDM · Estación de Transferencia Quilicura</div><h1>Estacionamiento de camiones vigilado toda la noche</h1><p>CCTV nocturno con alertas de intrusión · NWS-COT-KDM-2026-10 · 6 de diciembre de 2026</p></section>
+<section class="s"><div class="g"><div><div class="k">Lo que pasó</div><h2>Noche del 04 al 05-12</h2><ul><li>Vidrios de cabina rotos en 2 tractos: KR-GD92 y JX-ZF80.</li><li>Las cámaras del acceso registraron su llegada con buena imagen.</li><li>La cámara 64 cubre el estacionamiento, pero muy lejos para identificar personas.</li></ul></div><img src="../img/vidrio.jpg" alt=""></div></section>
+<section class="s"><div class="g"><div><div class="k">Evidencia disponible</div><h2>El acceso sí identifica</h2><p>Las cámaras nuevas del frente leen número y patente. El punto ciego está al fondo, donde quedan los camiones de noche.</p></div><img src="../img/scania.jpg" alt=""></div></section>
+<section class="s full"><div class="k">La solución</div><h2>3 cámaras en los puntos críticos</h2><img src="../img/plano.jpg" alt=""></section>
+<section class="s"><div class="k">Qué incluye</div><h2>Imagen, red y energía propias</h2><div class="cards"><div class="card"><b>3</b><p>cámaras Dahua 8 MP + 4 MP TiOC con zoom 10× y seguimiento automático</p></div><div class="card"><b>PtP</b><p>enlace de radio 5 GHz, 2 switches PoE, gabinete IP66, UPS y tablero</p></div><div class="card"><b>30 días</b><p>de grabación en el NVR actual con un disco adicional de 8 TB</p></div></div></section>
+<section class="s full"><div class="k">De noche</div><h2>Alerta automática 20:00–07:00</h2><img src="../img/alerta.jpg" alt=""><p>Solo personas y vehículos · luz y sirena en la cámara · aviso en la app DMSS · popup en la central.</p></section>
+<section class="s"><div class="k">Plan</div><h2>7 días hábiles desde la OC</h2><ul><li>Recorrido con KDM para confirmar ubicaciones.</li><li>Instalación de nodo, enlace y cámaras (alza hombre de KDM).</li><li>Configuración de reglas y pruebas de noche.</li><li>Capacitación a la central y entrega del as-built.</li></ul></section>
+<section class="s"><div class="k">Inversión</div><div class="big">$4.848.124</div><p>IVA incluido · neto $4.074.054 · 12 cuotas de $404.010 o 24 de $202.005 (referencial)</p><p>Garantía 12 meses en equipos · pago a 30 días desde la recepción conforme</p><p style="color:#00d68f">portal.nws.cl/kdm-etq-cctv-estacionamiento · Jerry Lolandes · +56 9 9327 5874</p></section>
+<div class="n" id="n"></div><div class="nav"><button onclick="go(-1)" aria-label="Anterior">‹</button><button onclick="go(1)" aria-label="Siguiente">›</button></div>
+<script>let i=0;const S=document.querySelectorAll('.s'),n=document.getElementById('n');function go(d){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,i+d));S[i].classList.add('on');n.textContent=(i+1)+' / '+S.length}go(0);addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' ')go(1);if(e.key=='ArrowLeft')go(-1)});let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1)})</script></body></html>
