@@ -26,7 +26,7 @@ h1{font-size:18px;margin:0}header p{margin:3px 0 0;color:#b8c6dd;font-size:13px}
 <script>
 const map=L.map('map',{zoomControl:true,attributionControl:true}).setView([-33.36995,-70.70095],18);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Imagen © Esri, Maxar · Propuesta NWS'}).addTo(map);
-const pin=(ll,txt,col,tip,info)=>L.marker(ll,{icon:L.divIcon({className:'pin',html:`<div style="background:${col}">${txt}</div>`,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map).bindTooltip(tip,{permanent:true,direction:'right',offset:[14,0],className:'lbl'}).bindPopup(`<div class="ttl">${info}</div>`);
+const pin=(ll,txt,col,tip,info,dir='right')=>L.marker(ll,{icon:L.divIcon({className:'pin',html:`<div style="background:${col}">${txt}</div>`,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map).bindTooltip(tip,{permanent:true,direction:dir,offset:[dir=='left'?-14:14,0],className:'lbl'}).bindPopup(`<div class="ttl">${info}</div>`);
 L.polygon([[-33.369294,-70.701828],[-33.369327,-70.701071],[-33.369926,-70.700394],[-33.370093,-70.700593],[-33.369926,-70.701469],[-33.36956,-70.701867]],{color:'#f5a623',weight:2,fillOpacity:.18,dashArray:'6 4'}).addTo(map).bindTooltip('Estacionamiento de camiones',{permanent:true,direction:'center',className:'lbl'});
 const fov=(c,deg,r,col)=>{const p=[c];for(let a=deg-45;a<=deg+45;a+=5){const t=a*Math.PI/180;p.push([c[0]+r*Math.cos(t)/111320,c[1]+r*Math.sin(t)/(111320*Math.cos(c[0]*Math.PI/180))])}L.polygon(p,{color:col,weight:1,fillOpacity:.15,interactive:false}).addTo(map)};
 const C1=[-33.369594,-70.700633],C2=[-33.36948,-70.701748],C3=[-33.370039,-70.700529],P=[-33.369826,-70.700712],N=[-33.369773,-70.700752],AP=[-33.370479,-70.70119];
@@ -35,8 +35,8 @@ const cam='Dahua DH-SDT3E410-8P · 8 MP fijo + PTZ 4 MP 10×, autotracking, luz 
 pin(C1,'1','#1aa3e0','Cámara 1 · estructura vía férrea','<b>Cámara 1</b>Estructura junto a la vía férrea, mirando al estacionamiento.<br>'+cam);
 pin(C2,'2','#1aa3e0','Cámara 2 · esquina contenedores','<b>Cámara 2</b>Esquina opuesta, lado contenedores.<br>'+cam);
 pin(C3,'3','#1aa3e0','Cámara 3 · cerco vía férrea','<b>Cámara 3</b>Cerco del lado de la vía férrea.<br>'+cam);
-pin(P,'P','#00b06b','Provisoria PT Dual D1 · .32','<b>Cámara provisoria</b>Dahua PT Dual D1 (DH-P5D-5F-PV) · 192.168.230.32 · operativa desde el 06-12-2026.');
-pin(N,'N','#e5484d','Nodo IP66 + CPE .31','<b>Nodo Zyklus</b>Gabinete IP66 con switch PoE, UPS y tablero.<br>CPE Hikvision 192.168.230.31');
+pin(P,'P','#00b06b','Provisoria PT Dual D1 · .32','<b>Cámara provisoria</b>Dahua PT Dual D1 (DH-P5D-5F-PV) · 192.168.230.32 · operativa desde el 06-12-2026.','left');
+pin(N,'N','#e5484d','Nodo IP66 + CPE .31','<b>Nodo Zyklus</b>Gabinete IP66 con switch PoE, UPS y tablero.<br>CPE Hikvision 192.168.230.31','right');
 pin(AP,'AP','#7c4dff','AP .30 · Plataforma','<b>AP Plataforma</b>Hikvision DS-3WF3000-EI-5AC/P · 192.168.230.30 · llega a la red del NVR.');
 const d=Math.round(map.distance(AP,N));
 L.polyline([AP,N],{color:'#7c4dff',weight:4,dashArray:'8 6'}).addTo(map).bindTooltip(`Enlace 5 GHz · ≈${d} m`,{permanent:true,className:'lbl'});
