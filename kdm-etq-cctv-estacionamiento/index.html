@@ -14,14 +14,14 @@
 <script>
 window.PROPUESTA = {
   numero: 'NWS-COT-KDM-2026-10', erp: 'COT-2026-9903',
-  fecha: '6 de diciembre de 2026', validez: '5 de enero de 2027',
+  fecha: '6 de diciembre de 2026 · Rev. 1', validez: '5 de enero de 2027',
   cliente: 'KDM S.A. · Estación de Transferencia Quilicura', contacto_cliente: 'Cristián Sepúlveda',
   linea: 'Seguridad · CCTV',
   titulo: 'Los camiones vigilados toda la noche, con aviso apenas alguien se acerque.',
   bajada: 'Tres cámaras Dahua TiOC de alta resolución sobre el estacionamiento de camiones de ETQ, con luz y sirena disuasivas y alertas automáticas a la central y al celular.',
   resumen: [
     { t: 'Lo que necesita', d: 'La noche del 04 al 05-12 forzaron las cabinas de dos tractos (KR-GD92 y JX-ZF80). La cámara 64 cubre la zona, pero desde muy lejos para identificar personas.' },
-    { t: 'Lo que proponemos', d: '3 cámaras 8 MP + 4 MP con zoom 10× y seguimiento automático, en un nodo propio con switch PoE, UPS y tablero, enlazado por radio al NVR existente.' },
+    { t: 'Lo que proponemos', d: '3 cámaras 8 MP + 4 MP con zoom 10× y seguimiento automático, en un nodo propio con switch PoE, UPS y tablero, enlazado por radio Hikvision al NVR existente. El enlace y una cámara provisoria ya quedan funcionando mientras se aprueba.' },
     { t: 'Lo que obtiene', d: 'Imagen a color de noche, alertas solo por personas o vehículos entre 20:00 y 07:00, disuasión en el lugar y unos 30 días de grabación.' }
   ],
   solucion: {
@@ -31,14 +31,15 @@ window.PROPUESTA = {
       { nombre: 'Cámaras nocturnas', sub: 'Estacionamiento de camiones', cifra: 3, unidad: 'cámaras',
         incluye: ['Dahua dual-sensor 8 MP + 4 MP TiOC (DH-SDT3E410-8P-MB-A-PV1)', 'Zoom óptico 10× que sigue a la persona detectada', 'Luz y sirena disuasivas', 'Soportes, cajas de conexión e instalación'] },
       { nombre: 'Red y energía', sub: 'Nodo exterior junto a la vía férrea', cifra: 1, unidad: 'nodo',
-        incluye: ['Enlace punto a punto 5 GHz (2 radios LOCOM5)', '2 switches PoE (nodo y llegada al NVR)', 'Gabinete IP66, UPS y tablero eléctrico', 'Cableado UTP Cat6 exterior y canalización'] },
+        incluye: ['Enlace punto a punto Hikvision 5 GHz Plataforma ↔ Zyklus', '2 switches PoE (nodo y llegada al NVR)', 'Gabinete IP66, UPS y tablero eléctrico', 'Cableado UTP Cat6 exterior y canalización'] },
       { nombre: 'Alertas', sub: 'Activas de 20:00 a 07:00', cifra: 30, unidad: 'días de grabación',
         incluye: ['Cruce de línea e intrusión (solo personas y vehículos)', 'Aviso en app DMSS y popup en la central', 'Disco 8 TB adicional para el NVR', 'Pruebas nocturnas, capacitación y as-built'] }
     ]
   },
   plan: [
     { t: 'Revisión del incidente', d: 'Revisión de cámaras y registro de llegada de los tractos.', estado: 'hecho' },
-    { t: 'Propuesta', d: 'Esta propuesta con plano y animación.', estado: 'ahora' },
+    { t: 'Enlace y cámara provisoria', d: 'Enlace Hikvision Plataforma ↔ Zyklus y PT Dual D1 configurados (06-12).', estado: 'hecho' },
+    { t: 'Propuesta', d: 'Esta propuesta (Rev. 1) con plano y animación.', estado: 'ahora' },
     { t: 'Confirmación de ubicaciones', d: 'Recorrido con KDM y orden de compra.' },
     { t: 'Instalación', d: '7 días hábiles desde la OC, con alza hombre de KDM.' },
     { t: 'Entrega', d: 'Pruebas de noche, capacitación a la central y as-built.' }
@@ -48,15 +49,15 @@ window.PROPUESTA = {
     bajada: 'Valores netos en pesos chilenos, iguales a la cotización NWS-COT-KDM-2026-10.',
     grupos: [
       { id: 'cam', nombre: 'A. Cámaras de seguridad nocturnas', detalle: '3 cámaras dual-sensor TiOC', pago: 'unico',
-        items: [['Cámara IP Dahua dual-sensor 8MP + 4MP TiOC, zoom 10×, autotracking', 3, 335300], ['Soporte de muro o poste para cámara', 3, 45000], ['Caja de conexiones exterior Dahua', 3, 10302], ['Instalación, orientación y configuración de cámara', 3, 65000]] },
+        items: [['Cámara IP Dahua dual-sensor 8MP + 4MP TiOC, zoom 10×, autotracking', 3, 335300], ['Soporte de muro o poste para cámara', 3, 45000], ['Caja de conexiones exterior Dahua', 3, 10302], ['Instalación, orientación y configuración de cámara', 3, 65000], ['Cámara provisoria Dahua PT Dual D1 5+5 MP (hasta instalar las definitivas) †', 1, 70000], ['Instalación y configuración de cámara provisoria', 1, 65000]] },
       { id: 'cab', nombre: 'B. Cableado y canalización', detalle: 'Metrajes estimados, se ajustan en terreno', pago: 'unico',
         items: [['Cable UTP Cat6 exterior Dahua, caja 305 m', 1, 155400], ['Tendido de cableado UTP (m)', 180, 3500], ['Canalización conduit y flexible (m)', 72, 3500], ['Protector de sobretensión PoE exterior', 2, 25000]] },
       { id: 'red', nombre: 'C. Enlace inalámbrico, red y energía', detalle: 'Nodo IP66 y enlace PtP al NVR', pago: 'unico',
-        items: [['Radio Ubiquiti LOCOM5 5 GHz (enlace PtP)', 2, 90474], ['Instalación y alineación de enlace PtP', 1, 80000], ['Switch industrial Dahua 8 PoE + SFP (nodo)', 1, 93200], ['Switch Dahua 8 PoE 110 W (llegada al NVR)', 1, 65100], ['Gabinete exterior IP66 con bandeja', 1, 180000], ['UPS Global Link 1000 VA', 1, 47600], ['Tablero eléctrico IP65 con protecciones † (referencial)', 1, 250000], ['Disco 8 TB SkyHawk para el NVR', 1, 223000]] },
+        items: [['Kit enlace Hikvision DS-3WF3000-EI-5AC/P 5 GHz, par AP + CPE †', 1, 105000], ['Instalación y alineación de enlace PtP', 1, 80000], ['Switch industrial Dahua 8 PoE + SFP (nodo)', 1, 93200], ['Switch Dahua 8 PoE 110 W (llegada al NVR)', 1, 65100], ['Gabinete exterior IP66 con bandeja', 1, 180000], ['UPS Global Link 1000 VA', 1, 47600], ['Tablero eléctrico IP65 con protecciones † (referencial)', 1, 250000], ['Disco 8 TB SkyHawk para el NVR', 1, 223000]] },
       { id: 'cfg', nombre: 'D. Configuración de alertas y entrega', detalle: 'Reglas IVS nocturnas y documentación', pago: 'unico',
         items: [['Configuración NVR y reglas IVS nocturnas, disuasión, avisos DMSS y popup', 1, 350000], ['Documentación final: as-built, rotulado y planilla de IP', 1, 150000]] }
     ],
-    nota_unico: 'Pago único. Referencia: 12 cuotas de $404.010 o 24 cuotas de $202.005 IVA incluido, sin interés.'
+    nota_unico: 'Pago único. Referencia: 12 cuotas de $409.866 o 24 cuotas de $204.933 IVA incluido, sin interés.'
   },
   porque: [
     { v: '16 años', d: 'en telecomunicaciones, redes y seguridad' },
