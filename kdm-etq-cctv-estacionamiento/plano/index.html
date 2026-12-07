@@ -1,13 +1,14 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Plano de cámaras · KDM ETQ estacionamiento</title>
 <style>body{margin:0;background:#0b1f3a;color:#fff;font-family:system-ui,sans-serif}header{padding:14px 18px}h1{font-size:18px;margin:0}p{margin:4px 0 0;color:#b8c6dd;font-size:14px}.wrap{padding:0 12px 12px}img{width:100%;border-radius:8px;display:none}img.on{display:block}.tabs{display:flex;gap:8px;padding:0 18px 12px;flex-wrap:wrap}button{background:#16345e;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-size:14px}button.on{background:#00b4ff;color:#0b1f3a;font-weight:700}table{width:calc(100% - 24px);margin:0 12px 24px;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #24406a;text-align:left}th{color:#8fb3e8}</style></head><body>
-<header><h1>Plano de cámaras · Estacionamiento de camiones ETQ</h1><p>NWS-COT-KDM-2026-10 Rev. 2 · vista sobre la cámara 64 · ubicaciones a confirmar con KDM</p></header>
-<div class="tabs"><button class="on" data-i="0">Plano propuesto</button><button data-i="1">Alerta nocturna</button><button data-i="2">Vista actual</button></div>
-<div class="wrap"><img class="on" src="../img/plano.jpg" alt="Plano"><img src="../img/alerta.jpg" alt="Alerta"><img src="../img/tractos.jpg" alt="Tractos"></div>
+<header><h1>Plano de cámaras · Estacionamiento de camiones ETQ</h1><p>NWS-COT-KDM-2026-10 Rev. 3 · 3 cámaras y nodo en la torre de vigilancia · ubicaciones a confirmar con KDM</p></header>
+<div class="tabs"><button class="on" data-i="0">Plano propuesto</button><button data-i="1">Alerta nocturna</button><button data-i="2">Vista actual</button><button data-i="3">Incidente</button></div>
+<div class="wrap"><img class="on" src="../img/plano.jpg" alt="Plano"><img src="../img/alerta.jpg" alt="Alerta"><img src="../img/pt_via.jpg" alt="Vista actual"><img src="../img/tractos.jpg" alt="Tractos"></div>
 <table><tr><th>N°</th><th>Ubicación</th><th>Equipo</th><th>Conexión</th></tr>
-<tr><td>1</td><td>Estructura junto a la vía férrea</td><td>Dahua 8MP+4MP TiOC</td><td>UTP ≈60 m → nodo</td></tr>
-<tr><td>2</td><td>Vía férrea, tramo central (mira a contenedores)</td><td>Dahua 8MP+4MP TiOC</td><td>UTP ≈60 m PoE → nodo</td></tr>
-<tr><td>3</td><td>Cerco vía férrea</td><td>Dahua 8MP+4MP TiOC</td><td>UTP ≈60 m → nodo</td></tr>
-<tr><td>N</td><td>Nodo IP66</td><td>Switch PoE, UPS, tablero</td><td>PtP Hikvision 5 GHz → NVR ETQ</td></tr>
+<tr><td>1</td><td>Mástil de la torre · mira al norte, a lo largo del cerco y la vía</td><td>Dahua 8MP+4MP TiOC</td><td>UTP ≈15 m PoE → nodo</td></tr>
+<tr><td>2</td><td>Esquina de la caseta · mira al noroeste, centro del patio</td><td>Dahua 8MP+4MP TiOC</td><td>UTP ≈15 m PoE → nodo</td></tr>
+<tr><td>3</td><td>Esquina de la caseta · mira al oeste, semirremolques junto al talud</td><td>Dahua 8MP+4MP TiOC</td><td>UTP ≈15 m PoE → nodo</td></tr>
+<tr><td>N</td><td>Nodo IP66 en la caseta de la torre</td><td>Switch PoE, UPS, tablero</td><td>Acometida de la torre · PtP → NVR ETQ</td></tr>
 <tr><td>E</td><td>Enlace Plataforma ↔ Zyklus</td><td>AP 192.168.230.30 · CPE 192.168.230.31</td><td>Kit Hikvision DS-3WF3000</td></tr>
-<tr><td>P</td><td>Provisoria</td><td>Dahua PT Dual D1 · 192.168.230.32</td><td>UTP → CPE (12 V propia)</td></tr></table>
+<tr><td>P</td><td>Provisoria · torre</td><td>Dahua PT Dual D1 · 192.168.230.32</td><td>UTP → CPE (12 V propia)</td></tr>
+<tr><td>F</td><td>Provisoria · torre</td><td>Cámara fija Dahua · 192.168.230.122</td><td>UTP → CPE</td></tr></table>
 <script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('button,img').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.querySelectorAll('img')[b.dataset.i].classList.add('on')})</script></body></html>
