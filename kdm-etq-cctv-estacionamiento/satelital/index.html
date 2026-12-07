@@ -19,7 +19,7 @@ h1{font-size:18px;margin:0}header p{margin:3px 0 0;color:#b8c6dd;font-size:13px}
 <div class="lg"><b>Leyenda</b><br>
 <i style="background:#f5a623"></i>Estacionamiento de camiones<br>
 <i style="background:#1aa3e0"></i>Cámaras dual 8 MP + PTZ 4 MP (1–3)<br>
-<i style="background:#00b06b"></i>Provisorias: PT Dual .32 (P) y fija .122 (F)<br>
+<i style="background:#00b06b"></i>Provisoria PT Dual .32 en la torre (P) · fija .122 en el patio, sin ubicar en el plano<br>
 <i style="background:#7c4dff"></i>Enlace Hikvision 5 GHz AP ↔ CPE<br>
 <i style="background:#e5484d"></i>Nodo IP66 en la torre: switch PoE, UPS, tablero<br><i style="background:#fff"></i>UTP con PoE a cada cámara</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -36,7 +36,6 @@ pin(C1,'1','#1aa3e0','Cámara 1 · torre, norte (cerco y vía)','<b>Cámara 1</b
 pin(C2,'2','#1aa3e0','Cámara 2 · torre, centro del patio','<b>Cámara 2</b>Esquina de la caseta de la torre, mirando al noroeste, centro del patio.<br>'+cam,'left');
 pin(C3,'3','#1aa3e0','Cámara 3 · torre, semirremolques del talud','<b>Cámara 3</b>Otra esquina de la caseta, mirando al oeste, fila de semirremolques junto al talud.<br>'+cam,'bottom');
 pin(P,'P','#00b06b','Provisoria PT Dual .32','<b>Cámara provisoria</b>Dahua PT Dual D1 (DH-P5D-5F-PV) · 192.168.230.32 · instalada de urgencia el 06-12-2026.','right');
-pin(F,'F','#00b06b','Provisoria fija .122','<b>Cámara provisoria fija</b>Dahua · 192.168.230.122 · instalada de urgencia el 06-12-2026.','right');
 L.circleMarker(N,{radius:20,color:'#e5484d',weight:2,fill:false}).addTo(map).bindTooltip('Torre de vigilancia · nodo IP66 + CPE .31',{permanent:true,direction:'bottom',offset:[0,22],className:'lbl'});
 pin(AP,'AP','#7c4dff','AP .30 · Plataforma','<b>AP Plataforma</b>Hikvision DS-3WF3000-EI-5AC/P · 192.168.230.30 · llega a la red del NVR.');
 const d=Math.round(map.distance(AP,N));
