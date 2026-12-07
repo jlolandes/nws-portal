@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a3d62">
+<title>Pendientes CCTV KDM · Starco · NWS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#eef4f8;--card:#fff;--soft:#f4f8fb;--ink:#0b1f3a;--ink2:#334155;--gray:#5b6b80;--line:#d9e4ec;--brand:#0a3d62;--cyan:#0e8fc7;
+--good:#047857;--good-bg:#e7f6ef;--warn:#b45309;--warn-bg:#fff4e0;--bad:#b91c1c;--bad-bg:#fdecec;--info:#0b7fb3;--info-bg:#e8f4fc;--na:#64748b;--na-bg:#eef1f5;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Public Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:linear-gradient(100deg,#082f4d,#0a3d62 40%,#0e8fc7);color:#fff;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(8,47,77,.25)}
+.top{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto}
+.top img{height:32px;width:auto;display:block}
+.top h1{font:800 16px Montserrat,sans-serif;margin:0;flex:1;line-height:1.15}.top h1 small{display:block;font:500 11px "Public Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.cli{background:#fff;border-radius:9px;padding:4px 9px;display:flex}.cli img{height:24px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-right)) 60px max(14px,env(safe-area-inset-left))}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--cyan);border-radius:12px;padding:10px 12px}
+.kpi span{display:block;font-size:11.5px;color:var(--gray);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kpi b{display:block;font:800 24px Montserrat,sans-serif}
+.kpi.ok{border-top-color:var(--good)}.kpi.ok b{color:var(--good)}.kpi.cur{border-top-color:var(--info)}.kpi.pen{border-top-color:#eda100}
+.prog{height:10px;background:#dbe7ef;border-radius:10px;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#047857);transition:width .6s}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 11px;font-size:13px;font-weight:600;color:var(--gray);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:var(--card);min-width:0}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:0;border-color:var(--cyan)}
+.busca{flex:1;min-width:160px}
+button.b{border:0;background:var(--cyan);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}button.b:disabled{opacity:.55;cursor:default}
+button.g{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-weight:600;cursor:pointer;color:var(--ink2)}
+.vivo{font-size:12.5px;color:var(--gray);display:inline-flex;align-items:center;gap:6px}.vivo i{width:8px;height:8px;border-radius:50%;background:#16a34a}
+h2.grupo{font:800 15px Montserrat,sans-serif;margin:18px 0 8px;display:flex;align-items:center;gap:8px}h2.grupo small{font:600 12.5px "Public Sans";color:var(--gray)}
+.t{background:var(--card);border:1px solid var(--line);border-left:5px solid #eda100;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.t[data-e="En curso"]{border-left-color:var(--info)}.t[data-e="Resuelto"]{border-left-color:var(--good);background:#fbfefc}.t[data-e="No aplica"]{border-left-color:var(--na);opacity:.85}
+.cab{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.num{font:800 13px Montserrat;background:var(--soft);border-radius:8px;padding:3px 8px;color:var(--brand)}
+.pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.p-Alta{background:var(--bad-bg);color:var(--bad)}.p-Media{background:var(--warn-bg);color:var(--warn)}.p-Baja{background:var(--na-bg);color:var(--na)}
+.r-Starco{background:#fff1e6;color:#c2410c}.r-KDM{background:#e6f7f5;color:#0f766e}.d{background:var(--info-bg);color:var(--info)}
+.eq{font-weight:700;flex:1 1 100%;margin-top:2px}
+.cambio{margin:4px 0 0;color:var(--ink2)}
+details{margin-top:6px;font-size:13.5px;color:var(--gray)}summary{cursor:pointer;font-weight:600;color:var(--info)}
+.edit{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:8px}
+.estados{display:flex;gap:6px;flex-wrap:wrap}
+.estados button{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--gray);cursor:pointer}
+.estados button[aria-pressed=true][data-v="Pendiente"]{background:#fff6dd;border-color:#eda100;color:#8a5a00}
+.estados button[aria-pressed=true][data-v="En curso"]{background:var(--info-bg);border-color:var(--info);color:var(--info)}
+.estados button[aria-pressed=true][data-v="Resuelto"]{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.estados button[aria-pressed=true][data-v="No aplica"]{background:var(--na-bg);border-color:var(--na);color:var(--na)}
+textarea{width:100%;min-height:64px;resize:vertical}
+.pie{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--gray)}.pie .b{margin-left:auto}
+.hist{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px}.hist li{padding:4px 0;border-top:1px solid var(--soft)}
+.login{max-width:380px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px}
+.login h2{font:800 20px Montserrat;margin:0}.login label{display:grid;gap:4px;font-size:13.5px;font-weight:600}
+.err{color:var(--bad);font-size:13.5px;min-height:18px;margin:0}
+.nuevo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;margin-top:16px}
+.nuevo .fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+.vacio{text-align:center;color:var(--gray);padding:30px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nuevo .fila{grid-template-columns:1fr}.top h1{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <img src="../kdm-control-velocidad/logo-nws-blanco.png" alt="NWS">
+  <h1>Pendientes CCTV KDM y Starco<small>Plan de trabajo · diciembre 2026</small></h1>
+  <span class="cli"><img src="../kdm-control-velocidad/logo-kdm.png" alt="KDM"></span>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  var URL_SB = 'https://camuxwyvvldqlmsmfbju.supabase.co';
+  var KEY = 'sb_publishable_jeJlfqULfC7x6iUZrXjl8A_8zB5oVAm';
+  var PROY = 'kdm-starco-pendientes-dic-2026';
+  var ESTADOS = ['Pendiente', 'En curso', 'Resuelto', 'No aplica'];
+  var PRIO = { Alta: 0, Media: 1, Baja: 2 };
+  var app = document.getElementById('app');
+  var S = { tareas: [], hist: [], f: { recinto: 'Todos', estado: 'Abiertas', donde: 'Todos', q: '' }, sucio: {}, cargando: false };
+  function leer(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+  function guardar(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function borrar(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  var CLAVE = leer('nws-pend-clave', ''), AUTOR = leer('nws-pend-autor', '');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function aviso(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(function () { e.classList.remove('on'); }, 2200); }
+  function fecha(s) { if (!s) return ''; var d = new Date(s); return d.toLocaleString('es-CL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+  function rpc(fn, body) {
+    return fetch(URL_SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(/clave_incorrecta/.test(j.message || '') ? 'Clave incorrecta.' : (j.message || 'Error ' + r.status)); return j; }); });
+  }
+
+  function login(msg) {
+    app.innerHTML = '<form class="login" id="fl"><h2>Ingresar</h2><p style="margin:0;color:var(--gray);font-size:14px">Plan de trabajo compartido de NWS. Ingresa la clave del proyecto y tu nombre.</p>' +
+      '<label>Tu nombre<input name="autor" required maxlength="60" value="' + esc(AUTOR) + '" placeholder="Ej: Jonathan" autocomplete="name"></label>' +
+      '<label>Clave del proyecto<input name="clave" required inputmode="numeric" type="password" autocomplete="current-password"></label>' +
+      '<button class="b" style="padding:11px">Entrar</button><p class="err" id="lerr">' + esc(msg || '') + '</p></form>';
+    document.getElementById('fl').onsubmit = function (e) {
+      e.preventDefault(); var f = e.target, btn = f.querySelector('button');
+      btn.disabled = true; btn.textContent = 'Revisando…';
+      CLAVE = f.clave.value.trim(); AUTOR = f.autor.value.trim();
+      rpc('portal_tareas_listar', { p_proyecto: PROY, p_clave: CLAVE }).then(function (j) {
+        guardar('nws-pend-clave', CLAVE); guardar('nws-pend-autor', AUTOR); cargado(j); pintar();
+      }).catch(function (er) { btn.disabled = false; btn.textContent = 'Entrar'; document.getElementById('lerr').textContent = er.message; });
+    };
+  }
+
+  function cargado(j) { S.tareas = j.tareas || []; S.hist = j.historial || []; S.t = Date.now(); }
+  function cargar(silencioso) {
+    if (S.cargando) return; S.cargando = true;
+    return rpc('portal_tareas_listar', { p_proyecto: PROY, p_clave: CLAVE }).then(function (j) {
+      S.cargando = false; cargado(j);
+      if (silencioso && (Object.keys(S.sucio).length || (document.activeElement && /TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName)))) { pintarKpis(); return; }
+      pintar();
+    }).catch(function (er) { S.cargando = false; if (/Clave/.test(er.message)) { borrar('nws-pend-clave'); login(er.message); } else if (!silencioso) aviso(er.message); });
+  }
+
+  function visibles() {
+    var f = S.f, q = f.q.toLowerCase();
+    return S.tareas.filter(function (t) {
+      if (f.recinto !== 'Todos' && t.recinto !== f.recinto) return false;
+      if (f.estado === 'Abiertas' && (t.estado === 'Resuelto' || t.estado === 'No aplica')) return false;
+      if (f.estado !== 'Abiertas' && f.estado !== 'Todas' && t.estado !== f.estado) return false;
+      if (f.donde !== 'Todos' && String(t.donde || '').indexOf(f.donde) < 0) return false;
+      if (q && (t.equipo + ' ' + t.cambio + ' ' + (t.detalle || '') + ' ' + (t.observacion || '')).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return (a.recinto === b.recinto ? 0 : a.recinto === 'Starco' ? -1 : 1) || (PRIO[a.prioridad] - PRIO[b.prioridad]) || (a.n - b.n); });
+  }
+
+  function kpisHtml() {
+    var n = S.tareas.length, c = function (e) { return S.tareas.filter(function (t) { return t.estado === e; }).length; };
+    var ok = c('Resuelto'), na = c('No aplica'), cur = c('En curso'), pen = c('Pendiente');
+    var pct = n ? Math.round((ok + na) / n * 100) : 0;
+    return '<div class="kpis"><div class="kpi"><span>Total</span><b>' + n + '</b></div><div class="kpi pen"><span>Pendientes</span><b>' + pen + '</b></div>' +
+      '<div class="kpi cur"><span>En curso</span><b>' + cur + '</b></div><div class="kpi ok"><span>Resueltas</span><b>' + ok + (na ? '<small style="font:600 12px Public Sans;color:var(--gray)"> +' + na + ' no aplica</small>' : '') + '</b></div></div>' +
+      '<div class="prog" title="' + pct + '% cerrado"><i style="width:' + pct + '%"></i></div>';
+  }
+  function pintarKpis() { var k = document.getElementById('kp'); if (k) k.innerHTML = kpisHtml(); }
+
+  function seg(id, opts, val) {
+    return '<div class="seg" data-f="' + id + '">' + opts.map(function (o) { return '<button type="button" aria-pressed="' + (o === val) + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+  }
+
+  function tarjeta(t) {
+    var dr = S.sucio[t.id], est = dr ? dr.e : t.estado, obs = dr ? dr.o : (t.observacion || '');
+    var h = S.hist.filter(function (x) { return x.tarea_id === t.id; });
+    return '<article class="t" data-id="' + t.id + '" data-e="' + esc(est) + '">' +
+      '<div class="cab"><span class="num">N° ' + t.n + '</span><span class="pill p-' + esc(t.prioridad) + '">' + esc(t.prioridad) + '</span>' +
+      '<span class="pill r-' + esc(t.recinto) + '">' + esc(t.recinto) + '</span>' + (t.donde ? '<span class="pill d">' + esc(t.donde) + '</span>' : '') +
+      '<div class="eq">' + esc(t.equipo) + '</div></div>' +
+      '<p class="cambio">' + esc(t.cambio) + '</p>' +
+      (t.detalle ? '<details><summary>Por qué</summary>' + esc(t.detalle) + '</details>' : '') +
+      '<div class="edit"><div class="estados">' + ESTADOS.map(function (e) { return '<button type="button" data-v="' + e + '" aria-pressed="' + (e === est) + '">' + (e === 'Resuelto' ? '✓ ' : '') + e + '</button>'; }).join('') + '</div>' +
+      '<textarea placeholder="Observación: qué se hizo, qué falta, materiales…" maxlength="4000">' + esc(obs) + '</textarea>' +
+      '<div class="pie"><span>' + (t.actualizado_por ? 'Último cambio: <b>' + esc(t.actualizado_por) + '</b> · ' + fecha(t.actualizado) : 'Sin cambios todavía') + '</span>' +
+      '<button type="button" class="b"' + (dr ? '' : ' disabled') + '>Guardar</button></div>' +
+      (h.length ? '<details><summary>Historial (' + h.length + ')</summary><ul class="hist">' + h.map(function (x) { return '<li><b>' + esc(x.autor || '—') + '</b> · ' + fecha(x.fecha) + ' · ' + esc(x.estado) + (x.observacion ? ' — ' + esc(x.observacion) : '') + '</li>'; }).join('') + '</ul></details>' : '') +
+      '</div></article>';
+  }
+
+  function pintar() {
+    var v = visibles(), grupos = {};
+    v.forEach(function (t) { (grupos[t.recinto] = grupos[t.recinto] || []).push(t); });
+    var cuerpo = Object.keys(grupos).map(function (r) { return '<h2 class="grupo">' + esc(r) + ' <small>' + grupos[r].length + ' tarea' + (grupos[r].length === 1 ? '' : 's') + '</small></h2>' + grupos[r].map(tarjeta).join(''); }).join('');
+    app.innerHTML = '<div id="kp">' + kpisHtml() + '</div>' +
+      '<div class="barra">' + seg('recinto', ['Todos', 'Starco', 'KDM'], S.f.recinto) + seg('estado', ['Abiertas', 'Pendiente', 'En curso', 'Resuelto', 'Todas'], S.f.estado) + '</div>' +
+      '<div class="barra">' + seg('donde', ['Todos', 'Terreno', 'Remoto'], S.f.donde) +
+      '<input class="busca" id="q" type="search" placeholder="Buscar equipo, IP, texto…" value="' + esc(S.f.q) + '">' +
+      '<span class="vivo"><i></i>' + esc(AUTOR) + ' · <button type="button" class="g" id="salir" style="padding:3px 8px;font-size:12px">Salir</button></span></div>' +
+      (cuerpo || '<div class="vacio">No hay tareas con estos filtros.</div>') +
+      '<form class="nuevo" id="fn"><b style="font-family:Montserrat">+ Agregar tarea</b>' +
+      '<input name="equipo" required maxlength="200" placeholder="Equipo / IP">' +
+      '<textarea name="cambio" required maxlength="2000" placeholder="Qué hay que hacer" style="min-height:48px"></textarea>' +
+      '<div class="fila"><select name="recinto"><option>Starco</option><option>KDM</option></select><select name="prioridad"><option>Alta</option><option selected>Media</option><option>Baja</option></select><select name="donde"><option>Terreno</option><option>Remoto</option><option>Terreno + remoto</option></select></div>' +
+      '<button class="b">Agregar</button></form>';
+    atar();
+  }
+
+  function atar() {
+    Array.prototype.forEach.call(app.querySelectorAll('.seg[data-f]'), function (s) {
+      s.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.f[s.dataset.f] = b.textContent; pintar(); };
+    });
+    var q = document.getElementById('q'); q.oninput = function () { S.f.q = q.value; clearTimeout(q.t); q.t = setTimeout(function () { var p = q.selectionStart; pintar(); var n = document.getElementById('q'); n.focus(); n.setSelectionRange(p, p); }, 250); };
+    document.getElementById('salir').onclick = function () { borrar('nws-pend-clave'); CLAVE = ''; login(); };
+    Array.prototype.forEach.call(app.querySelectorAll('article.t'), function (a) {
+      var id = +a.dataset.id, t = S.tareas.find(function (x) { return x.id === id; }), btn = a.querySelector('.pie .b'), ta = a.querySelector('textarea');
+      var est = S.sucio[id] ? S.sucio[id].e : t.estado;
+      function marca() { var dif = est !== t.estado || ta.value !== (t.observacion || ''); btn.disabled = !dif; if (dif) S.sucio[id] = { e: est, o: ta.value }; else delete S.sucio[id]; }
+      a.querySelector('.estados').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; est = b.dataset.v; Array.prototype.forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); }); a.dataset.e = est; marca(); };
+      ta.oninput = marca;
+      btn.onclick = function () {
+        btn.disabled = true; btn.textContent = 'Guardando…';
+        rpc('portal_tareas_guardar', { p_proyecto: PROY, p_clave: CLAVE, p_id: id, p_estado: est, p_observacion: ta.value, p_autor: AUTOR }).then(function () {
+          delete S.sucio[id]; aviso('Guardado ✓'); cargar();
+        }).catch(function (er) { btn.disabled = false; btn.textContent = 'Guardar'; aviso(er.message); });
+      };
+    });
+    document.getElementById('fn').onsubmit = function (e) {
+      e.preventDefault(); var f = e.target, b = f.querySelector('button'); b.disabled = true;
+      rpc('portal_tareas_agregar', { p_proyecto: PROY, p_clave: CLAVE, p_recinto: f.recinto.value, p_equipo: f.equipo.value.trim(), p_cambio: f.cambio.value.trim(), p_prioridad: f.prioridad.value, p_donde: f.donde.value, p_autor: AUTOR })
+        .then(function () { aviso('Tarea agregada ✓'); S.f.estado = 'Abiertas'; cargar(); }).catch(function (er) { b.disabled = false; aviso(er.message); });
+    };
+  }
+
+  setInterval(function () { if (CLAVE && document.visibilityState === 'visible') cargar(true); }, 30000);
+  if (CLAVE && AUTOR) { app.innerHTML = '<div class="vacio">Cargando…</div>'; cargar(); } else login();
+})();
+</script>
+</body>
+</html>
