@@ -268,7 +268,7 @@ table.mini2 td{padding:7px 6px}
     f.onsubmit = function (e) {
       e.preventDefault(); var btn = f.querySelector('button.b'); btn.disabled = true; var err = document.getElementById('lerr');
       var fin = function (m) { btn.disabled = false; err.textContent = m || ''; };
-      if (rec) return sb.auth.resetPasswordForEmail(f.email.value.trim(), { redirectTo: location.origin + location.pathname }).then(function (r) { if (r.error) return fin(r.error.message); btn.textContent = 'Enlace enviado ✓'; err.style.color = 'var(--good)'; err.textContent = 'Revisa tu correo (también la carpeta de spam).'; });
+      if (rec) return fetch(URL_SB + '/functions/v1/anpr-usuarios', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion: 'recuperar', email: f.email.value.trim() }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.error) return fin('No se pudo enviar el enlace. Inténtalo de nuevo en unos minutos.'); btn.textContent = 'Enlace enviado ✓'; err.style.color = 'var(--good)'; err.textContent = 'Si el correo tiene acceso, te llegará un enlace en unos minutos (revisa también spam).'; }).catch(function () { fin('No se pudo enviar el enlace. Revisa tu conexión.'); });
       if (nueva) return sb.auth.updateUser({ password: f.password.value }).then(function (r) { if (r.error) return fin(r.error.message); aviso('Clave guardada'); history.replaceState(null, '', location.pathname); sb.auth.getSession().then(function (s) { TOKEN = s.data.session.access_token; entrar(); }); });
       sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value }).then(function (r) {
         if (r.error) return fin(/invalid/i.test(r.error.message) ? 'Correo o clave incorrectos.' : r.error.message);
@@ -994,7 +994,16 @@ table.mini2 td{padding:7px 6px}
 
   // ---------- Inicio ----------
   setInterval(function () { var ae = document.activeElement; if (S.yo && !modal.innerHTML && rango().vivo && document.visibilityState === 'visible' && S.tab !== 'flota' && !(ae && ae.closest && ae.closest('#bdet'))) cargarTodo(true); }, 60000);
-  sb.auth.getSession().then(function (r) {
+  // Enlace "Crear mi clave" (?clave=<código>): valida el código, abre sesión y pide la clave nueva
+  var qClave = new URLSearchParams(location.search).get('clave');
+  if (qClave) {
+    app.innerHTML = '<p class="cargando">Validando enlace…</p>';
+    sb.auth.verifyOtp({ token_hash: qClave, type: 'recovery' }).then(function (r) {
+      history.replaceState(null, '', location.pathname);
+      if (r.error || !r.data.session) return login('El enlace ya se usó o venció. Pide uno nuevo con «¿Olvidaste tu clave?».');
+      TOKEN = r.data.session.access_token; login('', 'nueva');
+    });
+  } else sb.auth.getSession().then(function (r) {
     if (/type=recovery/.test(location.hash)) return;
     var ses = r.data.session; if (ses) { TOKEN = ses.access_token; entrar(); } else login();
   });
