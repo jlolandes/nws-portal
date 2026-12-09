@@ -23,7 +23,7 @@ header{background:linear-gradient(100deg,#082f4d,#0a3d62 35%,#0e8fc7 75%,#38b6ee
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .top{display:flex;align-items:center;gap:12px;max-width:1360px;margin:0 auto}
 .top img{height:36px;width:auto;display:block}.top .sep{width:1px;height:30px;background:rgba(255,255,255,.28)}
-.top h1{font:800 17px Montserrat,sans-serif;margin:0;flex:1;letter-spacing:.02em;line-height:1.15}.top h1 small{display:block;font:500 11.5px "Public Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.top h1{font:800 17px Montserrat,sans-serif;margin:0;flex:1;letter-spacing:.02em;line-height:1.15}.top h1 small{display:block;font:500 12px "Public Sans",sans-serif;opacity:.85}
 .cli{margin-left:auto;background:#fff;border-radius:10px;padding:5px 12px;display:flex;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.15)}.cli img{height:30px;width:auto;display:block}.cli+.quien{margin-left:18px}
 @media (max-width:700px){.cli{padding:4px 8px}.cli img{height:22px}}
 .quien{font-size:13px;opacity:.95;text-align:right}.quien button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
@@ -43,7 +43,7 @@ button.g{border:1px solid var(--line);background:var(--card);border-radius:10px;
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--cyan);border-radius:14px;padding:12px 14px;transition:transform .2s,box-shadow .2s}
 .kpi:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(10,61,98,.12)}
-.kpi span{display:block;font-size:12px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi span{display:block;font-size:13px;color:var(--gray);font-weight:600}.kpi .kfoto{float:right;width:64px;height:44px;object-fit:cover;border-radius:6px;margin:2px 0 0 8px}
 .kpi b{display:block;font:800 26px Montserrat,sans-serif;margin-top:2px}.kpi small{display:block;color:var(--gray);font-size:12.5px;margin-top:2px}
 .kpi.rojo{border-top-color:var(--bad)}.kpi.rojo b{color:var(--bad)}.kpi.nar{border-top-color:#ea580c}.kpi.nar b{color:#c2410c}.kpi.am{border-top-color:#eda100}
 .grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
@@ -75,7 +75,7 @@ button.g{border:1px solid var(--line);background:var(--card);border-radius:10px;
 .ev input[type=checkbox]{width:18px;height:18px;accent-color:var(--cyan)}
 .masivo{position:sticky;bottom:12px;z-index:4;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--brand);color:#fff;border-radius:14px;padding:10px 14px;margin-top:10px;box-shadow:0 10px 30px rgba(10,61,98,.35)}
 .masivo b{margin-right:auto}.masivo button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:9px;padding:6px 11px;font-weight:700;cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--gray);padding:8px;border-bottom:2px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12.5px;color:var(--gray);padding:8px;border-bottom:2px solid var(--line)}
 td{padding:9px 8px;border-bottom:1px solid var(--line)}tr.cl{cursor:pointer}tr.cl:hover td{background:var(--soft)}
 .vacio{text-align:center;color:var(--gray);padding:30px 10px;background:var(--card);border:1px dashed var(--line);border-radius:12px}
 .cargando::after{content:"";display:block;width:32px;height:32px;margin:14px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--cyan);animation:gira .8s linear infinite}
@@ -128,7 +128,7 @@ form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:b
 .lb{display:block;font-size:13px;font-weight:600;color:var(--gray);margin-top:6px}.lb small{font-weight:500}.lb input,.lb textarea{display:block;width:100%;margin-top:4px;box-sizing:border-box}
 .dacc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .ini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-bottom:14px}
-.gau{display:flex;gap:18px;align-items:center}.ey{font-size:12px;font-weight:700;color:var(--gray);letter-spacing:.06em;text-transform:uppercase}
+.gau{display:flex;gap:18px;align-items:center}.ey{font-size:13px;font-weight:700;color:var(--gray)}
 .arco{animation:arco 1s ease-out both}@keyframes arco{from{stroke-dasharray:0 440}}
 .sem{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;align-items:end;height:170px;padding-top:8px}.sem div{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end}
 .sem span{font-size:12px;font-weight:700}.sem i{display:block;width:100%;border-radius:6px}.sem small{font-size:11.5px;color:var(--gray);white-space:nowrap}
@@ -137,7 +137,7 @@ form.login h2{font:800 20px Montserrat;margin:0 0 6px}form.login label{display:b
 .regla{background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:12px;padding:12px 16px;margin-top:10px;max-width:560px}.regla p{margin:0 0 8px}.regla .nota{margin:8px 0 0}
 .regla td .rg{display:inline-block!important;width:auto!important}.regla td small{display:inline!important;margin-left:6px;color:var(--gray)}.rg{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:700}.rg.r0{background:#dcfce7;color:#166534}.rg.r1{background:#fef3c7;color:#92400e}.rg.r2{background:#ffedd5;color:#c2410c}.rg.r3{background:#fee2e2;color:#b91c1c}
 .hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px}.hero .h1{background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(11,31,58,.04)}.hero .h1.cl{cursor:pointer}.hero .h1.cl:hover{border-color:#0e8fc7}
-.hero span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);font-weight:600}.hero b{display:block;font:800 44px/1.1 Montserrat,sans-serif;margin:6px 0 4px;color:#0b1f3a}.hero small{color:var(--gray);font-size:13px}
+.hero span{display:block;font-size:13px;color:var(--gray);font-weight:600}.hero b{display:block;font:800 44px/1.1 Montserrat,sans-serif;margin:6px 0 4px;color:#0b1f3a}.hero small{color:var(--gray);font-size:13px}
 .hm{position:relative;height:8px;background:#eef2f6;border-radius:5px;margin-top:10px}.hm i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.hm u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#0b1f3a}
 .vr{display:flex;gap:18px;margin:6px 0 4px}.vr b{font-size:36px;margin:0}.vr small{display:block}
 .heat{display:grid;grid-template-columns:70px repeat(24,minmax(0,1fr));gap:3px;align-items:center}.heat i{height:34px;border-radius:5px;font-style:normal;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#0b1f3a}.heat small{font-size:10px;color:var(--gray);text-align:center}.heat span{font-size:12.5px;font-weight:600;color:#0b1f3a}
@@ -217,7 +217,7 @@ table.mini2 td{padding:7px 6px}
   var hora = function (d) { return new Date(d).toLocaleTimeString('es-CL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }); };
   var fecha = function (d) { return new Date(d).toLocaleDateString('es-CL', { timeZone: TZ, day: '2-digit', month: '2-digit' }); };
   var fh = function (d) { return fecha(d) + ' ' + hora(d); };
-  var S = { yo: null, punto: leer('nws-vel-punto', ''), per: leer('nws-vel-per', 'hoy'), d1: leer('nws-vel-d1', ''), d2: leer('nws-vel-d2', ''), tab: leer('nws-vel-tab', ''), mes: '', anio: '', f: { patente: '', carril: '', sev: '', estado: 'Pendiente de revisión', orden: 'velocidad' }, conteos: null, selId: null, filas: [], total: 0, sel: {}, res: null, cargandoMas: false };
+  var S = { yo: null, punto: leer('nws-vel-punto', ''), per: leer('nws-vel-per', 'hoy'), d1: leer('nws-vel-d1', ''), d2: leer('nws-vel-d2', ''), tab: leer('nws-vel-tab', ''), mes: '', anio: '', f: { patente: '', carril: '', sev: 'grave', estado: 'Pendiente de revisión', orden: 'velocidad' }, conteos: null, selId: null, filas: [], total: 0, sel: {}, res: null, cargandoMas: false };
   var ESTCLS = { 'Pendiente de revisión': 'e-p', 'Gestionado': 'e-g', 'Justificado': 'e-j', 'Sancionado': 'e-s', 'Descartado': 'e-d' };
   var ESTCORTO = { 'Pendiente de revisión': 'Pendiente', 'Gestionado': 'Gestionado', 'Justificado': 'Justificado', 'Sancionado': 'Sancionado', 'Descartado': 'Descartado' };
 
@@ -350,7 +350,7 @@ table.mini2 td{padding:7px 6px}
   function pintarContadores() {
     var r = S.res; if (!r) return;
     var set = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
-    set('c-exc', r.pendientes ? num(r.pendientes) : ''); set('c-rei', num((r.reincidentes || []).length)); set('c-rank', (r.top_velocidad || []).length ? 'Top ' + r.top_velocidad.length : '');
+    set('c-exc', r.pend_graves != null ? (r.pend_graves ? num(r.pend_graves) : '') : (r.pendientes ? num(r.pendientes) : '')); set('c-rei', num((r.reincidentes || []).length)); set('c-rank', (r.top_velocidad || []).length ? 'Top ' + r.top_velocidad.length : '');
   }
   function pintarSistema() {
     var s = S.res && S.res.sistema, sis = document.getElementById('sis'); if (!sis) return;
@@ -360,7 +360,8 @@ table.mini2 td{padding:7px 6px}
 
   // ---------- Dashboard ----------
   function vsTxt() { return S.per === 'hoy' ? 'vs ayer a esta hora' : S.per === 'ayer' ? 'vs anteayer' : S.per === '7d' ? 'vs 7 días previos' : S.per === '30d' ? 'vs 30 días previos' : 'vs período anterior'; }
-  function muestraOk() { var r = S.res || {}, an = r.anterior || {}; return (r.pasadas || 0) >= 200 && (an.pasadas || 0) >= 200; }
+  function anteriorCompleto() { var r = S.res || {}, ra = rango(); if (!r.inicio) return true; var dias = Math.max(1, Math.ceil((ra.hasta - ra.desde) / 864e5 - 0.01)); return ra.desde.getTime() - dias * 864e5 >= new Date(r.inicio).getTime(); }
+  function muestraOk() { var r = S.res || {}, an = r.anterior || {}; return (r.pasadas || 0) >= 200 && (an.pasadas || 0) >= 200 && anteriorCompleto(); }
   function delta(a, b, malo) {
     if (b == null || !b || !muestraOk()) return '';
     var v = Math.round((a - b) * 100 / b); if (!v) return '<em class="dl">= ' + vsTxt().replace(/^vs /, '') + '</em>';
@@ -389,13 +390,15 @@ table.mini2 td{padding:7px 6px}
     var r = S.res, p = P(), u = umbral(), a = r.anterior || {};
     var pct = function (x, y) { return y ? Math.round(x * 100 / y) : 0; };
     var cum = 100 - pct(r.excesos, r.pasadas), cumA = a.pasadas ? 100 - pct(a.excesos, a.pasadas) : null, mx = r.max;
+    var t0 = (r.top_velocidad || [])[0], fotoMx = t0 && mx && t0.id === mx.id ? t0.foto : null, meta = Number(p.meta_cumplimiento) || null;
     var kp = '<div class="kpis k6">' +
-      '<div class="kpi"><span>Vehículos detectados</span><b>' + num(r.pasadas) + '</b><small>' + esc(rango().t) + '</small>' + delta(r.pasadas, a.pasadas, false) + '</div>' +
-      '<div class="kpi am cl" data-ir="exc" title="Ver los excesos"><span>Excesos sobre ' + esc(p.limite_kmh) + ' km/h</span><b>' + num(r.excesos) + '</b><small>' + pct(r.excesos, r.pasadas) + '% de los vehículos</small>' + delta(r.excesos, a.excesos) + '</div>' +
-      '<div class="kpi rojo cl" data-ir="graves" title="Ver los casos graves"><span>' + u + ' km/h o más</span><b>' + num(r.graves) + '</b><small>Casos graves</small>' + delta(r.graves, a.graves) + '</div>' +
-      '<div class="kpi nar' + (mx && mx.id ? ' cl" data-ev="' + esc(mx.id) + '" title="Ver el evento' : '') + '"><span>Velocidad máxima</span><b>' + (mx ? mx.v + '<small style="display:inline;font-size:14px"> km/h</small>' : '—') + '</b><small>' + (mx ? '<button class="lnk" data-pat="' + esc(mx.patente || '') + '">' + esc(mx.patente || 'Sin patente') + '</button> · ' + fh(mx.fecha) : 'Sin excesos') + '</small></div>' +
-      '<div class="kpi ' + (cum >= 85 ? 've' : 'am') + '"><span>Cumplimiento</span><b>' + cum + '%</b><div class="meta"><i style="width:' + cum + '%"></i><u style="left:85%"></u></div><small>dentro del límite · meta 85%</small>' + (cumA != null && muestraOk() ? '<em class="dl ' + (cum >= cumA ? 'bien' : 'mal') + '">Período anterior: ' + cumA + '%</em>' : '') + '</div>' +
-      '<div class="kpi cl' + (r.pendientes ? ' pend' : ' ve') + '" data-ir="pend" title="Ver los pendientes"><span>Pendientes de gestión</span><b>' + num(r.pendientes) + '</b><small>' + num(r.excesos - r.pendientes) + ' ya gestionados (' + pct(r.excesos - r.pendientes, r.excesos) + '%)</small>' + (r.pendientes ? '<em class="dl" style="color:var(--cyan)">Gestionar ahora →</em>' : '') + '</div></div>';
+      '<div class="kpi"><span>Vehículos medidos</span><b>' + num(r.pasadas) + '</b><small>' + esc(rango().t) + (r.sin_medicion ? ' · <span title="Camiones detenidos o en fila (0 km/h) y el mismo camión detectado dos veces en menos de 90 s. No se cuentan en las cifras.">+' + num(r.sin_medicion) + ' sin medición ⓘ</span>' : '') + '</small>' + delta(r.pasadas, a.pasadas, false) + '</div>' +
+      '<div class="kpi am cl" data-ir="exc" title="Ver los excesos"><span>Superan ' + esc(p.limite_kmh) + ' km/h</span><b>' + num(r.excesos) + '</b><small>' + pct(r.excesos, r.pasadas) + '% de los vehículos medidos</small>' + delta(r.excesos, a.excesos) + '</div>' +
+      '<div class="kpi rojo cl" data-ir="graves" title="Ver los casos graves"><span>Casos graves (' + u + ' km/h o más)</span><b>' + num(r.graves) + '</b><small>los que hay que gestionar</small>' + delta(r.graves, a.graves) + '</div>' +
+      '<div class="kpi nar' + (mx && mx.id ? ' cl" data-ev="' + esc(mx.id) + '" title="Ver el evento' : '') + '"><span>Velocidad máxima</span>' + (fotoMx ? '<img class="kfoto" src="' + esc(fotoMx) + '" alt="">' : '') + '<b>' + (mx ? mx.v + '<small style="display:inline;font-size:14px"> km/h</small>' : '—') + '</b><small>' + (mx ? (mx.patente ? '<button class="lnk" data-pat="' + esc(mx.patente) + '">' + esc(mx.patente) + '</button>' : 'Patente no leída · toca para ver la foto') + ' · ' + fh(mx.fecha) : 'Sin excesos') + '</small></div>' +
+      '<div class="kpi ' + (meta ? (cum >= meta ? 've' : 'am') : '') + '"><span>Respetan el límite</span><b>' + cum + '%</b><div class="meta"><i style="width:' + cum + '%"></i>' + (meta ? '<u style="left:' + meta + '%"></u>' : '') + '</div><small>' + (meta ? 'meta de KDM: ' + meta + '%' : 'de los vehículos medidos') + '</small>' + (cumA != null && muestraOk() ? '<em class="dl ' + (cum >= cumA ? 'bien' : 'mal') + '">Período anterior: ' + cumA + '%</em>' : '') + '</div>' +
+      '<div class="kpi cl' + (r.pend_graves ? ' pend' : ' ve') + '" data-ir="pendg" title="Ver los graves sin gestionar"><span>Graves sin gestionar</span><b>' + num(r.pend_graves || 0) + '</b><small>' + (r.graves ? num(r.graves - (r.pend_graves || 0)) + ' de ' + num(r.graves) + ' ya gestionados' : 'sin casos graves') + '</small>' + (r.pend_graves ? '<em class="dl" style="color:var(--cyan)">Gestionar ahora →</em>' : '<em class="dl bien">Al día ✓</em>') + '</div></div>' +
+      (!muestraOk() && r.pasadas >= 200 && r.inicio && !anteriorCompleto() ? '<p class="nota" style="margin:-4px 0 12px">Las comparaciones con el período anterior aparecen cuando haya un período anterior completo (el registro parte el ' + new Date(r.inicio).toLocaleDateString('es-CL') + ').</p>' : '');
     var hz = r.pasadas >= 200 ? hallazgos(r) : [];
     var res = hz.length ? '<div class="panel hz"><h3>Resumen del período<small>' + esc(rango().t) + '</small></h3><ul>' + hz.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : '';
     var tps = (r.por_tipo || []).slice(0, 7), mxT = Math.max(1, Math.max.apply(null, tps.map(function (t) { return t.pasadas; }).concat([1])));
@@ -413,8 +416,8 @@ table.mini2 td{padding:7px 6px}
     var top5 = (r.top_velocidad || []).slice(0, 5).map(fichaTop).join('') || '<p class="nota">Sin excesos en el período.</p>';
     var rei5 = (r.reincidentes || []).slice(0, 6).map(function (x) { return '<tr class="cl" data-pat="' + esc(x.patente) + '"><td><span class="pat">' + esc(x.patente) + '</span></td><td><b>' + x.n + '</b> excesos</td><td><span class="vel ' + velCls(x.max) + '" style="font-size:13px;padding:2px 8px">' + esc(x.max) + ' km/h</span></td></tr>'; }).join('');
     c.innerHTML = (r.pasadas < 200 ? '<div class="avisob">Pocos datos en este período (' + num(r.pasadas || 0) + ' vehículos): las comparaciones se muestran desde 200. Prueba con <button class="lnk" id="ir7">7 días</button>.</div>' : '') + kp + res +
-      '<div class="grid2"><div class="panel"><h3>Tendencia<small id="escala"></small></h3>' + tendencia() + '<div class="ley"><span><i style="background:#c9d6e2"></i>Vehículos</span><span><i style="background:#dc2626"></i>Excesos</span></div></div>' +
-      '<div class="panel"><h3>Por carril</h3>' + car + '</div></div>' +
+      '<div class="panel"><h3>Tendencia<small id="escala"></small></h3>' + tendencia() + '<div class="ley"><span><i style="background:#c9d6e2"></i>Vehículos medidos</span><span><i style="background:#dc2626"></i>Superan el límite</span><span><i style="background:#eef2f6;border:1px dashed #9aa8b8"></i>Domingo o feriado</span></div></div>' +
+      '<div class="panel"><h3>Por carril<small>vehículos medidos</small></h3><div class="grid2 g11" style="margin:0">' + car + '</div></div>' +
       '<div class="grid3"><div class="panel"><h3>Distribución de velocidades</h3>' + rg + '</div>' +
       '<div class="panel"><h3>Horas críticas<small>excesos según hora del día</small></h3>' + horas() + '</div>' +
       '<div class="panel"><h3>Reincidentes<button class="lnk" style="margin-left:auto" data-tab="rei">ver todos</button></h3>' + (rei5 ? '<table class="mini2"><tbody>' + rei5 + '</tbody></table>' : '<p class="nota">Ninguna patente repite excesos.</p>') + '</div></div>' +
@@ -423,7 +426,7 @@ table.mini2 td{padding:7px 6px}
       '<div class="panel"><h3>Velocidades más altas<button class="lnk" style="margin-left:auto" data-tab="rank">ver ranking completo</button></h3><div class="tops">' + top5 + '</div></div>';
     enlazar(c);
     var i7 = document.getElementById('ir7'); if (i7) i7.onclick = function () { S.per = '7d'; guardar('nws-vel-per', '7d'); marco(); cargarTodo(); };
-    c.querySelectorAll('[data-ir]').forEach(function (el) { el.onclick = function () { var k = el.dataset.ir; irExcesos(k === 'graves' ? { sev: 'grave' } : k === 'pend' ? { estado: 'Pendiente de revisión' } : {}); }; });
+    c.querySelectorAll('[data-ir]').forEach(function (el) { el.onclick = function () { var k = el.dataset.ir; irExcesos(k === 'graves' ? { sev: 'grave' } : k === 'pendg' ? { sev: 'grave', estado: 'Pendiente de revisión' } : k === 'pend' ? { estado: 'Pendiente de revisión' } : {}); }; });
     c.querySelectorAll('[data-ev]').forEach(function (el) { el.onclick = function (e) { if (e.target.closest('[data-pat]')) return; abrir(el.dataset.ev); }; });
     c.querySelectorAll('[data-est]').forEach(function (el) { el.onclick = function () { irExcesos({ estado: el.dataset.est }); }; });
   }
@@ -452,19 +455,22 @@ table.mini2 td{padding:7px 6px}
       return { s: o2, u: 'por mes' };
     }
     var o = [], d2 = new Date(ran.desde);
-    for (; d2 < ran.hasta; d2.setDate(d2.getDate() + 1)) { var kd = d2.toLocaleDateString('sv-SE'), vd = md[kd] || {}; o.push({ l: d2.getDate() + '/' + (d2.getMonth() + 1), t: d2.toLocaleDateString('es-CL'), p: vd.pasadas || 0, e: vd.excesos || 0 }); }
+    for (; d2 < ran.hasta; d2.setDate(d2.getDate() + 1)) { var kd = d2.toLocaleDateString('sv-SE'), vd = md[kd] || {}, fer = FERIADOS[kd.slice(5)], dom = d2.getDay() === 0; o.push({ l: d2.getDate() + '/' + (d2.getMonth() + 1), t: d2.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'numeric' }) + (fer ? ' · feriado (' + fer + ')' : ''), p: vd.pasadas || 0, e: vd.excesos || 0, f: fer || dom, fl: fer ? 'feriado' : dom ? 'dom' : '' }); }
     return { s: o, u: 'por día' };
   }
+  // Feriados nacionales de Chile (mes-día) para no confundir días de bajo tráfico con fallas
+  var FERIADOS = { '01-01': 'Año Nuevo', '05-01': 'Día del Trabajo', '05-21': 'Glorias Navales', '06-20': 'Pueblos Indígenas', '06-29': 'San Pedro y San Pablo', '07-16': 'Virgen del Carmen', '08-15': 'Asunción', '09-18': 'Fiestas Patrias', '09-19': 'Glorias del Ejército', '10-12': 'Encuentro de Dos Mundos', '10-31': 'Iglesias Evangélicas', '11-01': 'Todos los Santos', '12-08': 'Inmaculada Concepción', '12-25': 'Navidad' };
   function tendencia() {
     var st = serieTendencia(), serie = st.s;
     setTimeout(function () { var e = document.getElementById('escala'); if (e) e.textContent = st.u; });
     if (!serie.length) return '<p class="nota">Sin datos.</p>';
-    var W = 760, H = 200, pb = 22, max = Math.max(1, Math.max.apply(null, serie.map(function (x) { return x.p; }))), n = serie.length, bw = W / Math.max(n, st.u === 'por hora' ? 24 : 14), svg = '';
+    var W = 1100, H = 210, pb = 34, max = Math.max(1, Math.max.apply(null, serie.map(function (x) { return x.p; }))), n = serie.length, bw = W / Math.max(n, st.u === 'por hora' ? 24 : 7), svg = '';
     serie.forEach(function (v, i) {
-      var hp = (H - pb - 6) * v.p / max, he = (H - pb - 6) * v.e / max, x = i * bw + bw * 0.15, w = bw * 0.7;
-      svg += '<g><title>' + esc(v.t) + ' · ' + num(v.p) + ' vehículos · ' + num(v.e) + ' excesos</title><rect class="bx" style="animation-delay:' + (i * 15) + 'ms" x="' + x + '" y="' + (H - pb - hp) + '" width="' + w + '" height="' + hp + '" rx="3" fill="#c9d6e2"/>' +
+      var hp = (H - pb - 6) * v.p / max, he = (H - pb - 6) * v.e / max, w = Math.min(bw * 0.7, 90), x = i * bw + (bw - w) / 2;
+      if (v.f) svg += '<rect x="' + (i * bw + 1) + '" y="4" width="' + (bw - 2) + '" height="' + (H - pb - 2) + '" rx="4" fill="#eef2f6" stroke="#9aa8b8" stroke-dasharray="3 3"/>';
+      svg += '<g><title>' + esc(v.t) + ' · ' + num(v.p) + ' vehículos medidos · ' + num(v.e) + ' superan el límite</title><rect class="bx" style="animation-delay:' + (i * 15) + 'ms" x="' + x + '" y="' + (H - pb - hp) + '" width="' + w + '" height="' + hp + '" rx="3" fill="#c9d6e2"/>' +
         '<rect class="bx" style="animation-delay:' + (i * 15 + 120) + 'ms" x="' + (x + w * 0.18) + '" y="' + (H - pb - he) + '" width="' + (w * 0.64) + '" height="' + he + '" rx="2" fill="#dc2626"/>' +
-        (n <= 31 || i % Math.ceil(n / 24) === 0 ? '<text x="' + (x + w / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#5b6b80">' + esc(v.l) + '</text>' : '') + '</g>';
+        (n <= 31 || i % Math.ceil(n / 24) === 0 ? '<text x="' + (x + w / 2) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="12" fill="#5b6b80">' + esc(v.l) + '</text>' + (v.fl && n <= 16 ? '<text x="' + (x + w / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10.5" fill="#8794a3">' + (v.fl === 'dom' ? 'domingo' : 'feriado') + '</text>' : '') : '') + '</g>';
     });
     return '<svg class="chart nost" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tendencia de vehículos y excesos">' + svg + '</svg>';
   }
@@ -501,7 +507,8 @@ table.mini2 td{padding:7px 6px}
     var serie = (T.serie || []).slice(-30), hitos = T.hitos || [];
     if (!serie.length) return '<p class="nota">Sin datos.</p>';
     var W = 760, H = 210, pb = 24, pt = 10, n = serie.length, bw = W / Math.max(n, 7), y = function (v) { return pt + (H - pb - pt) * (1 - v / 100); }, svg = '';
-    svg += '<line x1="0" x2="' + W + '" y1="' + y(85) + '" y2="' + y(85) + '" stroke="#16a34a" stroke-dasharray="5 4"/><text x="' + (W - 4) + '" y="' + (y(85) - 4) + '" text-anchor="end" font-size="11" fill="#16a34a">meta 85%</text>';
+    var mt = Number((P() || {}).meta_cumplimiento) || null;
+    if (mt) svg += '<line x1="0" x2="' + W + '" y1="' + y(mt) + '" y2="' + y(mt) + '" stroke="#16a34a" stroke-dasharray="5 4"/><text x="' + (W - 4) + '" y="' + (y(mt) - 4) + '" text-anchor="end" font-size="11" fill="#16a34a">meta ' + mt + '%</text>';
     serie.forEach(function (d, i) {
       var c = cumDe(d), baja = d.pasadas < MUESTRA, x = i * bw + bw * 0.18, w = bw * 0.64;
       var hgt = c == null ? 0 : (H - pb - pt) * c / 100, col = baja ? '#c9d6e2' : c >= 85 ? '#16a34a' : c >= 60 ? '#e8890c' : '#dc2626';
@@ -574,7 +581,7 @@ table.mini2 td{padding:7px 6px}
   function parrafoGerencia(T) {
     var a = T.actual || {}, b = T.anterior || {}, c = cumDe(a), cb = b.pasadas >= MUESTRA ? cumDe(b) : null, out = [], ini = (T.serie || [])[0];
     if (!a.pasadas || a.pasadas < MUESTRA) return 'Aún no hay datos suficientes para sacar conclusiones (' + num(a.pasadas || 0) + ' vehículos en el período).';
-    out.push('En los últimos ' + T.dias + ' días pasaron <b>' + num(a.pasadas) + '</b> vehículos y <b>' + c + ' de cada 100</b> respetaron el límite (meta 85).');
+    out.push('En los últimos ' + T.dias + ' días pasaron <b>' + num(a.pasadas) + '</b> vehículos y <b>' + c + ' de cada 100</b> respetaron el límite' + (Number((P() || {}).meta_cumplimiento) ? ' (meta de KDM: ' + Number(P().meta_cumplimiento) + ')' : '') + '.');
     out.push(cb != null ? (c === cb ? 'Igual que en los ' + T.dias + ' días anteriores.' : (c > cb ? 'Mejora <b>' : 'Empeora <b>') + Math.abs(c - cb) + ' puntos</b> respecto a los ' + T.dias + ' días anteriores (' + cb + '%).') : 'Aún no hay un período anterior completo para comparar' + (ini ? ' (el registro parte el ' + fd(ini.d) + ')' : '') + '.');
     out.push('<b>' + num(a.graves) + '</b> caso' + (a.graves === 1 ? '' : 's') + ' grave' + (a.graves === 1 ? '' : 's') + ' (' + umbral() + ' km/h o más); está gestionado el <b>' + pctN(a.gestionados, a.excesos) + '%</b> de los excesos' + (T.vencidos_total ? ' y hay <b>' + num(T.vencidos_total) + '</b> con más de 48 h sin gestión.' : '.'));
     var peor = (T.turnos || []).filter(function (x) { return x.pasadas >= MUESTRA; }).sort(function (x, y) { return y.excesos / y.pasadas - x.excesos / x.pasadas; })[0];
@@ -616,7 +623,7 @@ table.mini2 td{padding:7px 6px}
         ((T.top || []).length ? '<div class="panel"><h3>Casos más graves<small>toca una foto para ver el detalle</small></h3><div class="tops">' + T.top.slice(0, 5).map(function (t, i) { return fichaTop(t, i); }).join('') + '</div></div>' : '') +
         '<div class="grid2 g21"><div class="panel"><h3>Cuándo y dónde se corre<small>% de vehículos sobre el límite</small></h3>' + mapaCalor(T) + '</div>' +
         '<div class="panel"><h3>Patentes que más repiten<button class="lnk" style="margin-left:auto" data-tab="rei">ver todas</button></h3>' + (rein.length ? '<div class="reps">' + rein.slice(0, 6).map(function (x) { return '<button class="rep" data-pat="' + esc(x.patente) + '"><span class="pat">' + esc(x.patente) + '</span><b>' + x.n + '×</b><small>máx ' + esc(x.max) + ' km/h</small></button>'; }).join('') + '</div>' : '<p class="nota">Ninguna patente repite excesos.</p>') + '</div></div>' +
-        ((T.serie || []).filter(function (d) { return d.pasadas >= MUESTRA; }).length >= 5 ? '<div class="panel"><h3>Evolución diaria<small>% que respeta el límite · meta 85%</small></h3>' + grafCumplimiento(T) + chipHitos(T) + '</div>' : '') +
+        ((T.serie || []).filter(function (d) { return d.pasadas >= MUESTRA; }).length >= 5 ? '<div class="panel"><h3>Evolución diaria<small>% de vehículos que respeta el límite</small></h3>' + grafCumplimiento(T) + chipHitos(T) + '</div>' : '') +
         (trs.length ? '<div class="panel"><h3>Transportistas con peor puntaje<small>100 = sin excesos</small></h3><table class="mini2"><thead><tr><th>Transportista</th><th>Camiones</th><th>Excesos</th><th>Graves</th><th>Puntaje</th></tr></thead><tbody>' + trs.slice(0, 5).map(function (x) {
           return '<tr><td><b>' + esc(x.nombre) + '</b></td><td>' + num(x.camiones) + '</td><td>' + num(x.excesos) + '</td><td>' + num(x.graves) + '</td><td><span class="pje ' + (x.puntaje >= 80 ? 'pb' : x.puntaje >= 50 ? 'pm' : 'pr') + '">' + x.puntaje + '</span></td></tr>'; }).join('') + '</tbody></table></div>' : '');
     } else if (S.vista === 'jefatura') {
@@ -727,7 +734,7 @@ table.mini2 td{padding:7px 6px}
   var SEV = [['', 'Todos'], ['grave', 'Graves'], ['moderado', 'Moderados'], ['leve', 'Leves']];
   var SEVTXT = { 3: 'Grave', 2: 'Moderado', 1: 'Leve' };
   var esMovil = function () { return window.innerWidth < 900; };
-  var LIMPIO = function () { return { patente: '', carril: '', sev: '', estado: 'Pendiente de revisión', orden: 'velocidad' }; };
+  var LIMPIO = function () { return { patente: '', carril: '', sev: 'grave', estado: 'Pendiente de revisión', orden: 'velocidad' }; };
   function pintarExc(c) {
     var f = S.f, g = S.yo.gestor, p = P(), cnt = S.conteos || {};
     var carr = Object.keys(p.carriles || {}).sort();
@@ -740,7 +747,7 @@ table.mini2 td{padding:7px 6px}
       '<select id="fcar" aria-label="Carril"><option value="">Todos los carriles</option>' + carr.map(function (k) { return '<option value="' + k + '"' + (String(f.carril) === k ? ' selected' : '') + '>Carril ' + k + ' · ' + esc(sentido(k)) + '</option>'; }).join('') + '</select>' +
       '<select id="ford" aria-label="Orden"><option value="velocidad"' + (f.orden !== 'fecha' ? ' selected' : '') + '>Más rápidos primero</option><option value="fecha"' + (f.orden === 'fecha' ? ' selected' : '') + '>Más recientes primero</option></select>' +
       '<input type="search" id="fpat" placeholder="Patente" value="' + esc(f.patente) + '" maxlength="8" aria-label="Filtrar por patente">' +
-      (f.patente || f.carril || f.sev || f.estado !== 'Pendiente de revisión' ? '<button class="enlace" id="flim">Volver a pendientes</button>' : '') + '</div>';
+      (f.patente || f.carril || f.sev !== 'grave' || f.estado !== 'Pendiente de revisión' ? '<button class="enlace" id="flim">Volver a graves pendientes</button>' : '') + '</div>';
     var lista = !S.filas.length ? '<div class="vacio">' + (f.estado === 'Pendiente de revisión' ? '¡Sin pendientes con estos filtros! 🎉' : 'No hay excesos con estos filtros en el período.') + '</div>' :
       S.filas.map(function (e) {
         return '<div class="bi' + (e.id === S.selId && !esMovil() ? ' on' : '') + '" data-id="' + e.id + '" tabindex="0" role="button" aria-label="Exceso ' + esc(e.patente || 'sin patente') + ' ' + esc(e.velocidad_kmh) + ' km/h">' +
