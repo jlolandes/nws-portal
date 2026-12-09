@@ -14,7 +14,7 @@
 <script>
 window.PROPUESTA = {
   numero: 'NWS-COT-KDM-2026-11 / 12 / 13', erp: 'COT-2026-9904 / 9905 / 9906',
-  fecha: '9 de diciembre de 2026 · Rev. 3', validez: '8 de enero de 2027',
+  fecha: '9 de diciembre de 2026 · Rev. 4', validez: '8 de enero de 2027',
   cliente: 'KDM S.A. · Central CCTV Quilicura', contacto_cliente: 'José Moreno',
   linea: 'Continuidad operacional · Energía',
   titulo: 'Continuidad de grabación del CCTV ante cortes de energía.',
@@ -28,18 +28,18 @@ window.PROPUESTA = {
   resumen: [
     { t: 'Lo que necesita', d: 'Un corte o una variación de voltaje apaga los grabadores y las cámaras justo cuando más se necesita la grabación, y puede dañar discos y fuentes. Al restablecerse el suministro, un grabador tarda varios minutos en volver a grabar.' },
     { t: 'Lo que proponemos', d: 'Una UPS online APC para la carga de la central (≈820 W), instalada, configurada y probada con la carga real. Tres opciones: ≈12, ≈35 o ≈50 minutos de respaldo.' },
-    { t: 'Lo que obtiene', d: 'Grabación continua durante los cortes, voltaje limpio todo el tiempo, apagado seguro del PC y, en las opciones 2 y 3, aviso por correo y mantención durante el primer año.' }
+    { t: 'Lo que obtiene', d: 'Grabación continua durante los cortes, voltaje limpio todo el tiempo y apagado seguro del PC. Servicios opcionales valorizados por separado: avisos SNMP, mantención, supervisión remota, garantía extendida y supresor.' }
   ],
   solucion: {
     titulo: 'Un respaldo a la medida de la central',
     bajada: 'Carga estimada ≈820 W (≈1.070 W de diseño con 30 % de margen). El tiempo de respaldo se confirma en la prueba con la carga real. Vea el informe técnico en la sección de documentos.',
     bloques: [
       { nombre: 'Opción 1 · Respaldo básico', sub: 'APC SRV3KI-E · 3 kVA · baterías internas', cifra: '≈12', unidad: 'minutos',
-        incluye: ['Cortes breves y variaciones de voltaje', 'Alarmas y apagado seguro del PC', 'Prueba de autonomía e informe', '$2.445.450 IVA incluido'] },
+        incluye: ['Cortes breves y variaciones de voltaje', 'Alarmas y apagado seguro del PC', 'Prueba de autonomía e informe', 'Precio base $1.235.000 + IVA'] },
       { nombre: 'Opción 2 · Respaldo extendido', sub: 'APC SRV3KIL · 3 kVA · baterías externas · recomendada', cifra: '≈35', unidad: 'minutos',
-        incluye: ['La gran mayoría de los cortes, sin obras eléctricas', 'Aviso por correo de corte, retorno y batería baja', 'Mantención preventiva por 12 meses (2 visitas)', '$3.258.220 IVA incluido'] },
+        incluye: ['La gran mayoría de los cortes, sin obras eléctricas', 'Recomendado agregar avisos SNMP y mantención', 'Precio base $1.918.000 + IVA'] },
       { nombre: 'Opción 3 · Respaldo prolongado', sub: 'APC SRV6KRILRK · 6 kVA · banco de baterías', cifra: '≈50', unidad: 'minutos',
-        incluye: ['Cerca de una hora y capacidad para crecer', 'Aviso por correo y mantención por 12 meses', 'Supervisión remota e informe trimestral', 'Requiere circuito eléctrico exclusivo (32 A)', '$6.214.180 IVA incluido'] }
+        incluye: ['Cerca de una hora y capacidad para crecer', 'Requiere circuito exclusivo de 32 A (opcional)', 'Precio base $4.002.000 + IVA'] }
     ]
   },
   plan: [
@@ -51,20 +51,20 @@ window.PROPUESTA = {
   ],
   inversion: {
     titulo: 'Inversión',
-    bajada: 'Elija una de las 3 opciones. Valores netos en pesos chilenos, iguales a las cotizaciones NWS-COT-KDM-2026-11, 12 y 13.',
+    bajada: 'Elija una opción (precio base) y marque los servicios opcionales que quiera agregar. Valores netos en pesos chilenos, iguales a las cotizaciones NWS-COT-KDM-2026-11, 12 y 13 (Rev. 4).',
     grupos: [
  {
   "id": "op1",
   "exclusivo": "ups",
   "marcado": false,
-  "nombre": "Opción 1 · Respaldo básico",
+  "nombre": "Opción 1 · Respaldo básico · precio base",
   "detalle": "≈12 minutos de respaldo · NWS-COT-KDM-2026-11",
   "pago": "unico",
   "items": [
    [
-    "Sistema de respaldo instalado y probado: UPS APC SRV3KI-E (3 kVA / 2,7 kW, baterías internas), 2 regletas, instalación y prueba de autonomía",
+    "UPS APC SRV3KI-E (3 kVA / 2,7 kW, baterías internas), 2 regletas, instalación, apagado seguro del PC y prueba de autonomía",
     1,
-    2055000
+    1235000
    ]
   ]
  },
@@ -72,24 +72,14 @@ window.PROPUESTA = {
   "id": "op2",
   "exclusivo": "ups",
   "marcado": true,
-  "nombre": "Opción 2 · Respaldo extendido (recomendada)",
+  "nombre": "Opción 2 · Respaldo extendido · precio base (recomendada)",
   "detalle": "≈35 minutos de respaldo · NWS-COT-KDM-2026-12",
   "pago": "unico",
   "items": [
    [
-    "Sistema de respaldo instalado y probado: UPS APC SRV3KIL (3 kVA / 2,4 kW, paquete de baterías externo), 2 regletas, instalación y prueba de autonomía",
+    "UPS APC SRV3KIL (3 kVA / 2,4 kW, paquete de baterías externo), 2 regletas, instalación, apagado seguro del PC y prueba de autonomía",
     1,
-    2438000
-   ],
-   [
-    "Notificaciones de energía: aviso por correo de corte, retorno de energía y batería baja, con registro de eventos (PowerChute)",
-    1,
-    120000
-   ],
-   [
-    "Mantención preventiva de la UPS por 12 meses: 2 visitas (6.º y 12.º mes) con revisión de baterías, limpieza, prueba de transferencia e informe",
-    1,
-    180000
+    1918000
    ]
   ]
  },
@@ -97,34 +87,109 @@ window.PROPUESTA = {
   "id": "op3",
   "exclusivo": "ups",
   "marcado": false,
-  "nombre": "Opción 3 · Respaldo prolongado",
+  "nombre": "Opción 3 · Respaldo prolongado · precio base",
   "detalle": "≈50 minutos de respaldo · NWS-COT-KDM-2026-13",
   "pago": "unico",
   "items": [
    [
-    "Sistema de respaldo instalado y probado: UPS APC SRV6KRILRK (6 kVA / 6 kW, banco de baterías externo), 2 regletas, instalación y prueba de autonomía",
+    "UPS APC SRV6KRILRK (6 kVA / 6 kW, banco de baterías externo), 2 regletas, instalación, apagado seguro del PC y prueba de autonomía",
     1,
-    4517000
-   ],
+    4002000
+   ]
+  ]
+ },
+ {
+  "id": "avisos",
+  "opcional": true,
+  "marcado": true,
+  "nombre": "Opcional · Avisos SNMP y correo (tarjeta AP9544)",
+  "detalle": "Se suma a la opción elegida",
+  "pago": "unico",
+  "items": [
    [
-    "Notificaciones de energía: aviso por correo de corte, retorno de energía y batería baja, con registro de eventos (PowerChute)",
+    "Avisos SNMP y correo: tarjeta de red APC AP9544 instalada en la UPS, monitoreo SNMP y aviso por correo de corte, retorno de energía y batería baja",
     1,
-    120000
-   ],
+    320000
+   ]
+  ]
+ },
+ {
+  "id": "mant",
+  "opcional": true,
+  "marcado": true,
+  "nombre": "Opcional · Mantención preventiva 12 meses",
+  "detalle": "Se suma a la opción elegida",
+  "pago": "unico",
+  "items": [
    [
-    "Mantención preventiva de la UPS por 12 meses: 2 visitas (6.º y 12.º mes) con revisión del banco de baterías, limpieza, prueba de transferencia e informe",
+    "Mantención preventiva de la UPS por 12 meses: 2 visitas (6.º y 12.º mes) con revisión de baterías, limpieza, prueba de transferencia e informe",
     1,
-    240000
-   ],
+    140000
+   ]
+  ]
+ },
+ {
+  "id": "superv",
+  "opcional": true,
+  "marcado": false,
+  "nombre": "Opcional · Supervisión remota 12 meses",
+  "detalle": "Se suma a la opción elegida",
+  "pago": "unico",
+  "items": [
    [
     "Supervisión remota de la UPS por 12 meses: revisión mensual de eventos y estado de baterías, aviso de anomalías e informe trimestral",
     1,
-    345000
+    150000
+   ]
+  ]
+ },
+ {
+  "id": "garext",
+  "opcional": true,
+  "marcado": false,
+  "nombre": "Opcional · Garantía extendida de instalación (24 meses)",
+  "detalle": "Se suma a la opción elegida",
+  "pago": "unico",
+  "items": [
+   [
+    "Garantía extendida NWS: garantía de instalación de 24 meses (en vez de 90 días) y gestión de la garantía del equipo con el fabricante",
+    1,
+    70000
+   ]
+  ]
+ },
+ {
+  "id": "supresor",
+  "opcional": true,
+  "marcado": false,
+  "nombre": "Opcional · Supresor de sobretensiones tipo 2",
+  "detalle": "Se suma a la opción elegida",
+  "pago": "unico",
+  "items": [
+   [
+    "Supresor de sobretensiones tipo 2 en el tablero que alimenta la central, instalado",
+    1,
+    140000
+   ]
+  ]
+ },
+ {
+  "id": "circ",
+  "opcional": true,
+  "marcado": false,
+  "nombre": "Opcional · Circuito dedicado de 32 A (solo opción 3)",
+  "detalle": "Requerido por la UPS de 6 kVA si la central no tiene circuito exclusivo",
+  "pago": "unico",
+  "items": [
+   [
+    "Circuito eléctrico dedicado de 32 A desde el tablero para la UPS de 6 kVA: interruptor 2P 32 A, conductor 6 mm² y canalización, instalado y probado",
+    1,
+    400000
    ]
   ]
  }
 ],
-    nota_unico: 'Pago único a 30 días desde la recepción conforme.'
+    nota_unico: 'Contado, a 30 días desde la recepción conforme. Sin cuotas.'
   },
   porque: [
     { v: '16 años', d: 'en telecomunicaciones, redes y seguridad' },
@@ -133,11 +198,13 @@ window.PROPUESTA = {
     { v: 'Probado', d: 'entregamos con la autonomía medida con la carga real' }
   ],
   condiciones: [
-    ['Forma de pago', '30 días desde la recepción conforme.'],
+    ['Proveedor', 'NetWatch Solutions SpA · RUT 77.859.162-6'],
+    ['N° de cotización', 'NWS-COT-KDM-2026-11, 12 y 13 (Rev. 4, 09-12-2026)'],
+    ['Validez', '30 días desde la emisión (hasta el 8 de enero de 2027). Valores netos más IVA.'],
     ['Plazo', '5 días hábiles desde la orden de compra, sujeto a stock.'],
-    ['Garantía', '12 meses en equipos (según fabricante) y 90 días en instalación.'],
-    ['No incluye', 'Obras eléctricas nuevas (en la opción 3, el circuito exclusivo de 32 A si no existe) y reemplazo de baterías por fin de vida útil.'],
-    ['Validez', '30 días desde la emisión. Valores netos más IVA.']
+    ['Garantía', '12 meses en equipos (según fabricante) y 90 días en instalación; 24 meses con la garantía extendida opcional.'],
+    ['Forma de pago', 'Contado, a 30 días desde la recepción conforme y la factura. Sin cuotas.'],
+    ['No incluye', 'Obras eléctricas no indicadas y reemplazo de baterías por fin de vida útil.']
   ],
   documentos: [
     { nombre: 'Informe técnico: respaldo de energía de la central CCTV', url: 'Informe-tecnico-UPS-central-CCTV-KDM.pdf' },
@@ -150,5 +217,14 @@ window.PROPUESTA = {
 };
 </script>
 <script src="../_propuesta/propuesta.js"></script>
+<script>
+(function () {
+  var c = document.getElementById('g-circ'), o3 = document.getElementById('g-op3');
+  if (!c || !o3) return;
+  function upd() { c.disabled = !o3.checked; if (!o3.checked && c.checked) { c.checked = false; c.dispatchEvent(new Event('change')); } }
+  document.querySelectorAll('input[name="ex-ups"]').forEach(function (r) { r.addEventListener('change', upd); });
+  upd();
+})();
+</script>
 </body>
 </html>
