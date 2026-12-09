@@ -14,7 +14,7 @@
 <script>
 window.PROPUESTA = {
   numero: 'NWS-COT-KDM-2026-11 / 12 / 13', erp: 'COT-2026-9904 / 9905 / 9906',
-  fecha: '9 de diciembre de 2026 · Rev. 2', validez: '8 de enero de 2027',
+  fecha: '9 de diciembre de 2026 · Rev. 3', validez: '8 de enero de 2027',
   cliente: 'KDM S.A. · Central CCTV Quilicura', contacto_cliente: 'José Moreno',
   linea: 'Continuidad operacional · Energía',
   titulo: 'La central CCTV grabando aunque se corte la luz.',
@@ -28,12 +28,12 @@ window.PROPUESTA = {
     titulo: 'Un respaldo a la medida de la central',
     bajada: 'Carga estimada ≈820 W (≈1.070 W de diseño con 30 % de margen). El tiempo de respaldo se confirma en la prueba con la carga real. Vea el informe técnico en la sección de documentos.',
     bloques: [
-      { nombre: 'Opción 1 · Respaldo básico', sub: 'APC SRV3KI · 3 kVA · baterías internas', cifra: '≈12', unidad: 'minutos',
-        incluye: ['Cortes breves y variaciones de voltaje', 'Alarmas y apagado seguro del PC', 'Prueba de autonomía e informe', '$1.456.560 IVA incluido'] },
-      { nombre: 'Opción 2 · Respaldo extendido', sub: 'APC SRV3KRILRK · 3 kVA · banco de baterías · recomendada', cifra: '≈35', unidad: 'minutos',
-        incluye: ['La gran mayoría de los cortes, sin obras eléctricas', 'Aviso por correo de corte, retorno y batería baja', 'Mantención preventiva por 12 meses (2 visitas)', '$3.358.180 IVA incluido'] },
+      { nombre: 'Opción 1 · Respaldo básico', sub: 'APC SRV3KI-E · 3 kVA · baterías internas', cifra: '≈12', unidad: 'minutos',
+        incluye: ['Cortes breves y variaciones de voltaje', 'Alarmas y apagado seguro del PC', 'Prueba de autonomía e informe', '$2.445.450 IVA incluido'] },
+      { nombre: 'Opción 2 · Respaldo extendido', sub: 'APC SRV3KIL · 3 kVA · baterías externas · recomendada', cifra: '≈35', unidad: 'minutos',
+        incluye: ['La gran mayoría de los cortes, sin obras eléctricas', 'Aviso por correo de corte, retorno y batería baja', 'Mantención preventiva por 12 meses (2 visitas)', '$3.258.220 IVA incluido'] },
       { nombre: 'Opción 3 · Respaldo prolongado', sub: 'APC SRV6KRILRK · 6 kVA · banco de baterías', cifra: '≈50', unidad: 'minutos',
-        incluye: ['Cerca de una hora y capacidad para crecer', 'Aviso por correo y mantención por 12 meses', 'Supervisión remota e informe trimestral', 'Requiere circuito eléctrico exclusivo (32 A)', '$5.289.550 IVA incluido'] }
+        incluye: ['Cerca de una hora y capacidad para crecer', 'Aviso por correo y mantención por 12 meses', 'Supervisión remota e informe trimestral', 'Requiere circuito eléctrico exclusivo (32 A)', '$6.214.180 IVA incluido'] }
     ]
   },
   plan: [
@@ -56,9 +56,9 @@ window.PROPUESTA = {
   "pago": "unico",
   "items": [
    [
-    "Sistema de respaldo instalado y probado: UPS APC SRV3KI (3 kVA / 2,4 kW, baterías internas), 2 regletas, instalación y prueba de autonomía",
+    "Sistema de respaldo instalado y probado: UPS APC SRV3KI-E (3 kVA / 2,7 kW, baterías internas), 2 regletas, instalación y prueba de autonomía",
     1,
-    1224000
+    2055000
    ]
   ]
  },
@@ -71,9 +71,9 @@ window.PROPUESTA = {
   "pago": "unico",
   "items": [
    [
-    "Sistema de respaldo instalado y probado: UPS APC SRV3KRILRK (3 kVA / 2,4 kW, banco de baterías externo), 2 regletas, instalación y prueba de autonomía",
+    "Sistema de respaldo instalado y probado: UPS APC SRV3KIL (3 kVA / 2,4 kW, paquete de baterías externo), 2 regletas, instalación y prueba de autonomía",
     1,
-    2522000
+    2438000
    ],
    [
     "Notificaciones de energía: aviso por correo de corte, retorno de energía y batería baja, con registro de eventos (PowerChute)",
@@ -98,7 +98,7 @@ window.PROPUESTA = {
    [
     "Sistema de respaldo instalado y probado: UPS APC SRV6KRILRK (6 kVA / 6 kW, banco de baterías externo), 2 regletas, instalación y prueba de autonomía",
     1,
-    3740000
+    4517000
    ],
    [
     "Notificaciones de energía: aviso por correo de corte, retorno de energía y batería baja, con registro de eventos (PowerChute)",
