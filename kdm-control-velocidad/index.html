@@ -218,8 +218,8 @@ table.mini2 td{padding:7px 6px}
   var fecha = function (d) { return new Date(d).toLocaleDateString('es-CL', { timeZone: TZ, day: '2-digit', month: '2-digit' }); };
   var fh = function (d) { return fecha(d) + ' ' + hora(d); };
   var S = { yo: null, punto: leer('nws-vel-punto', ''), per: leer('nws-vel-per', 'hoy'), d1: leer('nws-vel-d1', ''), d2: leer('nws-vel-d2', ''), tab: leer('nws-vel-tab', ''), mes: '', anio: '', f: { patente: '', carril: '', sev: 'grave', estado: 'Pendiente de revisión', orden: 'velocidad' }, conteos: null, selId: null, filas: [], total: 0, sel: {}, res: null, cargandoMas: false };
-  var ESTCLS = { 'Pendiente de revisión': 'e-p', 'Gestionado': 'e-g', 'Justificado': 'e-j', 'Sancionado': 'e-s', 'Descartado': 'e-d' };
-  var ESTCORTO = { 'Pendiente de revisión': 'Pendiente', 'Gestionado': 'Gestionado', 'Justificado': 'Justificado', 'Sancionado': 'Sancionado', 'Descartado': 'Descartado' };
+  var ESTCLS = { 'Pendiente de revisión': 'e-p', 'Gestionado': 'e-g', 'Justificado': 'e-j', 'Sancionado': 'e-s', 'Descartado': 'e-d', 'Histórico': 'e-d' };
+  var ESTCORTO = { 'Pendiente de revisión': 'Pendiente', 'Gestionado': 'Gestionado', 'Justificado': 'Justificado', 'Sancionado': 'Sancionado', 'Descartado': 'Descartado', 'Histórico': 'Histórico' };
 
   function aviso(t) { var a = document.getElementById('aviso'); a.textContent = t; a.style.display = 'block'; clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.style.display = 'none'; }, 3200); }
   function api(accion, datos) {
@@ -403,7 +403,7 @@ table.mini2 td{padding:7px 6px}
     var res = hz.length ? '<div class="panel hz"><h3>Resumen del período<small>' + esc(rango().t) + '</small></h3><ul>' + hz.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : '';
     var tps = (r.por_tipo || []).slice(0, 7), mxT = Math.max(1, Math.max.apply(null, tps.map(function (t) { return t.pasadas; }).concat([1])));
     var tipos = tps.map(function (t) { return '<div class="tp"><span>' + esc(t.tipo === 'Otro' ? 'Sin clasificar' : tipoES(t.tipo)) + '</span><div class="barra3"><i style="width:' + (t.pasadas * 100 / mxT) + '%"></i><b style="width:' + (t.excesos * 100 / mxT) + '%"></b></div><small><b>' + num(t.excesos) + '</b> de ' + num(t.pasadas) + ' · ' + pct(t.excesos, t.pasadas) + '% · máx ' + esc(t.max) + ' km/h</small></div>'; }).join('') || '<p class="nota">Sin datos.</p>';
-    var es = r.estados || {}, estL = ['Pendiente de revisión', 'Gestionado', 'Justificado', 'Sancionado'];
+    var es = r.estados || {}, estL = ['Pendiente de revisión', 'Gestionado', 'Justificado', 'Sancionado'].concat(es['Histórico'] ? ['Histórico'] : []);
     var gest = '<div class="gbar">' + estL.map(function (k) { var n = es[k] || 0; return n ? '<i class="' + ESTCLS[k] + '" style="flex:' + n + '" title="' + esc(k) + ': ' + num(n) + '"></i>' : ''; }).join('') + '</div>' +
       estL.map(function (k) { return '<div class="gl cl" data-est="' + esc(k) + '"><span class="est ' + ESTCLS[k] + '">' + esc(ESTCORTO[k]) + '</span><b>' + num(es[k] || 0) + '</b><small>' + pct(es[k] || 0, r.excesos) + '%</small></div>'; }).join('');
     var car = (r.carriles || []).map(function (cc) {
@@ -743,7 +743,7 @@ table.mini2 td{padding:7px 6px}
       var n = s[0] ? cnt[s[0]] : tot;
       return '<button role="tab" class="sv ' + (s[0] || 'todos') + '" data-sev="' + s[0] + '" aria-selected="' + ((f.sev || '') === s[0]) + '">' + s[1] + (S.conteos ? ' <b>' + num(n) + '</b>' : '') + '</button>';
     }).join('') + '</div>' +
-      '<select id="fest" aria-label="Estado"><option value="">Todos los estados</option>' + S.yo.estados.map(function (e) { return '<option value="' + esc(e) + '"' + (f.estado === e ? ' selected' : '') + '>' + esc(e === 'Pendiente de revisión' ? 'Pendientes' : e) + '</option>'; }).join('') + '</select>' +
+      '<select id="fest" aria-label="Estado"><option value="">Todos los estados</option>' + S.yo.estados.concat(['Histórico']).map(function (e) { return '<option value="' + esc(e) + '"' + (f.estado === e ? ' selected' : '') + '>' + esc(e === 'Pendiente de revisión' ? 'Pendientes' : e) + '</option>'; }).join('') + '</select>' +
       '<select id="fcar" aria-label="Carril"><option value="">Todos los carriles</option>' + carr.map(function (k) { return '<option value="' + k + '"' + (String(f.carril) === k ? ' selected' : '') + '>Carril ' + k + ' · ' + esc(sentido(k)) + '</option>'; }).join('') + '</select>' +
       '<select id="ford" aria-label="Orden"><option value="velocidad"' + (f.orden !== 'fecha' ? ' selected' : '') + '>Más rápidos primero</option><option value="fecha"' + (f.orden === 'fecha' ? ' selected' : '') + '>Más recientes primero</option></select>' +
       '<input type="search" id="fpat" placeholder="Patente" value="' + esc(f.patente) + '" maxlength="8" aria-label="Filtrar por patente">' +
