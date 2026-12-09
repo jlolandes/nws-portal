@@ -25,7 +25,8 @@
       '<div><span>Propuesta</span><b>' + esc(P.numero) + '</b></div>' +
       '<div><span>Fecha</span><b>' + esc(P.fecha) + '</b></div>' +
       '<div><span>Válida hasta</span><b>' + esc(P.validez) + '</b></div>' +
-    '</div>';
+    '</div>' +
+    (P.docs_portada ? '<div class="docs" style="margin-top:18px">' + P.docs_portada.map(function (d) { return '<a class="btn" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.nombre) + '</a>'; }).join('') + '</div>' : '');
 
   var h = '';
   h += '<section class="sec" id="resumen"><div class="sec-cab"><div class="etiqueta">Resumen</div><h2>En una mirada</h2></div><div class="resumen">' +
