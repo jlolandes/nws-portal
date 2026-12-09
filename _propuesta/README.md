@@ -17,6 +17,7 @@ Secciones: portada · resumen · solución · plan · inversión · por qué NWS
 | `plan_titulo`, `plan` | `[{ t, d, estado: 'hecho' \| 'ahora' \| '' }]` |
 | `inversion` | `{ titulo, bajada, grupos, descuento?, nota_unico?, nota_mensual? }` |
 | `inversion.grupos` | `{ id, nombre, detalle, pago: 'unico' \| 'mensual', opcional?, marcado?, cantidad?: { etiqueta, valor, min, item }, items: [[descripción, cant, valor_unitario_neto]] }` (valor 0 = «incluido») |
+| `grupos[].exclusivo` | Nombre de un grupo de alternativas: los grupos con el mismo valor se eligen con botón de opción (solo uno a la vez); `marcado: true` deja la recomendada elegida |
 | `inversion.descuento` | `{ monto, requiere: [ids de grupos], texto }` |
 | `porque`, `condiciones`, `documentos` | Cifras de NWS, `[[título, texto]]`, `[{ nombre, url }]` |
 | `aceptar_texto`, `nws` | Texto de aceptación y contacto NWS `{ nombre, cargo, email, fono, wa }` |

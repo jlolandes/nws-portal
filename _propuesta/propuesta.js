@@ -52,11 +52,12 @@
   h += '<section class="sec" id="inversion"><div class="sec-cab"><div class="etiqueta">Inversión</div><h2>' + esc(P.inversion.titulo) + '</h2><p>' + esc(P.inversion.bajada) + '</p></div><div class="opciones">' +
        grupos.map(function (g) {
          var filas = g.items.map(function (i) { return '<tr><td>' + esc(i[0]) + '</td><td class="num">' + esc(i[1]) + '</td><td class="num">' + (i[2] ? clp(i[2]) : 'incluido') + '</td></tr>'; }).join('');
-         var control = g.opcional ? '<input type="checkbox" id="g-' + g.id + '" data-grupo="' + g.id + '"' + (g.marcado === false ? '' : ' checked') + '>' : '<span class="fijo" aria-hidden="true"></span>';
+         var control = g.exclusivo ? '<input type="radio" name="ex-' + esc(g.exclusivo) + '" id="g-' + g.id + '" data-grupo="' + g.id + '"' + (g.marcado ? ' checked' : '') + '>' : g.opcional ? '<input type="checkbox" id="g-' + g.id + '" data-grupo="' + g.id + '"' + (g.marcado === false ? '' : ' checked') + '>' : '<span class="fijo" aria-hidden="true"></span>';
          var paso = g.cantidad ? '<span class="paso-cant"><button type="button" data-menos="' + g.id + '" aria-label="Menos ' + esc(g.cantidad.etiqueta) + '">−</button><output class="num" id="c-' + g.id + '">' + cant[g.id] + '</output><button type="button" data-mas="' + g.id + '" aria-label="Más ' + esc(g.cantidad.etiqueta) + '">+</button><small>' + esc(g.cantidad.etiqueta) + '</small></span>' : '';
-         return '<div><' + (g.opcional ? 'label' : 'div') + ' class="opcion' + (g.opcional ? '' : ' fija') + '">' + control +
+         var sel = g.opcional || g.exclusivo;
+         return '<div><' + (sel ? 'label' : 'div') + ' class="opcion' + (sel ? '' : ' fija') + '">' + control +
            '<span><b>' + esc(g.nombre) + '</b><small>' + esc(g.detalle || '') + '</small>' + paso + '</span>' +
-           '<span class="monto num"><span id="m-' + g.id + '"></span><small>' + (g.pago === 'mensual' ? 'neto al mes' : 'neto, pago único') + '</small></span></' + (g.opcional ? 'label' : 'div') + '>' +
+           '<span class="monto num"><span id="m-' + g.id + '"></span><small>' + (g.pago === 'mensual' ? 'neto al mes' : 'neto, pago único') + '</small></span></' + (sel ? 'label' : 'div') + '>' +
            '<details class="detalle"><summary>Ver detalle</summary><div class="tabla"><table><thead><tr><th>Ítem</th><th>Cant.</th><th>Valor neto</th></tr></thead><tbody>' + filas + '</tbody></table></div></details></div>';
        }).join('') + '</div><div id="aviso"></div><div class="totales-grid" id="totales"></div></section>';
 
@@ -84,7 +85,7 @@
 
   /* Cálculo en vivo */
   var D = P.inversion.descuento, estado = {};
-  function activo(g) { var c = document.getElementById('g-' + g.id); return !g.opcional || (c && c.checked); }
+  function activo(g) { var c = document.getElementById('g-' + g.id); return !(g.opcional || g.exclusivo) || (c && c.checked); }
   function calcular() {
     var act = grupos.filter(activo);
     var unico = act.filter(function (g) { return g.pago !== 'mensual'; }).reduce(function (a, g) { return a + netoGrupo(g); }, 0);

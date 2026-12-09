@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<title>Propuesta NWS · KDM · UPS central CCTV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../_propuesta/propuesta.css">
+</head>
+<body>
+<script>
+window.PROPUESTA = {
+  numero: 'NWS-COT-KDM-2026-11 / 12 / 13', erp: 'COT-2026-9904 / 9905 / 9906',
+  fecha: '9 de diciembre de 2026 · Rev. 2', validez: '8 de enero de 2027',
+  cliente: 'KDM S.A. · Central CCTV Quilicura', contacto_cliente: 'José Moreno',
+  linea: 'Continuidad operacional · Energía',
+  titulo: 'La central CCTV grabando aunque se corte la luz.',
+  bajada: 'UPS online de doble conversión para los 17 equipos de la central CCTV de KDM: grabadores, switch de cámaras, routers, PC de seguridad y monitores. Elija entre 3 tiempos de respaldo.',
+  resumen: [
+    { t: 'Lo que necesita', d: 'Un corte o una variación de voltaje apaga los grabadores y las cámaras justo cuando más se necesita la grabación, y puede dañar discos y fuentes. Al volver la luz, un grabador tarda minutos en volver a grabar.' },
+    { t: 'Lo que proponemos', d: 'Una UPS online APC para la carga de la central (≈820 W), instalada, configurada y probada con la carga real. Tres opciones: ≈12, ≈35 o ≈50 minutos de respaldo.' },
+    { t: 'Lo que obtiene', d: 'Grabación continua durante los cortes, voltaje limpio todo el tiempo, apagado seguro del PC y, en las opciones 2 y 3, aviso por correo y mantención durante el primer año.' }
+  ],
+  solucion: {
+    titulo: 'Un respaldo a la medida de la central',
+    bajada: 'Carga estimada ≈820 W (≈1.070 W de diseño con 30 % de margen). El tiempo de respaldo se confirma en la prueba con la carga real. Vea el informe técnico en la sección de documentos.',
+    bloques: [
+      { nombre: 'Opción 1 · Respaldo básico', sub: 'APC SRV3KI · 3 kVA · baterías internas', cifra: '≈12', unidad: 'minutos',
+        incluye: ['Cortes breves y variaciones de voltaje', 'Alarmas y apagado seguro del PC', 'Prueba de autonomía e informe', '$1.456.560 IVA incluido'] },
+      { nombre: 'Opción 2 · Respaldo extendido', sub: 'APC SRV3KRILRK · 3 kVA · banco de baterías · recomendada', cifra: '≈35', unidad: 'minutos',
+        incluye: ['La gran mayoría de los cortes, sin obras eléctricas', 'Aviso por correo de corte, retorno y batería baja', 'Mantención preventiva por 12 meses (2 visitas)', '$3.358.180 IVA incluido'] },
+      { nombre: 'Opción 3 · Respaldo prolongado', sub: 'APC SRV6KRILRK · 6 kVA · banco de baterías', cifra: '≈50', unidad: 'minutos',
+        incluye: ['Cerca de una hora y capacidad para crecer', 'Aviso por correo y mantención por 12 meses', 'Supervisión remota e informe trimestral', 'Requiere circuito eléctrico exclusivo (32 A)', '$5.289.550 IVA incluido'] }
+    ]
+  },
+  plan: [
+    { t: 'Levantamiento de la central', d: 'Inventario de los 17 equipos y cálculo de la carga.', estado: 'hecho' },
+    { t: 'Propuesta', d: 'Esta propuesta con 3 opciones e informe técnico.', estado: 'ahora' },
+    { t: 'Orden de compra', d: 'KDM elige la opción y emite la OC.' },
+    { t: 'Instalación', d: '5 días hábiles desde la OC, en horario de baja operación.' },
+    { t: 'Prueba y entrega', d: 'Corte simulado con la carga real e informe con la autonomía medida.' }
+  ],
+  inversion: {
+    titulo: 'Inversión',
+    bajada: 'Elija una de las 3 opciones. Valores netos en pesos chilenos, iguales a las cotizaciones NWS-COT-KDM-2026-11, 12 y 13.',
+    grupos: [
+ {
+  "id": "op1",
+  "exclusivo": "ups",
+  "marcado": false,
+  "nombre": "Opción 1 · Respaldo básico",
+  "detalle": "≈12 minutos de respaldo · NWS-COT-KDM-2026-11",
+  "pago": "unico",
+  "items": [
+   [
+    "Sistema de respaldo instalado y probado: UPS APC SRV3KI (3 kVA / 2,4 kW, baterías internas), 2 regletas, instalación y prueba de autonomía",
+    1,
+    1224000
+   ]
+  ]
+ },
+ {
+  "id": "op2",
+  "exclusivo": "ups",
+  "marcado": true,
+  "nombre": "Opción 2 · Respaldo extendido (recomendada)",
+  "detalle": "≈35 minutos de respaldo · NWS-COT-KDM-2026-12",
+  "pago": "unico",
+  "items": [
+   [
+    "Sistema de respaldo instalado y probado: UPS APC SRV3KRILRK (3 kVA / 2,4 kW, banco de baterías externo), 2 regletas, instalación y prueba de autonomía",
+    1,
+    2522000
+   ],
+   [
+    "Notificaciones de energía: aviso por correo de corte, retorno de energía y batería baja, con registro de eventos (PowerChute)",
+    1,
+    120000
+   ],
+   [
+    "Mantención preventiva de la UPS por 12 meses: 2 visitas (6.º y 12.º mes) con revisión de baterías, limpieza, prueba de transferencia e informe",
+    1,
+    180000
+   ]
+  ]
+ },
+ {
+  "id": "op3",
+  "exclusivo": "ups",
+  "marcado": false,
+  "nombre": "Opción 3 · Respaldo prolongado",
+  "detalle": "≈50 minutos de respaldo · NWS-COT-KDM-2026-13",
+  "pago": "unico",
+  "items": [
+   [
+    "Sistema de respaldo instalado y probado: UPS APC SRV6KRILRK (6 kVA / 6 kW, banco de baterías externo), 2 regletas, instalación y prueba de autonomía",
+    1,
+    3740000
+   ],
+   [
+    "Notificaciones de energía: aviso por correo de corte, retorno de energía y batería baja, con registro de eventos (PowerChute)",
+    1,
+    120000
+   ],
+   [
+    "Mantención preventiva de la UPS por 12 meses: 2 visitas (6.º y 12.º mes) con revisión del banco de baterías, limpieza, prueba de transferencia e informe",
+    1,
+    240000
+   ],
+   [
+    "Supervisión remota de la UPS por 12 meses: revisión mensual de eventos y estado de baterías, aviso de anomalías e informe trimestral",
+    1,
+    345000
+   ]
+  ]
+ }
+],
+    nota_unico: 'Pago único a 30 días desde la recepción conforme. También disponible en 12 o 24 cuotas sin interés (referencial).'
+  },
+  porque: [
+    { v: '16 años', d: 'en telecomunicaciones, redes y seguridad' },
+    { v: 'Ya en KDM', d: 'mantenemos el CCTV de KDM y conocemos su central' },
+    { v: 'APC', d: 'UPS online de doble conversión, con soporte en Chile' },
+    { v: 'Probado', d: 'entregamos con la autonomía medida con la carga real' }
+  ],
+  condiciones: [
+    ['Forma de pago', '30 días desde la recepción conforme.'],
+    ['Plazo', '5 días hábiles desde la orden de compra, sujeto a stock.'],
+    ['Garantía', '12 meses en equipos (según fabricante) y 90 días en instalación.'],
+    ['No incluye', 'Obras eléctricas nuevas (en la opción 3, el circuito exclusivo de 32 A si no existe) y reemplazo de baterías por fin de vida útil.'],
+    ['Validez', '30 días desde la emisión. Valores netos más IVA.']
+  ],
+  documentos: [
+    { nombre: 'Informe técnico: respaldo de energía de la central', url: 'Informe-tecnico-UPS-central-CCTV-KDM.pdf' },
+    { nombre: 'Cotización opción 1 (NWS-COT-KDM-2026-11)', url: 'NWS-COT-KDM-2026-11.pdf' },
+    { nombre: 'Cotización opción 2 (NWS-COT-KDM-2026-12)', url: 'NWS-COT-KDM-2026-12.pdf' },
+    { nombre: 'Cotización opción 3 (NWS-COT-KDM-2026-13)', url: 'NWS-COT-KDM-2026-13.pdf' }
+  ],
+  aceptar_texto: 'Indique la opción elegida. Al aceptar, KDM S.A. autoriza a NWS a coordinar la compra y la instalación.',
+  nws: { nombre: 'Jerry Lolandes', cargo: 'Jefe de Proyecto', email: 'jlolandes@nws.cl', fono: '+56 9 9327 5874', wa: '56993275874' }
+};
+</script>
+<script src="../_propuesta/propuesta.js"></script>
+</body>
+</html>
