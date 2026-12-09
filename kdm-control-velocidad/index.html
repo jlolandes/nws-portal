@@ -386,6 +386,14 @@ table.mini2 td{padding:7px 6px}
     if (r.sin_patente && r.excesos) out.push(pct(r.sin_patente, r.excesos) + '% de los excesos quedó sin lectura de patente.');
     return out;
   }
+  // Texto bajo "Graves sin gestionar": separa los gestionados de verdad de los que quedaron como histórico (antes del 09-12-2026)
+  function txtGraves(g, p, h) {
+    g = g || 0; p = p || 0; h = h || 0; if (!g) return 'sin casos graves';
+    var ges = g - p - h, out = [];
+    out.push(num(ges) + ' gestionado' + (ges === 1 ? '' : 's') + ' de ' + num(g - h));
+    if (h) out.push(num(h) + ' anteriores al 09-12 como histórico');
+    return out.join(' · ');
+  }
   function pintarDash(c) {
     var r = S.res, p = P(), u = umbral(), a = r.anterior || {};
     var pct = function (x, y) { return y ? Math.round(x * 100 / y) : 0; };
@@ -397,7 +405,7 @@ table.mini2 td{padding:7px 6px}
       '<div class="kpi rojo cl" data-ir="graves" title="Ver los casos graves"><span>Casos graves (' + u + ' km/h o más)</span><b>' + num(r.graves) + '</b><small>los que hay que gestionar</small>' + delta(r.graves, a.graves) + '</div>' +
       '<div class="kpi nar' + (mx && mx.id ? ' cl" data-ev="' + esc(mx.id) + '" title="Ver el evento' : '') + '"><span>Velocidad máxima</span>' + (fotoMx ? '<img class="kfoto" src="' + esc(fotoMx) + '" alt="">' : '') + '<b>' + (mx ? mx.v + '<small style="display:inline;font-size:14px"> km/h</small>' : '—') + '</b><small>' + (mx ? (mx.patente ? '<button class="lnk" data-pat="' + esc(mx.patente) + '">' + esc(mx.patente) + '</button>' : 'Patente no leída · toca para ver la foto') + ' · ' + fh(mx.fecha) : 'Sin excesos') + '</small></div>' +
       '<div class="kpi ' + (meta ? (cum >= meta ? 've' : 'am') : '') + '"><span>Respetan el límite</span><b>' + cum + '%</b><div class="meta"><i style="width:' + cum + '%"></i>' + (meta ? '<u style="left:' + meta + '%"></u>' : '') + '</div><small>' + (meta ? 'meta de KDM: ' + meta + '%' : 'de los vehículos medidos') + '</small>' + (cumA != null && muestraOk() ? '<em class="dl ' + (cum >= cumA ? 'bien' : 'mal') + '">Período anterior: ' + cumA + '%</em>' : '') + '</div>' +
-      '<div class="kpi cl' + (r.pend_graves ? ' pend' : ' ve') + '" data-ir="pendg" title="Ver los graves sin gestionar"><span>Graves sin gestionar</span><b>' + num(r.pend_graves || 0) + '</b><small>' + (r.graves ? num(r.graves - (r.pend_graves || 0)) + ' de ' + num(r.graves) + ' ya gestionados' : 'sin casos graves') + '</small>' + (r.pend_graves ? '<em class="dl" style="color:var(--cyan)">Gestionar ahora →</em>' : '<em class="dl bien">Al día ✓</em>') + '</div></div>' +
+      '<div class="kpi cl' + (r.pend_graves ? ' pend' : ' ve') + '" data-ir="pendg" title="Ver los graves sin gestionar"><span>Graves sin gestionar</span><b>' + num(r.pend_graves || 0) + '</b><small>' + txtGraves(r.graves, r.pend_graves, r.hist_graves) + '</small>' + (r.pend_graves ? '<em class="dl" style="color:var(--cyan)">Gestionar ahora →</em>' : '<em class="dl bien">Al día ✓</em>') + '</div></div>' +
       (!muestraOk() && r.pasadas >= 200 && r.inicio && !anteriorCompleto() ? '<p class="nota" style="margin:-4px 0 12px">Las comparaciones con el período anterior aparecen cuando haya un período anterior completo (el registro parte el ' + new Date(r.inicio).toLocaleDateString('es-CL') + ').</p>' : '');
     var hz = r.pasadas >= 200 ? hallazgos(r) : [];
     var res = hz.length ? '<div class="panel hz"><h3>Resumen del período<small>' + esc(rango().t) + '</small></h3><ul>' + hz.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : '';
@@ -619,7 +627,7 @@ table.mini2 td{padding:7px 6px}
           (exB != null ? '<em class="dl ' + (exP <= exB ? 'bien' : 'mal') + '">' + (exP === exB ? '= ' : exP < exB ? '▼ ' : '▲ +') + (exP - exB || '') + ' pts vs ' + S.tdias + ' días previos</em>' : '') + '</div>' +
         '<div class="h1 cl" data-r="graves"><span>Casos graves</span><b style="color:var(--bad)">' + num(a.graves || 0) + '</b><small>' + umbral() + ' km/h o más · ≈ ' + num(Math.round((a.graves || 0) / ndias)) + ' por día</small>' + dlt(a.graves, b.graves, true) + '</div>' +
         '<div class="h1"><span>Velocidad real</span>' + (pc.length ? '<div class="vr">' + pc.map(function (x) { return '<div><b>' + x.p85 + '</b><small>km/h · ' + esc((sentido(x.carril) || 'carril ' + x.carril).toLowerCase()) + '</small></div>'; }).join('') + '</div><small>la que no supera el 85% · límite ' + esc(P().limite_kmh) + '</small>' : '<b>—</b>') + '</div>' +
-        '<div class="h1 cl" data-r="pgraves"><span>Graves sin gestionar</span><b style="color:' + (a.pend_graves ? '#e8890c' : 'var(--good)') + '">' + num(a.pend_graves || 0) + '</b><small>' + (a.graves ? num((a.graves || 0) - (a.pend_graves || 0)) + ' de ' + num(a.graves) + ' graves ya gestionados' : 'sin casos graves') + '</small></div></div>' +
+        '<div class="h1 cl" data-r="pgraves"><span>Graves sin gestionar</span><b style="color:' + (a.pend_graves ? '#e8890c' : 'var(--good)') + '">' + num(a.pend_graves || 0) + '</b><small>' + txtGraves(a.graves, a.pend_graves, a.hist_graves) + '</small></div></div>' +
         '<div class="panel"><h3>¿Estamos mejorando?<small>% de vehículos sobre el límite, semana a semana</small></h3><div id="gsem"><p class="cargando"></p></div></div>' +
         ((T.top || []).length ? '<div class="panel"><h3>Casos más graves<small>toca una foto para ver el detalle</small></h3><div class="tops">' + T.top.slice(0, 5).map(function (t, i) { return fichaTop(t, i); }).join('') + '</div></div>' : '') +
         '<div class="grid2 g21"><div class="panel"><h3>Cuándo y dónde se corre<small>% de vehículos sobre el límite</small></h3>' + mapaCalor(T) + '</div>' +
