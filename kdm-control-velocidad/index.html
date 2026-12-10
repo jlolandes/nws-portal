@@ -156,6 +156,13 @@ svg.chart.nost{height:auto;max-height:240px}
 .gbar .sv1{background:#fbbf24}.gbar .sv2{background:#f97316}.gbar .sv3{background:#dc2626}
 @media (max-width:700px){.efc{grid-template-columns:1fr}.hrs i{height:26px;line-height:26px;font-size:0}}
 .kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cxw{position:relative;padding:22px 0 0 46px}.cxe{position:absolute;left:46px;right:0;top:22px;height:180px}.cxg{position:absolute;left:0;right:0;border-top:1px solid #eef1f4}.cxg span{position:absolute;left:-46px;top:-8px;width:40px;text-align:right;font:500 11px "Public Sans",sans-serif;color:var(--gray)}
+.cxs{position:relative;display:flex;gap:4px;justify-content:space-around}.cx{flex:1 1 0;min-width:0;max-width:130px;display:flex;flex-direction:column;align-items:center;border-radius:6px}.cx.fer{background:#f3f4f6}.cxa{position:relative;width:100%;height:180px}
+.cxa i{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:block}.cxa .cv{width:82%;max-width:64px;background:#e4e2da;border-radius:4px 4px 0 0}.cxa .ce{width:46%;max-width:34px;background:#ec4647;border-radius:4px 4px 0 0}.cxa .cg{width:46%;max-width:34px;background:#79201f}
+.cxa .ce em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font:700 11.5px "Public Sans",sans-serif;font-style:normal;color:#0b1f3a;white-space:nowrap}
+.cxa .ch{position:absolute;top:-18px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#0e8fc7}
+.cx small{font:500 11.5px "Public Sans",sans-serif;color:var(--gray);margin-top:5px;white-space:nowrap}.cx small.cn{margin-top:0;font-size:10.5px;min-height:14px}.cx.sel small:first-of-type{color:#0b1f3a;font-weight:700;border-bottom:3px solid #0e8fc7}.cx.cl{cursor:pointer}.cx.cl:hover .cv{background:#d3d1c7}
+@media (max-width:700px){.cx small{font-size:9.5px}.cxa .ce em{font-size:9px}.cxs{gap:2px}}
 .pq{font-size:11px;color:var(--gray);font-weight:600}.pq.pb{color:var(--good)}.pq.pm{color:var(--warn)}.pq.pr{color:var(--bad)}tr.tot td{border-top:2px solid #d5dad5;background:#f7f9fb}tr.cl,g.cl,i.cl,div.cl{cursor:pointer}tr.cl:hover td{background:#eef7fc}.heat i.cl:hover,.hrs .cl:hover i{outline:2px solid #0b1f3a}.ley .esc{display:inline-flex;gap:0;flex:none}.ley .esc i{width:22px!important}.ley .esc i{margin:0!important;border-radius:0!important}.seg.sm button{font-size:12px;padding:5px 10px}.pje{display:inline-block;min-width:40px;text-align:center;border-radius:999px;padding:3px 10px;font-weight:800}.pje.pb{background:var(--good-bg);color:var(--good)}.pje.pm{background:var(--warn-bg);color:var(--warn)}.pje.pr{background:var(--bad-bg);color:var(--bad)}
 .dcq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:14px}.dcq p{margin:6px 0 0;font-size:14px;line-height:1.5}
 .acc2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -442,7 +449,7 @@ table.mini2 td{padding:7px 6px}
     var top5 = (r.top_velocidad || []).slice(0, 5).map(fichaTop).join('') || '<p class="nota">Sin excesos en el período.</p>';
     var rei5 = (r.reincidentes || []).slice(0, 6).map(function (x) { return '<tr class="cl" data-pat="' + esc(x.patente) + '"><td><span class="pat">' + esc(x.patente) + '</span></td><td><b>' + x.n + '</b> excesos</td><td><span class="vel ' + velCls(x.max) + '" style="font-size:13px;padding:2px 8px">' + esc(x.max) + ' km/h</span></td></tr>'; }).join('');
     c.innerHTML = (r.pasadas < 200 ? '<div class="avisob">Pocos datos en este período (' + num(r.pasadas || 0) + ' vehículos): las comparaciones se muestran desde 200. Prueba con <button class="lnk" id="ir7">7 días</button>.</div>' : '') + kp + res +
-      '<div class="panel"><h3>Tendencia<small id="escala"></small></h3>' + tendencia() + '<div class="ley"><span><i style="background:#c9d6e2"></i>Vehículos medidos</span><span><i style="background:#dc2626"></i>Superan el límite</span><span><i style="background:#eef2f6;border:1px dashed #9aa8b8"></i>Domingo o feriado</span></div></div>' +
+      '<div class="panel"><h3>Tendencia<small id="escala"></small></h3>' + tendencia() + '</div>' +
       '<div class="panel"><h3>Por carril<small>vehículos medidos</small></h3><div class="grid2 g11" style="margin:0">' + car + '</div></div>' +
       '<div class="grid3"><div class="panel"><h3>Distribución de velocidades</h3>' + rg + '</div>' +
       '<div class="panel"><h3>Horas críticas<small>excesos según hora del día</small></h3>' + horas() + '</div>' +
@@ -490,15 +497,8 @@ table.mini2 td{padding:7px 6px}
     var st = serieTendencia(), serie = st.s;
     setTimeout(function () { var e = document.getElementById('escala'); if (e) e.textContent = st.u; });
     if (!serie.length) return '<p class="nota">Sin datos.</p>';
-    var W = 1100, H = 210, pb = 34, max = Math.max(1, Math.max.apply(null, serie.map(function (x) { return x.p; }))), n = serie.length, bw = W / Math.max(n, st.u === 'por hora' ? 24 : 7), svg = '';
-    serie.forEach(function (v, i) {
-      var hp = (H - pb - 6) * v.p / max, he = (H - pb - 6) * v.e / max, w = Math.min(bw * 0.7, 90), x = i * bw + (bw - w) / 2;
-      if (v.f) svg += '<rect x="' + (i * bw + 1) + '" y="4" width="' + (bw - 2) + '" height="' + (H - pb - 2) + '" rx="4" fill="#eef2f6" stroke="#9aa8b8" stroke-dasharray="3 3"/>';
-      svg += '<g><title>' + esc(v.t) + ' · ' + num(v.p) + ' vehículos medidos · ' + num(v.e) + ' superan el límite</title><rect class="bx" style="animation-delay:' + (i * 15) + 'ms" x="' + x + '" y="' + (H - pb - hp) + '" width="' + w + '" height="' + hp + '" rx="3" fill="#c9d6e2"/>' +
-        '<rect class="bx" style="animation-delay:' + (i * 15 + 120) + 'ms" x="' + (x + w * 0.18) + '" y="' + (H - pb - he) + '" width="' + (w * 0.64) + '" height="' + he + '" rx="2" fill="#dc2626"/>' +
-        (n <= 31 || i % Math.ceil(n / 24) === 0 ? '<text x="' + (x + w / 2) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="12" fill="#5b6b80">' + esc(v.l) + '</text>' + (v.fl && n <= 16 ? '<text x="' + (x + w / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10.5" fill="#8794a3">' + (v.fl === 'dom' ? 'domingo' : 'feriado') + '</text>' : '') : '') + '</g>';
-    });
-    return '<svg class="chart nost" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tendencia de vehículos y excesos">' + svg + '</svg>';
+    var n = serie.length, cada = n > 31 ? Math.ceil(n / 24) : 1;
+    return colsExcesos(serie.map(function (v, i) { return { pasadas: v.p, excesos: v.e, graves: v.g || 0, l: (i % cada === 0 ? esc(v.l) : '&nbsp;'), tt: v.t, nota: v.fl === 'dom' ? 'domingo' : v.fl || '' }; }), { fer: st.u === 'por día', sinG: true });
   }
   function horas() {
     var hd = []; for (var h = 0; h < 24; h++) hd.push(((S.res.hora_dia || []).find(function (x) { return x.h === h; })) || { h: h, excesos: 0, pasadas: 0 });
@@ -528,26 +528,34 @@ table.mini2 td{padding:7px 6px}
   var fd = function (d) { var x = new Date(d + 'T12:00:00'); return x.getDate() + '/' + (x.getMonth() + 1); };
   var pctN = function (x, y) { return y ? Math.round(x * 100 / y) : 0; };
   var cumDe = function (o) { return o && o.pasadas ? 100 - pctN(o.excesos, o.pasadas) : null; };
-  function grafCumplimiento(T) {
-    var mensual = S.per === 'anio', serie = mensual ? porMes(T.serie || []) : (T.serie || []).slice(-31), hitos = mensual ? [] : (T.hitos || []);
-    var rr = rango(), d1 = rr.desde.toLocaleDateString('sv-SE'), d2 = new Date(rr.hasta - 1).toLocaleDateString('sv-SE');
-    if (!serie.length) return '<p class="nota">Sin datos.</p>';
-    var W = 760, H = 224, pb = 38, pt = 10, n = serie.length, bw = W / Math.max(n, 7), y = function (v) { return pt + (H - pb - pt) * (1 - v / 100); }, svg = '';
-    var mt = Number((P() || {}).meta_cumplimiento) || null;
-    if (!mensual) serie.forEach(function (d, i) { var dt = new Date(d.d + 'T12:00:00'), fer = FERIADOS[d.d.slice(5)], dom = dt.getDay() === 0; if (fer || dom) svg += '<rect x="' + (i * bw) + '" y="' + pt + '" width="' + bw + '" height="' + (H - pb - pt) + '" fill="#f3f4f6"/><text x="' + (i * bw + bw / 2) + '" y="' + (H - 21) + '" text-anchor="middle" font-size="9.5" fill="#8794a3">' + (fer ? 'feriado' : 'domingo') + '</text>'; });
-    if (mt) svg += '<line x1="0" x2="' + W + '" y1="' + y(mt) + '" y2="' + y(mt) + '" stroke="#16a34a" stroke-dasharray="5 4"/><text x="' + (W - 4) + '" y="' + (y(mt) - 4) + '" text-anchor="end" font-size="11" fill="#16a34a">meta ' + mt + '%</text>';
-    serie.forEach(function (d, i) {
-      var c = cumDe(d), baja = d.pasadas < MUESTRA, x = i * bw + bw * 0.18, w = bw * 0.64;
-      var hgt = c == null ? 0 : (H - pb - pt) * c / 100, col = baja ? '#c9d6e2' : c >= 85 ? '#16a34a' : c >= 60 ? '#e8890c' : '#dc2626';
-      svg += '<g><title>' + (mensual ? MESES[+d.d.slice(5, 7) - 1] : fd(d.d) + (FERIADOS[d.d.slice(5)] ? ' · feriado (' + FERIADOS[d.d.slice(5)] + '): menos tráfico, no es falla' : new Date(d.d + 'T12:00:00').getDay() === 0 ? ' · domingo: menos tráfico, no es falla' : '')) + ' · ' + num(d.pasadas) + ' vehículos' + (baja ? ' (muestra baja)' : ' · cumplimiento ' + c + '% · ' + num(d.graves) + ' graves') + '</title><rect class="bx" x="' + x + '" y="' + (H - pb - hgt) + '" width="' + w + '" height="' + hgt + '" rx="3" fill="' + col + '"' + (baja ? ' opacity=".6"' : '') + '/>' +
-        (!baja ? '<text x="' + (x + w / 2) + '" y="' + (H - pb - hgt - 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1f3a">' + c + '%</text>' : '') +
-        (n <= 16 || i % 2 === 0 ? '<text x="' + (x + w / 2) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="11" fill="' + (!mensual && d.d >= d1 && d.d <= d2 && S.per !== 'mes' ? '#0b1f3a" font-weight="700' : '#5b6b80') + '">' + (mensual ? MESES[+d.d.slice(5, 7) - 1].slice(0, 3) : fd(d.d)) + '</text>' : '') + '</g>';
-      if (!mensual && S.per !== 'mes' && S.per !== 'rango' && d.d >= d1 && d.d <= d2) svg += '<rect x="' + (i * bw + 1) + '" y="' + (H - pb + 2) + '" width="' + (bw - 2) + '" height="3" fill="#0e8fc7"><title>Período elegido</title></rect>';
-    });
-    svg += hitosSvg(hitos, serie.map(function (d) { return d.d; }), bw, H, pb, pt);
-    return '<svg class="chart nost" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cumplimiento por día">' + svg + '</svg>';
+  // Columnas en HTML (letra fija, no se agranda con la pantalla): barra gris = vehículos medidos, roja = excesos, rojo oscuro = graves.
+  function colsExcesos(items, opt) {
+    opt = opt || {}; if (!items.length) return '<p class="nota">Sin datos.</p>';
+    var mx = Math.max.apply(null, items.map(function (d) { return d.pasadas || 0; }).concat([1]));
+    var bruto = mx / 4, mag = Math.pow(10, Math.floor(Math.log10(bruto))), paso = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (k) { return k >= bruto; })[0], top = Math.ceil(mx / paso) * paso, ejes = '';
+    for (var t = 0; t <= top; t += paso) ejes += '<div class="cxg" style="bottom:' + (t * 100 / top) + '%"><span>' + num(t) + '</span></div>';
+    var cols = items.map(function (d) {
+      var hp = d.pasadas * 100 / top, he = d.excesos * 100 / top, hg = (d.graves || 0) * 100 / top, pc = pctN(d.excesos, d.pasadas);
+      var tit = d.tt + ' · ' + num(d.excesos) + ' excesos de ' + num(d.pasadas) + ' vehículos (' + pc + '%) · ' + num(d.graves || 0) + ' graves' + (d.nota ? ' · ' + d.nota + ': menos tráfico, no es falla' : '');
+      return '<div class="cx' + (d.nota ? ' fer' : '') + (d.sel ? ' sel' : '') + (d.bj ? ' cl' : '') + '"' + (d.bj ? ' data-bj=\'' + d.bj + '\'' : '') + ' title="' + esc(tit) + '"><div class="cxa">' +
+        '<i class="cv" style="height:' + hp + '%"></i><i class="ce" style="height:' + he + '%"><em>' + num(d.excesos) + '</em></i><i class="cg" style="height:' + hg + '%"></i>' + (d.hito ? '<b class="ch" title="' + esc(d.hito) + '"></b>' : '') +
+        '</div><small>' + d.l + '</small><small class="cn">' + (d.nota || (opt.pct ? pc + '%' : '')) + '</small></div>';
+    }).join('');
+    return '<div class="cxw"><div class="cxe">' + ejes + '</div><div class="cxs">' + cols + '</div></div>' +
+      '<div class="ley"><span><i style="background:#e4e2da"></i>Vehículos medidos</span><span><i style="background:#ec4647"></i>Excesos (número sobre la columna)</span>' + (opt.sinG ? '' : '<span><i style="background:#79201f"></i>Graves (' + umbral() + '+ km/h)</span>') + (opt.fer ? '<span><i style="background:#f3f4f6;border:1px solid #d5dad5"></i>domingo o feriado: menos tráfico</span>' : '') + (opt.hit ? '<span><i style="background:#0e8fc7;border-radius:50%"></i>ajuste del sistema</span>' : '') + '</div>';
   }
-  // Agrupa la serie diaria por mes (vista «Año, mes a mes»).
+  function grafCumplimiento(T) {
+    var mensual = S.per === 'anio', serie = mensual ? porMes(T.serie || []) : (T.serie || []).slice(-31);
+    if (!serie.length) return '<p class="nota">Sin datos.</p>';
+    var rr = rango(), d1 = rr.desde.toLocaleDateString('sv-SE'), d2 = new Date(rr.hasta - 1).toLocaleDateString('sv-SE'), marca = !mensual && S.per !== 'mes' && S.per !== 'rango';
+    var hit = {}; if (!mensual) (T.hitos || []).forEach(function (h) { var k = new Date(h.fecha).toLocaleDateString('sv-SE'); hit[k] = (hit[k] ? hit[k] + ' / ' : '') + h.texto; });
+    var DS3 = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+    return colsExcesos(serie.map(function (d) {
+      var dt = new Date(d.d + 'T12:00:00'), fer = !mensual && FERIADOS[d.d.slice(5)], dom = !mensual && dt.getDay() === 0;
+      return { pasadas: d.pasadas, excesos: d.excesos, graves: d.graves, l: mensual ? MESES[dt.getMonth()].slice(0, 3) : (serie.length <= 14 ? DS3[dt.getDay()] + ' ' : '') + fd(d.d), tt: mensual ? MESES[dt.getMonth()] + ' ' + dt.getFullYear() : txtDia(dt),
+        nota: fer ? 'feriado' : dom ? 'domingo' : '', sel: marca && d.d >= d1 && d.d <= d2, hito: hit[d.d], bj: '{}' };
+    }), { fer: !mensual, hit: Object.keys(hit).length });
+  }
   function porMes(serie) {
     var m = {}; serie.forEach(function (d) { var k = d.d.slice(0, 7); var o = m[k] || (m[k] = { d: k + '-15', pasadas: 0, excesos: 0, graves: 0 }); o.pasadas += d.pasadas; o.excesos += d.excesos; o.graves += d.graves; });
     return Object.keys(m).sort().map(function (k) { return m[k]; });
@@ -565,6 +573,7 @@ table.mini2 td{padding:7px 6px}
   }
   function chipHitos(T) {
     var h = T.hitos || []; if (!h.length) return '';
+    var vistos = {}; h = h.filter(function (x) { var k = new Date(x.fecha).toLocaleDateString('sv-SE'); if (vistos[k]) return false; vistos[k] = 1; return true; });
     return '<div class="chips">' + h.map(function (x) { return '<span class="chip" title="' + esc(x.texto) + '. Los cambios de configuración pueden mover las cifras."><i></i>' + fd(new Date(x.fecha).toLocaleDateString('sv-SE')) + ' · ajuste del sistema</span>'; }).join('') + '</div>';
   }
   // Color por cantidad de excesos, relativo al máximo del período: verde (pocos) → amarillo → naranjo → rojo (más).
@@ -685,16 +694,16 @@ table.mini2 td{padding:7px 6px}
       var unoDe = exP >= 45 && exP <= 55 ? '1 de cada 2' : exP >= 30 && exP < 45 ? '1 de cada 3' : exP > 55 && exP < 70 ? '2 de cada 3' : exP + ' de cada 100';
       var pc = (T.p85c || []).filter(function (x) { return x.n >= 50; });
       cuerpo = '<div class="hero">' +
-        '<div class="h1 cl" data-r="exc"><span>Exceden ' + esc(P().limite_kmh) + ' km/h</span><b style="color:' + colEx + '">' + (poca ? '—' : num(a.excesos || 0)) + '</b><small>' + (poca ? 'pocos datos' : 'de ' + num(a.pasadas) + ' vehículos medidos · <b>' + exP + '%</b> (' + unoDe + ')' + (Number(P().meta_cumplimiento) ? ' · meta de KDM: ' + (100 - Number(P().meta_cumplimiento)) + '% o menos' : '')) + '</small><div class="hm"><i style="width:' + Math.min(100, exP) + '%;background:' + colEx + '"></i>' + (Number(P().meta_cumplimiento) ? '<u style="left:' + (100 - Number(P().meta_cumplimiento)) + '%"></u>' : '') + '</div>' +
+        '<div class="h1 cl" data-r="exc"><span>Exceden ' + esc(P().limite_kmh) + ' km/h</span><b style="color:' + colEx + '">' + (poca ? '—' : num(a.excesos || 0)) + '</b><small>' + (poca ? 'pocos datos' : 'de ' + num(a.pasadas) + ' vehículos medidos · <span style="font-weight:700;color:var(--ink,#0b1f3a)">' + exP + '%</span> (' + unoDe + ')' + (Number(P().meta_cumplimiento) ? ' · meta de KDM: ' + (100 - Number(P().meta_cumplimiento)) + '% o menos' : '')) + '</small><div class="hm"><i style="width:' + Math.min(100, exP) + '%;background:' + colEx + '"></i>' + (Number(P().meta_cumplimiento) ? '<u style="left:' + (100 - Number(P().meta_cumplimiento)) + '%"></u>' : '') + '</div>' +
           (exB != null ? '<em class="dl ' + (exP <= exB ? 'bien' : 'mal') + '">' + (exP === exB ? '= ' : exP < exB ? '▼ ' : '▲ +') + (exP - exB || '') + ' pts del % ' + vsTxt() + '</em>' : '') + '</div>' +
         '<div class="h1 cl" data-r="graves"><span>Casos graves</span><b style="color:var(--bad)">' + num(a.graves || 0) + '</b><small>' + umbral() + ' km/h o más · ≈ ' + num(Math.round((a.graves || 0) / ndias)) + ' por día</small>' + dlt(a.graves, b.graves, true) + '</div>' +
         '<div class="h1"><span>Velocidad del 85%</span>' + (pc.length ? '<div class="vr">' + pc.map(function (x) { return '<div><b>' + Math.round(x.p85) + '<i style="font-size:14px;font-style:normal;font-weight:600"> km/h</i></b><small>' + esc((sentido(x.carril) || 'carril ' + x.carril).toLowerCase()) + ' · ' + num(x.n) + ' camiones</small></div>'; }).join('') + '</div><small>85 de cada 100 camiones pasan a esa velocidad o menos · límite ' + esc(P().limite_kmh) + ' km/h</small>' : '<b>—</b>') + '</div>' +
         '<div class="h1 cl" data-r="pgraves"><span>Graves sin gestionar</span><b style="color:' + (a.pend_graves ? '#e8890c' : 'var(--good)') + '">' + num(a.pend_graves || 0) + '</b><small>' + txtGraves(a.graves, a.pend_graves, a.hist_graves) + '</small></div></div>' +
-        '<div class="panel"><h3>¿Estamos mejorando?<small>% de vehículos sobre el límite, semana a semana</small></h3><div id="gsem"><p class="cargando"></p></div></div>' +
+        '<div class="panel"><h3>¿Estamos mejorando?<small>excesos semana a semana · el % va bajo cada columna</small></h3><div id="gsem"><p class="cargando"></p></div></div>' +
         ((T.top || []).length ? '<div class="panel"><h3>Casos más graves<small>toca una foto para ver el detalle</small></h3><div class="tops">' + T.top.slice(0, 5).map(function (t, i) { return fichaTop(t, i); }).join('') + '</div></div>' : '') +
         '<div class="grid2 g21"><div class="panel"><h3>Cuándo y dónde se corre<small>cantidad de excesos por hora y carril · ' + esc(perTxt()) + '</small></h3>' + mapaCalor(T) + '</div>' +
         '<div class="panel"><h3>Patentes que más repiten<button class="lnk" style="margin-left:auto" data-tab="rei">ver todas</button></h3>' + (rein.length ? '<div class="reps">' + rein.slice(0, 6).map(function (x) { return '<button class="rep" data-pat="' + esc(x.patente) + '"><span class="pat">' + esc(x.patente) + '</span><b>' + x.n + '×</b><small>máx ' + esc(x.max) + ' km/h</small></button>'; }).join('') + '</div>' : '<p class="nota">Ninguna patente repite excesos.</p>') + '</div></div>' +
-        ((T.serie || []).filter(function (d) { return d.pasadas >= MUESTRA; }).length >= 5 ? '<div class="panel"><h3>Evolución diaria<small>% de vehículos que respeta el límite</small></h3>' + grafCumplimiento(T) + chipHitos(T) + '</div>' : '') +
+        ((T.serie || []).filter(function (d) { return d.pasadas >= MUESTRA; }).length >= 5 ? '<div class="panel"><h3>Evolución diaria<small>cantidad de excesos por día · toca una columna para gestionarlos</small></h3>' + grafCumplimiento(T) + '</div>' : '') +
         (trs.length ? '<div class="panel"><h3>Transportistas con peor puntaje<small>100 = sin excesos</small></h3><table class="mini2"><thead><tr><th>Transportista</th><th>Camiones</th><th>Excesos</th><th>Graves</th><th>Puntaje</th></tr></thead><tbody>' + trs.slice(0, 5).map(function (x) {
           return '<tr><td><b>' + esc(x.nombre) + '</b></td><td>' + num(x.camiones) + '</td><td>' + num(x.excesos) + '</td><td>' + num(x.graves) + '</td><td><span class="pje ' + (x.puntaje >= 80 ? 'pb' : x.puntaje >= 50 ? 'pm' : 'pr') + '">' + x.puntaje + '</span></td></tr>'; }).join('') + '</tbody></table></div>' : '');
     } else if (S.vista === 'jefatura') {
@@ -794,16 +803,14 @@ table.mini2 td{padding:7px 6px}
       '<div class="firma"><div>Prevención de riesgos</div><div>Presidente del Comité Paritario</div></div>');
   }
   function grafSemanas(sm) {
-    sm = sm.filter(function (x) { return x.pasadas >= 50; });
+    sm = sm.filter(function (x) { return x.pasadas >= 50; }).slice(-12);
     if (sm.length < 2) return '<p class="nota">Se muestra cuando haya al menos 2 semanas de registro. Por ahora hay ' + sm.length + '.</p>';
-    var W = 760, H = 170, pb = 30, bw = W / Math.max(sm.length, 6), svg = '';
-    sm.forEach(function (x, i) {
-      var p = pctN(x.excesos, x.pasadas), h = (H - pb - 18) * p / 100, xx = i * bw + bw * 0.2, w = bw * 0.6, col = p <= 15 ? '#16a34a' : p <= 40 ? '#e8890c' : '#dc2626';
-      var d = new Date(x.semana + 'T12:00:00'), lbl = 'sem. ' + d.getDate() + '/' + (d.getMonth() + 1);
-      svg += '<g><title>Semana del ' + d.toLocaleDateString('es-CL') + ' · ' + num(x.pasadas) + ' vehículos · ' + p + '% sobre el límite</title><rect class="bx" x="' + xx + '" y="' + (H - pb - h) + '" width="' + w + '" height="' + h + '" rx="4" fill="' + col + '"/><text x="' + (xx + w / 2) + '" y="' + (H - pb - h - 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#0b1f3a">' + p + '%</text><text x="' + (xx + w / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11.5" fill="#5b6b80">' + lbl + '</text></g>';
-    });
-    var u = sm[sm.length - 1], pu = pctN(u.excesos, u.pasadas), pa = pctN(sm[sm.length - 2].excesos, sm[sm.length - 2].pasadas);
-    return '<svg class="chart nost" viewBox="0 0 ' + W + ' ' + H + '">' + svg + '</svg><p class="nota" style="margin:4px 0 0">' + (pu < pa ? '<b style="color:var(--good)">Mejora:</b> ' : pu > pa ? '<b style="color:var(--bad)">Empeora:</b> ' : '') + 'esta semana ' + pu + '% de los vehículos supera el límite (semana anterior: ' + pa + '%). Verde: 15% o menos · naranjo: hasta 40% · rojo: más de 40%.</p>';
+    var u = sm[sm.length - 1], a = sm[sm.length - 2], pu = pctN(u.excesos, u.pasadas), pa = pctN(a.excesos, a.pasadas);
+    return colsExcesos(sm.map(function (x) {
+      var d = new Date(x.semana + 'T12:00:00'), f = new Date(d); f.setDate(f.getDate() + 6);
+      var cur = f.getTime() + 864e5 > Date.now(); return { pasadas: x.pasadas, excesos: x.excesos, graves: x.graves || 0, l: 'Sem. ' + semanaISO(d) + (cur ? ' (en curso)' : ''), tt: txtSem(d) + (cur ? ' · semana en curso' : ''), sel: x === u };
+    }), { pct: true }) +
+      '<p class="nota" style="margin:6px 0 0">' + (pu < pa ? '<b style="color:var(--good)">Mejora:</b> ' : pu > pa ? '<b style="color:var(--bad)">Empeora:</b> ' : '') + 'esta semana' + (new Date(u.semana + 'T12:00:00').getTime() + 7 * 864e5 > Date.now() ? ' (aún en curso)' : '') + ' ' + num(u.excesos) + ' excesos de ' + num(u.pasadas) + ' vehículos (' + pu + '%); la semana anterior ' + num(a.excesos) + ' de ' + num(a.pasadas) + ' (' + pa + '%). Se compara el % porque el tráfico cambia de una semana a otra.</p>';
   }
   function atarCab(c) {
     var rd = c.querySelector('#rdias'), rv = c.querySelector('#rvista');
