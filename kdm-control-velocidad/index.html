@@ -166,7 +166,7 @@ svg.chart.nost{height:auto;max-height:240px}
 .hxw .cxe{height:170px}.hxc{position:relative;display:flex;gap:3px}.hx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}.hxa{position:relative;width:100%;height:170px}.hxs{position:absolute;bottom:0;left:12%;right:12%;height:100%;display:flex;flex-direction:column-reverse}.hxs i{display:block;width:100%;flex:none}.hxs i:last-of-type{border-radius:3px 3px 0 0}.hxs i:hover{filter:brightness(.88)}
 .hxs em{font:700 10.5px "Public Sans",sans-serif;font-style:normal;color:#0b1f3a;text-align:center;margin-bottom:2px;white-space:nowrap}.hx small{font:500 11px "Public Sans",sans-serif;color:var(--gray);margin-top:4px}.hx.pk small{color:#0b1f3a;font-weight:700}
 @media (max-width:700px){.hx small{font-size:9px}.hxs em{display:none}.hxc{gap:1px}}
-.pq{font-size:11px;color:var(--gray);font-weight:600}.pq.pb{color:var(--good)}.pq.pm{color:var(--warn)}.pq.pr{color:var(--bad)}tr.tot td{border-top:2px solid #d5dad5;background:#f7f9fb}tr.cl,g.cl,i.cl,div.cl{cursor:pointer}tr.cl:hover td{background:#eef7fc}.heat i.cl:hover,.hrs .cl:hover i{outline:2px solid #0b1f3a}.ley .esc{display:inline-flex;gap:0;flex:none}.ley .esc i{width:22px!important}.ley .esc i{margin:0!important;border-radius:0!important}.seg.sm button{font-size:12px;padding:5px 10px}.pje{display:inline-block;min-width:40px;text-align:center;border-radius:999px;padding:3px 10px;font-weight:800}.pje.pb{background:var(--good-bg);color:var(--good)}.pje.pm{background:var(--warn-bg);color:var(--warn)}.pje.pr{background:var(--bad-bg);color:var(--bad)}
+.mism{background:#f4f8fb;border:1px solid #dbe6ef;border-radius:8px;padding:8px 12px;font-size:13px;color:#33475b;margin:0 0 6px}.pq{font-size:11px;color:var(--gray);font-weight:600}.pq.pb{color:var(--good)}.pq.pm{color:var(--warn)}.pq.pr{color:var(--bad)}tr.tot td{border-top:2px solid #d5dad5;background:#f7f9fb}tr.cl,g.cl,i.cl,div.cl{cursor:pointer}tr.cl:hover td{background:#eef7fc}.heat i.cl:hover,.hrs .cl:hover i{outline:2px solid #0b1f3a}.ley .esc{display:inline-flex;gap:0;flex:none}.ley .esc i{width:22px!important}.ley .esc i{margin:0!important;border-radius:0!important}.seg.sm button{font-size:12px;padding:5px 10px}.pje{display:inline-block;min-width:40px;text-align:center;border-radius:999px;padding:3px 10px;font-weight:800}.pje.pb{background:var(--good-bg);color:var(--good)}.pje.pm{background:var(--warn-bg);color:var(--warn)}.pje.pr{background:var(--bad-bg);color:var(--bad)}
 .dcq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:14px}.dcq p{margin:6px 0 0;font-size:14px;line-height:1.5}
 .acc2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ftr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.ftr label{font-size:13px;font-weight:600;color:var(--gray)}.ftr input,.ftr select,.ftr textarea{display:block;width:100%;margin-top:4px;box-sizing:border-box}
@@ -751,7 +751,7 @@ table.mini2 td{padding:7px 6px}
     atarP85(T);
     c.querySelectorAll('[data-gp]').forEach(function (el) { el.onclick = function () { irBandeja({ patente: el.dataset.gp, estado: 'Pendiente de revisión' }); }; });
     document.getElementById('ipdf').onclick = function () { descargar('pdf', this); };
-    var gs = document.getElementById('gsem'); if (gs) api('inicio').then(function (j) { gs.innerHTML = grafSemanas(j.semanas || []); }).catch(function () { gs.innerHTML = '<p class="nota">No se pudo cargar.</p>'; });
+    var gs = document.getElementById('gsem'); if (gs) api('inicio').then(function (j) { gs.innerHTML = grafSemanas(j.semanas || [], T); }).catch(function () { gs.innerHTML = '<p class="nota">No se pudo cargar.</p>'; });
     var im = document.getElementById('imes'); if (im) im.onclick = function () { var o = S.per; S.per = 'mes'; descargar('pdf', this); S.per = o; };
     var ic = document.getElementById('icom'); if (ic) ic.onclick = function () { informeComite(T); };
     var ih = document.getElementById('ichar'); if (ih) ih.onclick = function () { listaCharla(T); };
@@ -824,11 +824,24 @@ table.mini2 td{padding:7px 6px}
       ['Charla de seguridad vial a conductores reincidentes', 'Aviso formal a transportistas con más casos', 'Señalética de velocidad máxima en la rampa', 'Fiscalización en terreno en las horas de mayor riesgo'].map(function (m) { return '<tr><td>' + m + '</td><td></td><td></td><td></td></tr>'; }).join('') + '</tbody></table>' +
       '<div class="firma"><div>Prevención de riesgos</div><div>Presidente del Comité Paritario</div></div>');
   }
-  function grafSemanas(sm) {
+  function grafSemanas(sm, T) {
     sm = sm.filter(function (x) { return x.pasadas >= 50; }).slice(-12);
     if (sm.length < 2) return '<p class="nota">Se muestra cuando haya al menos 2 semanas de registro. Por ahora hay ' + sm.length + '.</p>';
     var u = sm[sm.length - 1], a = sm[sm.length - 2], pu = pctN(u.excesos, u.pasadas), pa = pctN(a.excesos, a.pasadas);
-    return colsExcesos(sm.map(function (x) {
+    // Semana en curso: comparar contra los mismos días de la semana anterior (lunes hasta ayer), no contra la semana completa.
+    var mism = '', lu = new Date(u.semana + 'T12:00:00'), hoyK = new Date().toLocaleDateString('sv-SE'), enCurso = lu.getTime() + 7 * 864e5 > Date.now();
+    if (enCurso && T && T.serie) {
+      var dias = Math.round((new Date(hoyK + 'T12:00:00') - lu) / 864e5);
+      if (dias >= 1) {
+        var suma = function (ini) { var o = { p: 0, e: 0 }; for (var k = 0; k < dias; k++) { var dk = new Date(ini); dk.setDate(dk.getDate() + k); var r = T.serie.find(function (z) { return z.d === dk.toLocaleDateString('sv-SE'); }); if (r) { o.p += r.pasadas; o.e += r.excesos; } } return o; };
+        var la = new Date(lu); la.setDate(la.getDate() - 7);
+        var A = suma(la), B = suma(lu), DSL = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], ult = new Date(lu); ult.setDate(ult.getDate() + dias - 1);
+        if (A.p && B.p) { var pA = pctN(A.e, A.p), pB = pctN(B.e, B.p);
+          mism = '<div class="mism"><b>Mismos días (lun a ' + DSL[ult.getDay()] + ', sin contar hoy):</b> semana anterior <b>' + num(A.e) + '</b> excesos de ' + num(A.p) + ' (' + pA + '%) → esta semana <b>' + num(B.e) + '</b> de ' + num(B.p) + ' (' + pB + '%) · ' +
+            (pB < pA ? '<span style="color:var(--good);font-weight:700">mejora ' + (pA - pB) + ' pts</span>' : pB > pA ? '<span style="color:var(--bad);font-weight:700">empeora ' + (pB - pA) + ' pts</span>' : 'igual') + '</div>'; }
+      }
+    }
+    return mism + colsExcesos(sm.map(function (x) {
       var d = new Date(x.semana + 'T12:00:00'), f = new Date(d); f.setDate(f.getDate() + 6);
       var cur = f.getTime() + 864e5 > Date.now(); return { pasadas: x.pasadas, excesos: x.excesos, graves: x.graves || 0, l: 'Sem. ' + semanaISO(d) + (cur ? ' (en curso)' : ''), tt: txtSem(d) + (cur ? ' · semana en curso' : ''), sel: x === u };
     }), { pct: true }) +
