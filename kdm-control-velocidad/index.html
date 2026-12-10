@@ -163,6 +163,9 @@ svg.chart.nost{height:auto;max-height:240px}
 .cxa .ch{position:absolute;top:-18px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#0e8fc7}
 .cx small{font:500 11.5px "Public Sans",sans-serif;color:var(--gray);margin-top:5px;white-space:nowrap}.cx small.cn{margin-top:0;font-size:10.5px;min-height:14px}.cx.sel small:first-of-type{color:#0b1f3a;font-weight:700;border-bottom:3px solid #0e8fc7}.cx.cl{cursor:pointer}.cx.cl:hover .cv{background:#d3d1c7}
 @media (max-width:700px){.cx small{font-size:9.5px}.cxa .ce em{font-size:9px}.cxs{gap:2px}}
+.hxw .cxe{height:170px}.hxc{position:relative;display:flex;gap:3px}.hx{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}.hxa{position:relative;width:100%;height:170px}.hxs{position:absolute;bottom:0;left:12%;right:12%;height:100%;display:flex;flex-direction:column-reverse}.hxs i{display:block;width:100%;flex:none}.hxs i:last-of-type{border-radius:3px 3px 0 0}.hxs i:hover{filter:brightness(.88)}
+.hxs em{font:700 10.5px "Public Sans",sans-serif;font-style:normal;color:#0b1f3a;text-align:center;margin-bottom:2px;white-space:nowrap}.hx small{font:500 11px "Public Sans",sans-serif;color:var(--gray);margin-top:4px}.hx.pk small{color:#0b1f3a;font-weight:700}
+@media (max-width:700px){.hx small{font-size:9px}.hxs em{display:none}.hxc{gap:1px}}
 .pq{font-size:11px;color:var(--gray);font-weight:600}.pq.pb{color:var(--good)}.pq.pm{color:var(--warn)}.pq.pr{color:var(--bad)}tr.tot td{border-top:2px solid #d5dad5;background:#f7f9fb}tr.cl,g.cl,i.cl,div.cl{cursor:pointer}tr.cl:hover td{background:#eef7fc}.heat i.cl:hover,.hrs .cl:hover i{outline:2px solid #0b1f3a}.ley .esc{display:inline-flex;gap:0;flex:none}.ley .esc i{width:22px!important}.ley .esc i{margin:0!important;border-radius:0!important}.seg.sm button{font-size:12px;padding:5px 10px}.pje{display:inline-block;min-width:40px;text-align:center;border-radius:999px;padding:3px 10px;font-weight:800}.pje.pb{background:var(--good-bg);color:var(--good)}.pje.pm{background:var(--warn-bg);color:var(--warn)}.pje.pr{background:var(--bad-bg);color:var(--bad)}
 .dcq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:14px}.dcq p{margin:6px 0 0;font-size:14px;line-height:1.5}
 .acc2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -585,17 +588,25 @@ table.mini2 td{padding:7px 6px}
   }
   function txtCol(v, mx) { return v / (mx || 1) > 0.6 ? '#fff' : '#0b1f3a'; }
   var leyCant = function (mx) { return '<div class="ley"><span class="esc"><i style="background:' + colCant(1, 100) + '"></i><i style="background:' + colCant(35, 100) + '"></i><i style="background:' + colCant(65, 100) + '"></i><i style="background:' + colCant(100, 100) + '"></i></span><span>pocos → muchos excesos (máximo ' + num(mx) + ' en una hora)</span><span>El número es la cantidad de excesos. Toca una celda para gestionarlos.</span></div>'; };
+  // Excesos por hora (00–23) en columnas apiladas por carril: se ve la forma del día y qué carril aporta más.
+  var COLCAR = ['#a32d2d', '#f09595', '#7c3aed'];
   function mapaCalor(T) {
     var hs = T.heat || []; if (!hs.length) return '<p class="nota">Sin datos.</p>';
     var cars = []; hs.forEach(function (x) { if (cars.indexOf(x.carril) < 0) cars.push(x.carril); }); cars.sort();
-    var mx = Math.max.apply(null, hs.map(function (z) { return Number(z.x) || 0; }).concat([1]));
-    var out = '<div class="heat"><div></div>' + Array.from({ length: 24 }, function (_, h) { return '<small>' + (h % 3 === 0 ? String(h).padStart(2, '0') : '') + '</small>'; }).join('');
-    cars.forEach(function (c) {
-      out += '<span>' + esc(sentido(c) || 'Carril ' + c) + '</span>';
-      for (var h = 0; h < 24; h++) { var x = hs.find(function (z) { return z.carril === c && z.h === h; }) || { n: 0, x: 0 }, v = Number(x.x) || 0;
-        out += '<i class="' + (v ? 'cl' : '') + '"' + (v ? ' data-bj=\'' + JSON.stringify({ carril: String(c) }) + '\'' : '') + ' style="background:' + (x.n ? colCant(v, mx) : '#f1f4f7') + ';color:' + txtCol(v, mx) + '" title="' + esc(sentido(c) || 'Carril ' + c) + ' · ' + String(h).padStart(2, '0') + ':00–' + String(h).padStart(2, '0') + ':59 · ' + num(v) + ' exceso' + (v === 1 ? '' : 's') + ' de ' + num(x.n) + ' vehículos (' + pctN(v, x.n) + '%)">' + (v || '') + '</i>'; }
-    });
-    return out + '</div>' + leyCant(mx);
+    var tot = [], pas = []; for (var h = 0; h < 24; h++) { tot[h] = 0; pas[h] = 0; }
+    hs.forEach(function (x) { tot[x.h] += Number(x.x) || 0; pas[x.h] += Number(x.n) || 0; });
+    var mx = Math.max.apply(null, tot.concat([1])), bruto = mx / 4, mag = Math.pow(10, Math.floor(Math.log10(bruto || 1))), paso = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (k) { return k >= bruto; })[0] || 1, top = Math.ceil(mx / paso) * paso, ejes = '';
+    for (var t = 0; t <= top; t += paso) ejes += '<div class="cxg" style="bottom:' + (t * 100 / top) + '%"><span>' + num(t) + '</span></div>';
+    var umbralTxt = mx * 0.55, cols = '';
+    for (var hh = 0; hh < 24; hh++) {
+      var segs = cars.map(function (c, ci) { var x = hs.find(function (z) { return z.carril === c && z.h === hh; }) || { n: 0, x: 0 }, v = Number(x.x) || 0;
+        return v ? '<i class="hs cl" data-bj=\'' + JSON.stringify({ carril: String(c) }) + '\' style="height:' + (v * 100 / top) + '%;background:' + COLCAR[ci % 3] + '" title="' + esc(sentido(c) || 'Carril ' + c) + ' · ' + String(hh).padStart(2, '0') + ':00–' + String(hh).padStart(2, '0') + ':59 · ' + num(v) + ' excesos de ' + num(x.n) + ' vehículos (' + pctN(v, x.n) + '%)"></i>' : ''; }).join('');
+      cols += '<div class="hx' + (tot[hh] === mx ? ' pk' : '') + '"><div class="hxa"><div class="hxs">' + segs + (tot[hh] >= umbralTxt ? '<em>' + num(tot[hh]) + '</em>' : '') + '</div></div><small>' + String(hh).padStart(2, '0') + '</small></div>';
+    }
+    var pico = tot.indexOf(mx);
+    return '<div class="cxw hxw"><div class="cxe">' + ejes + '</div><div class="hxc">' + cols + '</div></div>' +
+      '<div class="ley">' + cars.map(function (c, ci) { var s = hs.filter(function (z) { return z.carril === c; }).reduce(function (a, z) { return a + (Number(z.x) || 0); }, 0); return '<span><i style="background:' + COLCAR[ci % 3] + '"></i>' + esc(sentido(c) || 'Carril ' + c) + ' · ' + num(s) + ' excesos</span>'; }).join('') + '</div>' +
+      '<p class="nota" style="margin:4px 0 0">Hora con más excesos: <b>' + String(pico).padStart(2, '0') + ':00 a ' + String(pico + 1).padStart(2, '0') + ':00</b> (' + num(mx) + ' de ' + num(pas[pico]) + ' vehículos). Toca un color para gestionar los excesos de ese carril.</p>';
   }
   function atarP85(T) {
     var box = document.getElementById('p85box'); if (!box) return;
@@ -701,7 +712,7 @@ table.mini2 td{padding:7px 6px}
         '<div class="h1 cl" data-r="pgraves"><span>Graves sin gestionar</span><b style="color:' + (a.pend_graves ? '#e8890c' : 'var(--good)') + '">' + num(a.pend_graves || 0) + '</b><small>' + txtGraves(a.graves, a.pend_graves, a.hist_graves) + '</small></div></div>' +
         '<div class="panel"><h3>¿Estamos mejorando?<small>excesos semana a semana · el % va bajo cada columna</small></h3><div id="gsem"><p class="cargando"></p></div></div>' +
         ((T.top || []).length ? '<div class="panel"><h3>Casos más graves<small>toca una foto para ver el detalle</small></h3><div class="tops">' + T.top.slice(0, 5).map(function (t, i) { return fichaTop(t, i); }).join('') + '</div></div>' : '') +
-        '<div class="grid2 g21"><div class="panel"><h3>Cuándo y dónde se corre<small>cantidad de excesos por hora y carril · ' + esc(perTxt()) + '</small></h3>' + mapaCalor(T) + '</div>' +
+        '<div class="grid2 g21"><div class="panel"><h3>Cuándo y dónde se corre<small>excesos por hora del día y carril · ' + esc(perTxt()) + '</small></h3>' + mapaCalor(T) + '</div>' +
         '<div class="panel"><h3>Patentes que más repiten<button class="lnk" style="margin-left:auto" data-tab="rei">ver todas</button></h3>' + (rein.length ? '<div class="reps">' + rein.slice(0, 6).map(function (x) { return '<button class="rep" data-pat="' + esc(x.patente) + '"><span class="pat">' + esc(x.patente) + '</span><b>' + x.n + '×</b><small>máx ' + esc(x.max) + ' km/h</small></button>'; }).join('') + '</div>' : '<p class="nota">Ninguna patente repite excesos.</p>') + '</div></div>' +
         ((T.serie || []).filter(function (d) { return d.pasadas >= MUESTRA; }).length >= 5 ? '<div class="panel"><h3>Evolución diaria<small>cantidad de excesos por día · toca una columna para gestionarlos</small></h3>' + grafCumplimiento(T) + '</div>' : '') +
         (trs.length ? '<div class="panel"><h3>Transportistas con peor puntaje<small>100 = sin excesos</small></h3><table class="mini2"><thead><tr><th>Transportista</th><th>Camiones</th><th>Excesos</th><th>Graves</th><th>Puntaje</th></tr></thead><tbody>' + trs.slice(0, 5).map(function (x) {
@@ -724,7 +735,7 @@ table.mini2 td{padding:7px 6px}
         '<div class="panel"><h3>Gravedad de los excesos<small>' + esc(perTxt()) + '</small></h3>' + (poca ? '<p class="nota">Pocos datos.</p>' : '<div class="gbar"><i class="sv1" style="flex:' + lev + '" title="Leves"></i><i class="sv2" style="flex:' + (a.moderados || 0) + '" title="Moderados"></i><i class="sv3" style="flex:' + (a.graves || 0) + '" title="Graves"></i></div>' +
           '<table class="mini2"><tbody><tr class="cl" data-bj=\'{"sev":"leve"}\'><td>Leves (hasta ' + (Number(P().limite_kmh) + 9) + ' km/h)</td><td><b>' + num(lev) + '</b> <small class="pq">' + pctN(lev, sevT) + '%</small></td></tr><tr class="cl" data-bj=\'{"sev":"moderado"}\'><td>Moderados</td><td><b>' + num(a.moderados) + '</b> <small class="pq">' + pctN(a.moderados, sevT) + '%</small></td></tr><tr class="cl" data-bj=\'{"sev":"grave"}\'><td>Graves (' + umbral() + '+ km/h)</td><td><b>' + num(a.graves) + '</b> <small class="pq">' + pctN(a.graves, sevT) + '%</small>' + dlt(a.graves, b.graves, true) + '</td></tr><tr class="tot"><td><b>Total de excesos</b></td><td><b>' + num(sevT) + '</b> <small class="pq">' + pctN(sevT, a.pasadas) + '% de ' + num(a.pasadas) + ' vehículos</small></td></tr></tbody></table><p class="nota">Toca una fila para gestionar esos casos.</p>') + '</div></div>' +
         '<div class="panel"><h3>Velocidad por carril y día<small>' + esc(perTxt()) + ' · indicador clásico: velocidad del 85%</small></h3><div id="p85box">' + grafP85(T) + '</div>' + chipHitos(T) + '</div>' +
-        '<div class="grid2 g11"><div class="panel"><h3>Horas de riesgo<small>cantidad de excesos por hora</small></h3>' + mapaCalor(T) + '<h3 style="margin-top:16px">Por carril y turno</h3>' + tablaTurnos(T) + '</div>' +
+        '<div class="grid2 g11"><div class="panel"><h3>Horas de riesgo<small>excesos por tramo de 4 horas y carril</small></h3>' + tramosComite(T).replace('<h2>Excesos por tramo horario</h2><table>', '<div class="tsc"><table class="mini2">').replace('</tbody></table>', '</tbody></table></div>') + '<h3 style="margin-top:16px">Por carril y turno</h3>' + tablaTurnos(T) + '</div>' +
         '<div class="panel"><h3>Reincidencia por transportista</h3>' + (trs.length ? '<table class="mini2"><thead><tr><th>Transportista</th><th>Camiones</th><th>Reincidentes</th><th>Graves</th><th>Puntaje</th></tr></thead><tbody>' + trs.slice().sort(function (x, y) { return y.reincidentes - x.reincidentes; }).slice(0, 8).map(function (x) {
           return '<tr><td><b>' + esc(x.nombre) + '</b></td><td>' + num(x.camiones) + '</td><td><b>' + num(x.reincidentes) + '</b></td><td>' + num(x.graves) + '</td><td><span class="pje ' + (x.puntaje >= 80 ? 'pb' : x.puntaje >= 50 ? 'pm' : 'pr') + '">' + x.puntaje + '</span></td></tr>'; }).join('') + '</tbody></table>' : sinFlota + (rein.length ? '<p class="nota">Mientras tanto: <b>' + num(rein.length) + '</b> patentes repiten excesos; la que más repite es <button class="lnk pat" data-pat="' + esc(rein[0].patente) + '">' + esc(rein[0].patente) + '</button> (' + rein[0].n + ').</p>' : '')) + '</div></div>';
     }
@@ -786,6 +797,17 @@ table.mini2 td{padding:7px 6px}
       rein.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(x.patente) + '</b></td><td>' + esc(x.transportista || '') + '</td><td>' + x.n + '</td><td>' + esc(x.max) + ' km/h</td><td style="width:26%"></td><td style="width:12%"></td><td style="width:14%"></td></tr>'; }).join('') + '</tbody></table>' +
       '<p class="nota">Temas sugeridos: velocidad máxima de 15 km/h en la rampa del sector J, distancia de frenado de un camión cargado en pendiente, convivencia con peatones y equipos, y consecuencias del reglamento interno.</p>');
   }
+  // Tramos de 4 horas por carril (para el informe impreso del Comité).
+  function tramosComite(T) {
+    var hs = T.heat || []; if (!hs.length) return '';
+    var cars = []; hs.forEach(function (x) { if (cars.indexOf(x.carril) < 0) cars.push(x.carril); }); cars.sort();
+    var TR = [['00–04 h', 'madrugada'], ['04–08 h', 'amanecer'], ['08–12 h', 'mañana'], ['12–16 h', 'mediodía'], ['16–20 h', 'tarde'], ['20–24 h', 'noche']];
+    var ag = TR.map(function (_, k) { return cars.map(function (c) { var n = 0, x = 0; hs.forEach(function (z) { if (z.carril === c && z.h >= k * 4 && z.h < k * 4 + 4) { n += Number(z.n) || 0; x += Number(z.x) || 0; } }); return [n, x]; }); });
+    var mx = 1; ag.forEach(function (f) { f.forEach(function (v) { mx = Math.max(mx, v[1]); }); });
+    return '<h2>Excesos por tramo horario</h2><table><thead><tr><th>Tramo</th>' + cars.map(function (c) { return '<th colspan="2">' + esc(sentido(c) || 'Carril ' + c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      TR.map(function (t, k) { return '<tr><td><b>' + t[0] + '</b> <span class="nota">' + t[1] + '</span></td>' + ag[k].map(function (v, ci) { return '<td style="width:24%"><div style="height:9px;background:#eef2f6;border-radius:2px"><div style="height:9px;width:' + (v[1] * 100 / mx) + '%;background:' + COLCAR[ci % 3] + ';border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact"></div></div></td><td style="white-space:nowrap"><b>' + num(v[1]) + '</b> <span class="nota">' + pctN(v[1], v[0]) + '%</span></td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table><p class="nota">Número = cantidad de excesos en el tramo; % = sobre los vehículos medidos en ese tramo y carril.</p>';
+  }
   function informeComite(T) {
     var a = T.actual || {}, b = T.anterior || {}, c = cumDe(a), cb = b.pasadas >= MUESTRA ? cumDe(b) : null, pc = T.p85c || [], ef = T.efectividad || {};
     var peor = (T.turnos || []).filter(function (x) { return x.pasadas >= MUESTRA; }).sort(function (x, y) { return y.excesos / y.pasadas - x.excesos / x.pasadas; })[0];
@@ -797,7 +819,7 @@ table.mini2 td{padding:7px 6px}
       '<li><b>' + num((T.reincidentes || []).length) + '</b> patentes repiten excesos en el período.</li>' +
       '<li>Gestión de casos: <b>' + pctN(a.gestionados, a.excesos) + '%</b> de los excesos del período con gestión registrada' + (T.vencidos_total ? '; <b>' + num(T.vencidos_total) + '</b> con más de 48 h sin gestión' : '') + '.</li>' +
       (ef.avisadas ? '<li>Efectividad: de ' + num(ef.avisadas) + ' patentes gestionadas o sancionadas, ' + pctN(ef.reincidieron, ef.volvieron || 1) + '% volvió a exceder.</li>' : '') + '</ul>' +
-      '<h2>Patentes que más repiten</h2><table><thead><tr><th>Patente</th><th>Transportista</th><th>Excesos</th><th>Velocidad máx.</th></tr></thead><tbody>' + (T.reincidentes || []).slice(0, 10).map(function (x) { return '<tr><td><b>' + esc(x.patente) + '</b></td><td>' + esc(x.transportista || '—') + '</td><td>' + x.n + '</td><td>' + esc(x.max) + ' km/h</td></tr>'; }).join('') + '</tbody></table>' +
+      tramosComite(T) + '<h2>Patentes que más repiten</h2><table><thead><tr><th>Patente</th><th>Transportista</th><th>Excesos</th><th>Velocidad máx.</th></tr></thead><tbody>' + (T.reincidentes || []).slice(0, 10).map(function (x) { return '<tr><td><b>' + esc(x.patente) + '</b></td><td>' + esc(x.transportista || '—') + '</td><td>' + x.n + '</td><td>' + esc(x.max) + ' km/h</td></tr>'; }).join('') + '</tbody></table>' +
       '<h2>Medidas propuestas</h2><table><thead><tr><th style="width:45%">Medida</th><th>Responsable</th><th>Plazo</th><th>Estado</th></tr></thead><tbody>' +
       ['Charla de seguridad vial a conductores reincidentes', 'Aviso formal a transportistas con más casos', 'Señalética de velocidad máxima en la rampa', 'Fiscalización en terreno en las horas de mayor riesgo'].map(function (m) { return '<tr><td>' + m + '</td><td></td><td></td><td></td></tr>'; }).join('') + '</tbody></table>' +
       '<div class="firma"><div>Prevención de riesgos</div><div>Presidente del Comité Paritario</div></div>');
