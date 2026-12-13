@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<title>Propuesta NWS · KDM · Días de grabación NVR central CCTV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../_propuesta/propuesta.css">
+</head>
+<body>
+<script>
+window.PROPUESTA = {
+  numero: 'NWS-COT-KDM-2026-14', erp: 'COT-2026-9910',
+  fecha: '13 de diciembre de 2026', validez: '12 de enero de 2027',
+  cliente: 'KDM S.A. · Central CCTV Quilicura', contacto_cliente: 'José Moreno',
+  linea: 'CCTV · Grabación',
+  titulo: 'De 12 a 30 días de grabación en el NVR de la central.',
+  bajada: 'El NVR principal de la central (30 cámaras) tiene capacidad de sobra, pero sus discos solo alcanzan para unos 12 días. Proponemos optimizar la grabación y ampliar el disco.',
+  docs_portada: [ { nombre: 'Cotización NWS-COT-KDM-2026-14 (PDF)', url: 'NWS-COT-KDM-2026-14.pdf' } ],
+  resumen: [
+    { t: 'Lo que necesita', d: 'Hoy el NVR guarda unos 12 días: si un incidente se revisa después de ese plazo, la grabación ya se sobrescribió. Diagnóstico del 13-12-2026: procesador al 22–32 %, red al 12 %, 30 de 32 canales en línea y los dos discos (8 TB + 4 TB) llenos.' },
+    { t: 'Lo que proponemos', d: 'A · Optimizar la codificación de las 30 cámaras (H.265+ y 15 cuadros por segundo en cámaras fijas, sin bajar la resolución). B · Reemplazar el disco de 4 TB por uno de 12 TB. Opcional C · reemplazar también el de 8 TB.' },
+    { t: 'Lo que obtiene', d: 'Unos 30 a 33 días de grabación con A + B ($1.000.000 + IVA), y unos 37 a 40 días con el opcional C. Medición antes y después con informe de los días logrados.' }
+  ],
+  solucion: {
+    titulo: 'Días de grabación por opción',
+    bajada: 'Estimación con el uso medido el 13-12-2026 (≈1 TB al día). El ajuste A reduce el uso entre 35 % y 40 %; el valor real se mide una semana después y se informa.',
+    bloques: [
+      { nombre: 'A · Optimización', sub: 'Sin compra de equipos · remoto', cifra: '18–20', unidad: 'días',
+        incluye: ['H.265+ y 15 cps en cámaras fijas', 'Misma resolución; reversible', 'Medición e informe', '$180.000 + IVA'] },
+      { nombre: 'A + B · Recomendada', sub: 'Optimización + disco de 12 TB (20 TB en total)', cifra: '30–33', unidad: 'días',
+        incluye: ['Todo lo de A', 'Disco WD Purple Pro 12 TB instalado', 'Cambio en horario de baja operación', '$1.000.000 + IVA'] },
+      { nombre: 'A + B + C', sub: 'Dos discos de 12 TB (24 TB en total)', cifra: '37–40', unidad: 'días',
+        incluye: ['Todo lo de A + B', 'Segundo disco 12 TB en lugar del de 8 TB', '$1.820.000 + IVA'] }
+    ]
+  },
+  plan: [
+    { t: 'Diagnóstico del NVR', d: 'Uso de procesador, red, canales y discos; días de grabación actuales.', estado: 'hecho' },
+    { t: 'Propuesta', d: 'Esta propuesta y la cotización NWS-COT-KDM-2026-14.', estado: 'ahora' },
+    { t: 'Orden de compra', d: 'KDM elige las opciones y emite la OC.' },
+    { t: 'Optimización', d: '2 días hábiles desde la OC, en remoto y en horario de baja operación.' },
+    { t: 'Cambio de disco', d: '5 días hábiles, sujeto a stock; se coordina el día con KDM.' },
+    { t: 'Medición e informe', d: 'Una semana después: días de grabación logrados.' }
+  ],
+  inversion: {
+    titulo: 'Inversión',
+    bajada: 'Marque las opciones. Valores netos en pesos chilenos, iguales a la cotización NWS-COT-KDM-2026-14.',
+    grupos: [
+      { id: 'a', marcado: true, nombre: 'A · Optimización de la grabación', detalle: 'Sin compra de equipos', pago: 'unico',
+        items: [['Ajuste de codificación de los 30 canales (H.265+, 15 cps en cámaras fijas, tasa de bits por tipo de cámara)', 1, 140000], ['Medición antes y después e informe de días de grabación', 1, 40000]] },
+      { id: 'b', marcado: true, nombre: 'B · Disco de 12 TB en reemplazo del de 4 TB', detalle: 'Recomendado junto con A', pago: 'unico',
+        items: [['Disco 12 TB WD Purple Pro: suministro, instalación, formateo y configuración', 1, 820000]] },
+      { id: 'c', opcional: true, marcado: false, nombre: 'Opcional C · Segundo disco de 12 TB en reemplazo del de 8 TB', detalle: 'Lleva la grabación a unos 37–40 días', pago: 'unico',
+        items: [['Segundo disco 12 TB WD Purple Pro: suministro, instalación, formateo y configuración', 1, 820000]] }
+    ],
+    nota_unico: 'Contado, a 30 días desde la recepción conforme y la factura.'
+  },
+  porque: [
+    { v: '16 años', d: 'en telecomunicaciones, redes y seguridad' },
+    { v: 'Ya en KDM', d: 'mantenemos el CCTV de KDM y conocemos su central' },
+    { v: 'Medido', d: 'el diagnóstico y los días logrados se miden en el equipo real' },
+    { v: 'Sin cortes largos', d: 'el ajuste es remoto y el cambio de disco se hace en baja operación' }
+  ],
+  condiciones: [
+    ['Proveedor', 'NetWatch Solutions SpA · RUT 77.859.162-6'],
+    ['N° de cotización', 'NWS-COT-KDM-2026-14 (13-12-2026) · ERP COT-2026-9910'],
+    ['Validez', '30 días desde la emisión (hasta el 12 de enero de 2027). Valores netos más IVA.'],
+    ['Plazo', 'A: 2 días hábiles desde la OC. B y C: 5 días hábiles, sujeto a stock.'],
+    ['Garantía', 'Discos según fabricante (WD Purple Pro: 5 años). Instalación y configuración: 90 días.'],
+    ['Forma de pago', 'Contado, a 30 días desde la recepción conforme y la factura.'],
+    ['Importante', 'Al retirar un disco se pierden las grabaciones guardadas en él; el cambio se coordina con KDM y, si hay un incidente en revisión, se respalda antes.']
+  ],
+  documentos: [ { nombre: 'Cotización NWS-COT-KDM-2026-14', url: 'NWS-COT-KDM-2026-14.pdf' } ],
+  aceptar_texto: 'Indique las opciones elegidas. Al aceptar, KDM S.A. autoriza a NWS a coordinar la optimización, la compra y la instalación.',
+  nws: { nombre: 'Jerry Lolandes', cargo: 'Jefe de Proyecto', email: 'jlolandes@nws.cl', fono: '+56 9 9327 5874', wa: '56993275874' }
+};
+</script>
+<script src="../_propuesta/propuesta.js"></script>
+</body>
+</html>
