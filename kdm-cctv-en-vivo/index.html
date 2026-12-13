@@ -139,7 +139,7 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:#f4f9fc}
     return s + '</svg><div class="ley"><span><i style="background:#16a34a"></i>En línea</span><span><i style="background:#dc2626"></i>Sin conexión</span><span><i style="background:#94a3b8"></i>Sin monitoreo todavía (su grabador aún no reporta)</span></div>';
   }
   function nvrCard(n) {
-    var st = !n.ultimo_reporte ? ['Sin monitoreo', 'p-gris'] : n.estado === 'ok' ? ['En línea', 'p-ok'] : n.estado === 'falla' ? ['Sin respuesta', 'p-bad'] : ['Sin reporte', 'p-warn'];
+    var st = !n.ultimo_reporte ? ['Sin monitoreo', 'p-gris'] : n.estado === 'ok' ? ['En línea', 'p-ok'] : n.estado === 'falla' ? ['Sin respuesta', 'p-bad'] : n.estado === 'acceso' ? ['Falta usuario de consulta', 'p-warn'] : ['Sin reporte', 'p-warn'];
     var discos = (n.discos || []).map(function (d) { return d.tb + ' TB' + (d.estado !== 'ok' ? ' (' + esc(d.estado) + ')' : ''); }).join(' + ');
     return '<div class="nvr"><h4>' + esc(n.nombre || n.id) + '<span class="pill ' + st[1] + '">' + st[0] + '</span></h4><div class="sub">' + esc([n.marca, n.modelo, n.ip].filter(Boolean).join(' · ')) + '</div>' +
       (n.ultimo_reporte ? '<div class="met"><div>Cámaras<b>' + (n.canales_ok != null ? n.canales_ok + '/' + n.canales_total : '—') + '</b></div><div>Días grab.<b>' + (n.dias_grabacion != null ? Math.floor(n.dias_grabacion) : '—') + '</b></div><div>Procesador<b>' + (n.cpu != null ? n.cpu + '%' : '—') + '</b><div class="bar"><i style="width:' + (n.cpu || 0) + '%"></i></div></div>' +
