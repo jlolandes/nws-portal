@@ -359,11 +359,20 @@ table.mini2 td{padding:7px 6px}
     document.querySelector('.tabs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t; guardar('nws-vel-tab', S.tab); document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); pintarCont(); };
   }
 
+  // En Diario se compara con el mismo día de la semana anterior (domingo con domingo, lunes con lunes),
+  // porque el tráfico cambia mucho entre días hábiles, domingos y feriados.
+  function resumenComparado() {
+    var q = rq();
+    if (S.per !== 'dia') return api('resumen', q);
+    var d = new Date(q.desde), h = new Date(q.hasta), sem = 7 * 864e5;
+    return Promise.all([api('resumen', Object.assign({}, q, { comparar: false })), api('resumen', Object.assign({}, q, { desde: new Date(d - sem).toISOString(), hasta: new Date(h - sem).toISOString(), comparar: false })).catch(function () { return null; })])
+      .then(function (r) { var j = r[0], a = r[1]; j.anterior = a ? { pasadas: a.pasadas, excesos: a.excesos, graves: a.graves, promedio: a.promedio, max: a.max ? a.max.v : null } : null; return j; });
+  }
   function cargarTodo(silencioso) {
     var r = rango();
     var v = document.getElementById('vivo'); if (v) v.innerHTML = r.vivo ? '<i></i>En vivo' : '';
     if (!silencioso) document.getElementById('cont').innerHTML = '<p class="cargando"></p>';
-    var pr = api('resumen', rq()).then(function (j) { S.res = j; pintarContadores(); pintarSistema(); if (S.tab !== 'exc' && S.tab !== 'flota') pintarCont(); });
+    var pr = resumenComparado().then(function (j) { S.res = j; pintarContadores(); pintarSistema(); if (S.tab !== 'exc' && S.tab !== 'flota') pintarCont(); });
     if (!silencioso && S.tab === 'flota') pintarCont();
     var pl = silencioso && (S.filas.length > 60 || Object.keys(S.sel).length) ? Promise.resolve() : cargarLista(false, true);
     return Promise.all([pr, pl]).then(function () { if (S.tab === 'exc') pintarCont(); }).catch(function (e) { if (!silencioso) aviso(e.message); });
@@ -387,7 +396,7 @@ table.mini2 td{padding:7px 6px}
   }
 
   // ---------- Dashboard ----------
-  function vsTxt() { return S.per === 'dia' ? 'vs día anterior' : S.per === 'sem' ? 'vs semana anterior' : S.per === 'mes' ? 'vs mismo largo anterior' : S.per === 'hoy' ? 'vs ayer a esta hora' : S.per === 'ayer' ? 'vs anteayer' : S.per === '7d' ? 'vs 7 días previos' : S.per === '30d' ? 'vs 30 días previos' : 'vs período anterior'; }
+  function vsTxt() { return S.per === 'dia' ? 'vs ' + ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][rango().desde.getDay()] + ' anterior' : S.per === 'sem' ? 'vs semana anterior' : S.per === 'mes' ? 'vs mismo largo anterior' : S.per === 'hoy' ? 'vs ayer a esta hora' : S.per === 'ayer' ? 'vs anteayer' : S.per === '7d' ? 'vs 7 días previos' : S.per === '30d' ? 'vs 30 días previos' : 'vs período anterior'; }
   function anteriorCompleto() { var r = S.res || {}, ra = rango(); if (!r.inicio) return true; var dias = Math.max(1, Math.ceil((ra.hasta - ra.desde) / 864e5 - 0.01)); return ra.desde.getTime() - dias * 864e5 >= new Date(r.inicio).getTime(); }
   function muestraOk() { var r = S.res || {}, an = r.anterior || {}; return (r.pasadas || 0) >= 200 && (an.pasadas || 0) >= 200 && anteriorCompleto(); }
   function delta(a, b, malo) {
@@ -455,7 +464,7 @@ table.mini2 td{padding:7px 6px}
       '<div class="panel"><h3>Tendencia<small id="escala"></small></h3>' + tendencia() + '</div>' +
       '<div class="panel"><h3>Por carril<small>vehículos medidos</small></h3><div class="grid2 g11" style="margin:0">' + car + '</div></div>' +
       '<div class="grid3"><div class="panel"><h3>Distribución de velocidades</h3>' + rg + '</div>' +
-      '<div class="panel"><h3>Horas críticas<small>excesos según hora del día</small></h3>' + horas() + '</div>' +
+      '<div class="panel"><h3>Horas críticas<small>excesos por tramo de 4 horas</small></h3>' + horas() + '</div>' +
       '<div class="panel"><h3>Reincidentes<button class="lnk" style="margin-left:auto" data-tab="rei">ver todos</button></h3>' + (rei5 ? '<table class="mini2"><tbody>' + rei5 + '</tbody></table>' : '<p class="nota">Ninguna patente repite excesos.</p>') + '</div></div>' +
       '<div class="grid2 g11"><div class="panel"><h3>Por tipo de vehículo<small>excesos de vehículos detectados</small></h3>' + tipos + '<div class="ley"><span><i style="background:#c9d6e2"></i>Vehículos</span><span><i style="background:#dc2626"></i>Excesos</span></div></div>' +
       '<div class="panel"><h3>Gestión de los excesos<small>toca un estado para ver la lista</small></h3>' + gest + '</div></div>' +
@@ -505,11 +514,14 @@ table.mini2 td{padding:7px 6px}
   }
   function horas() {
     var hd = []; for (var h = 0; h < 24; h++) hd.push(((S.res.hora_dia || []).find(function (x) { return x.h === h; })) || { h: h, excesos: 0, pasadas: 0 });
-    var mx = Math.max(1, Math.max.apply(null, hd.map(function (x) { return x.excesos; }))), W = 360, H = 150, bw = W / 24, svg = '';
-    var pico = hd.reduce(function (a, b) { return b.excesos > a.excesos ? b : a; }, hd[0]);
-    hd.forEach(function (x, i) { var hh = (H - 22) * x.excesos / mx; svg += '<g><title>' + String(x.h).padStart(2, '0') + ':00 · ' + num(x.excesos) + ' excesos de ' + num(x.pasadas) + '</title><rect class="bx" x="' + (i * bw + 1.5) + '" y="' + (H - 18 - hh) + '" width="' + (bw - 3) + '" height="' + hh + '" rx="2" fill="' + (x === pico && x.excesos ? '#b91c1c' : '#f59e0b') + '"/>' + (i % 3 === 0 ? '<text x="' + (i * bw + bw / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10" fill="#5b6b80">' + String(i).padStart(2, '0') + '</text>' : '') + '</g>'; });
-    return '<svg class="chart nost" viewBox="0 0 ' + W + ' ' + H + '">' + svg + '</svg>' + (pico.excesos ? '<p class="nota" style="margin:4px 0 0">Más excesos entre las <b>' + String(pico.h).padStart(2, '0') + ':00 y las ' + String(pico.h + 1).padStart(2, '0') + ':00</b> (' + num(pico.excesos) + ')</p>' : '');
+    var TR = [['00–04', 'madrugada'], ['04–08', 'amanecer'], ['08–12', 'mañana'], ['12–16', 'mediodía'], ['16–20', 'tarde'], ['20–24', 'noche']];
+    var ag = TR.map(function (_, k) { var o = { e: 0, p: 0 }; for (var q = k * 4; q < k * 4 + 4; q++) { o.e += hd[q].excesos; o.p += hd[q].pasadas; } return o; });
+    var mx = Math.max.apply(null, ag.map(function (x) { return x.e; }).concat([1])), pico = hd.reduce(function (a, b) { return b.excesos > a.excesos ? b : a; }, hd[0]);
+    return '<table class="mini2 tramo"><tbody>' + ag.map(function (x, k) { var col = x.e === mx && x.e ? '#a32d2d' : '#ec4647';
+      return '<tr><td style="white-space:nowrap"><b>' + TR[k][0] + ' h</b><br><small class="pq">' + TR[k][1] + '</small></td><td style="width:45%"><div class="sbar"><i style="width:' + (x.e * 100 / mx) + '%;background:' + col + '"></i></div></td><td class="r" style="white-space:nowrap;text-align:right"><b>' + num(x.e) + '</b> <small class="pq">' + pctN(x.e, x.p) + '%</small></td></tr>'; }).join('') + '</tbody></table>' +
+      (pico.excesos ? '<p class="nota" style="margin:6px 0 0">Hora con más excesos: <b>' + String(pico.h).padStart(2, '0') + ':00 a ' + String(pico.h + 1).padStart(2, '0') + ':00</b> (' + num(pico.excesos) + ' de ' + num(pico.pasadas) + ' vehículos). El % es sobre los vehículos de cada tramo.</p>' : '');
   }
+
 
   // ---------- Resumen por rol: gerencia, jefatura de operaciones y prevención de riesgos ----------
   var MUESTRA = 200;   // bajo esto no se muestran porcentajes ni comparaciones
@@ -535,7 +547,7 @@ table.mini2 td{padding:7px 6px}
   function colsExcesos(items, opt) {
     opt = opt || {}; if (!items.length) return '<p class="nota">Sin datos.</p>';
     var mx = Math.max.apply(null, items.map(function (d) { return d.pasadas || 0; }).concat([1]));
-    var bruto = mx / 4, mag = Math.pow(10, Math.floor(Math.log10(bruto))), paso = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (k) { return k >= bruto; })[0], top = Math.ceil(mx / paso) * paso, ejes = '';
+    var bruto = Math.max(mx / 4, 1), mag = Math.pow(10, Math.floor(Math.log10(bruto))), paso = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (k) { return k >= bruto; })[0], top = Math.ceil(mx / paso) * paso, ejes = '';
     for (var t = 0; t <= top; t += paso) ejes += '<div class="cxg" style="bottom:' + (t * 100 / top) + '%"><span>' + num(t) + '</span></div>';
     var cols = items.map(function (d) {
       var hp = d.pasadas * 100 / top, he = d.excesos * 100 / top, hg = (d.graves || 0) * 100 / top, pc = pctN(d.excesos, d.pasadas);
@@ -595,7 +607,7 @@ table.mini2 td{padding:7px 6px}
     var cars = []; hs.forEach(function (x) { if (cars.indexOf(x.carril) < 0) cars.push(x.carril); }); cars.sort();
     var tot = [], pas = []; for (var h = 0; h < 24; h++) { tot[h] = 0; pas[h] = 0; }
     hs.forEach(function (x) { tot[x.h] += Number(x.x) || 0; pas[x.h] += Number(x.n) || 0; });
-    var mx = Math.max.apply(null, tot.concat([1])), bruto = mx / 4, mag = Math.pow(10, Math.floor(Math.log10(bruto || 1))), paso = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (k) { return k >= bruto; })[0] || 1, top = Math.ceil(mx / paso) * paso, ejes = '';
+    var mx = Math.max.apply(null, tot.concat([1])), bruto = Math.max(mx / 4, 1), mag = Math.pow(10, Math.floor(Math.log10(bruto || 1))), paso = [1, 2, 2.5, 5, 10].map(function (k) { return k * mag; }).filter(function (k) { return k >= bruto; })[0] || 1, top = Math.ceil(mx / paso) * paso, ejes = '';
     for (var t = 0; t <= top; t += paso) ejes += '<div class="cxg" style="bottom:' + (t * 100 / top) + '%"><span>' + num(t) + '</span></div>';
     var umbralTxt = mx * 0.55, cols = '';
     for (var hh = 0; hh < 24; hh++) {
@@ -1096,7 +1108,7 @@ table.mini2 td{padding:7px 6px}
       } else { S.filas[i].estado = estado; var n = S.filas[i + 1]; if (n) S.selId = n.id; }
     }
     S.detHtml = false; pintarCont();
-    api('resumen', rq()).then(function (j) { S.res = j; pintarContadores(); }).catch(function () {});
+    resumenComparado().then(function (j) { S.res = j; pintarContadores(); }).catch(function () {});
   }
   document.addEventListener('keydown', function (ev) {
     if (S.tab !== 'exc' || modal.innerHTML || esMovil() || !S.yo || !document.getElementById('bdet')) return;
