@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a3d62">
-<title>CCTV en vivo · KDM y Starco · NWS</title>
+<title>CCTV en vivo · KDM, GUC, Starco y Bodega 18 · NWS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -19,32 +19,42 @@ header{background:linear-gradient(100deg,#082f4d,#0a3d62 35%,#0e8fc7 75%,#38b6ee
 .quien{font-size:13px;text-align:right}.quien button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
 .wrap{max-width:1360px;margin:0 auto;padding:18px 16px 48px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
-h3{font:700 16px "Public Sans",sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}h3 small{font:400 12.5px "Public Sans",sans-serif;color:var(--gray)}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-top:3px solid var(--cyan)}.kpi span{font-size:13px;color:var(--gray)}.kpi b{display:block;font:800 30px Montserrat,sans-serif;margin:2px 0}.kpi small{color:var(--gray);font-size:12.5px}
-.kpi.bad{border-top-color:var(--bad)}.kpi.bad b{color:var(--bad)}.kpi.good b{color:var(--good)}.kpi.warn{border-top-color:#e8890c}
-.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}.seg button{border:0;background:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--gray)}.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+h3{font:700 16px "Public Sans",sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}h3 small{font:400 12.5px "Public Sans",sans-serif;color:var(--gray)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-top:3px solid var(--cyan)}.kpi span{font-size:13px;color:var(--gray)}.kpi b{display:block;font:800 28px Montserrat,sans-serif;margin:2px 0}.kpi small{color:var(--gray);font-size:12.5px}
+.kpi.bad{border-top-color:var(--bad)}.kpi.bad b{color:var(--bad)}.kpi.good b{color:var(--good)}.kpi.warn{border-top-color:#e8890c}.kpi.warn b{color:var(--warn)}
+.tabs{display:flex;max-width:100%;min-width:0;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;overflow-x:auto;scrollbar-width:none}.tabs button{border:0;background:none;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--gray);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tabs button[aria-pressed=true]{background:var(--brand);color:#fff}.tabs .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.vivo{font-size:13px;color:var(--gray)}.vivo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:6px;animation:p 2s infinite}@keyframes p{50%{opacity:.35}}
-.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}.grid2>*{min-width:0}@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
 .plano{position:relative;background:#0b1f3a;border-radius:10px;overflow:hidden}.plano svg{display:block;width:100%;height:auto}
 .cam{cursor:pointer}.cam circle{stroke:#fff;stroke-width:2}.cam text{font:700 9px "Public Sans",sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
 .ley{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--gray);margin-top:8px}.ley span{display:flex;align-items:center;gap:6px}.ley i{width:11px;height:11px;border-radius:50%;display:inline-block}
 .nvrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.nvr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft)}.nvr h4{margin:0 0 2px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.nvr .sub{font-size:12.5px;color:var(--gray)}
+.nvr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);cursor:pointer}.nvr:hover{border-color:var(--cyan)}.nvr h4{margin:0 0 2px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.nvr .sub{font-size:12.5px;color:var(--gray)}
 .pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}.p-ok{background:var(--good-bg);color:var(--good)}.p-bad{background:var(--bad-bg);color:var(--bad)}.p-gris{background:#eef1f4;color:var(--gray)}.p-warn{background:var(--warn-bg);color:var(--warn)}
 .met{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;font-size:12.5px}.met div{background:#fff;border-radius:8px;padding:6px 8px}.met b{display:block;font-size:15px}
 .bar{height:6px;background:#e3e9ef;border-radius:3px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--cyan)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--gray);font-weight:600;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}td{padding:7px 8px;border-bottom:1px solid #edf2f6;vertical-align:top}
-tr.cl{cursor:pointer}tr.cl:hover td{background:#f4f9fc}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--gray);font-weight:600;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}td{padding:7px 8px;border-bottom:1px solid #edf2f6;vertical-align:middle}
+tr.cl{cursor:pointer}tr.cl:hover td{background:#f4f9fc}tr.off td{color:var(--muted)}
+.tw{overflow-x:auto}
 .nota{font-size:13px;color:var(--gray)}.vacio{color:var(--gray);font-size:14px;padding:8px 0}
 .login{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}.login label{display:grid;gap:4px;font-size:13px;color:var(--gray)}.login input{padding:10px 12px;border:1px solid var(--line);border-radius:10px}
-.b{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
-.ficha{position:fixed;inset:0;background:rgba(11,31,58,.45);display:flex;justify-content:flex-end;z-index:20}.ficha>div{width:min(440px,100%);background:#fff;height:100%;overflow:auto;padding:20px}
+.b{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}.b2{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--brand)}.b2:hover{border-color:var(--cyan)}
+.ficha{position:fixed;inset:0;background:rgba(11,31,58,.45);display:flex;justify-content:flex-end;z-index:20}.ficha>div{width:min(560px,100%);background:#fff;height:100%;overflow:auto;padding:20px}
 .ficha h2{font:800 20px Montserrat,sans-serif;margin:0 0 4px}.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:12px 0}.dl dt{color:var(--gray)}.dl dd{margin:0;font-weight:600}
+.alertas{display:grid;gap:8px}.al{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;font-size:14px;cursor:pointer}.al b{display:block}.al span{color:var(--gray);font-size:13px}.al.bad{background:var(--bad-bg)}.al.warn{background:var(--warn-bg)}.al.info{background:var(--soft)}
+.al i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px}.al.bad i{background:var(--bad)}.al.warn i{background:#e8890c}.al.info i{background:var(--cyan)}
+.ret{display:grid;grid-template-columns:minmax(150px,1.2fr) 3fr 70px;gap:8px 12px;align-items:center;font-size:13.5px}.ret .rb{position:relative;height:18px;background:#e9eff4;border-radius:5px;overflow:hidden}.ret .rb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.ret .rb em{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.ret .n{font-weight:600}.ret .n small{display:block;font-weight:400;color:var(--gray);font-size:12px}.ret .v{text-align:right;font-weight:700}
+.busca{padding:8px 12px;border:1px solid var(--line);border-radius:10px;width:240px;max-width:100%;background:#fff}@media(max-width:600px){.barra>div{width:100%}.busca{flex:1;width:auto}.kpi b{font-size:22px}}
+.inp{width:64px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tile{border:1px solid var(--line);border-left:4px solid #16a34a;border-radius:9px;padding:8px 10px;font-size:13px;background:#fff;cursor:pointer}.tile.caida{border-left-color:#dc2626;background:var(--bad-bg)}.tile b{display:block;font-size:13.5px}.tile span{color:var(--gray);font-size:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30}
 </style>
 </head>
 <body>
-<header><div class="top"><img src="logo-nws-blanco.png" alt="NWS"><span class="sep"></span><h1>CCTV en vivo<small>KDM y Starco · Quilicura</small></h1><div class="quien" id="quien"></div></div></header>
+<header><div class="top"><img src="logo-nws-blanco.png" alt="NWS"><span class="sep"></span><h1>CCTV en vivo<small>KDM · GUC · Starco · Bodega 18 SD</small></h1><div class="quien" id="quien"></div></div></header>
 <main class="wrap" id="app"><p class="nota">Cargando…</p></main>
 <div id="modal"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -53,16 +63,20 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:#f4f9fc}
   var URL_SB = 'https://camuxwyvvldqlmsmfbju.supabase.co', API = URL_SB + '/functions/v1/cctv-monitor';
   var sb = window.supabase.createClient(URL_SB, 'sb_publishable_jeJlfqULfC7x6iUZrXjl8A_8zB5oVAm', { auth: { storageKey: 'nws-cctv-vivo-sesion', persistSession: true, autoRefreshToken: true } });
   var TOKEN = '', app = document.getElementById('app'), modal = document.getElementById('modal'), TZ = 'America/Santiago';
+  var SITIOS = [{ id: 'kdm', n: 'KDM' }, { id: 'guc', n: 'GUC' }, { id: 'starco', n: 'Starco' }, { id: 'bodega18', n: 'Bodega 18 SD' }];
+  var META_DIAS = 30, MIN_DIAS = 15;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var fh = function (d) { return d ? new Date(d).toLocaleString('es-CL', { timeZone: TZ, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).replace(',', '') : '—'; };
   var dur = function (min) { min = Math.max(0, Math.round(min)); return min < 60 ? min + ' min' : min < 1440 ? Math.floor(min / 60) + ' h ' + (min % 60) + ' min' : Math.floor(min / 1440) + ' d ' + Math.floor(min % 1440 / 60) + ' h'; };
   var hace = function (d) { return d ? dur((Date.now() - new Date(d)) / 60000) : '—'; };
-  var S = { sitio: localStorage.getItem('nws-cctv-sitio') || 'kdm', D: null };
+  var nomSitio = function (id) { var s = SITIOS.find(function (x) { return x.id === id; }); return s ? s.n : id; };
+  var S = { vista: localStorage.getItem('nws-cctv-vista') || 'resumen', q: '', D: null };
 
   function api(accion, datos) {
     return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + TOKEN }, body: JSON.stringify(Object.assign({ accion: accion }, datos || {})) })
       .then(function (r) { return r.json().then(function (j) { if (j.login) { login(j.error); throw new Error(j.error); } if (!r.ok) throw new Error(j.error || 'Error'); return j; }); });
   }
+  function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
   function login(msg) {
     document.getElementById('quien').innerHTML = '';
     app.innerHTML = '<form class="login" id="fl"><h2 style="font:800 20px Montserrat,sans-serif;margin:0 0 6px">CCTV en vivo</h2><p class="nota" style="margin:0 0 14px">Ingresa con tu cuenta del ERP NWS.</p>' +
@@ -76,96 +90,238 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:#f4f9fc}
   function salir() { sb.auth.signOut().then(function () { login(''); }); }
 
   // ---------- datos derivados ----------
-  function sitioDe(nvrId) { return String(nvrId || '').split('-')[0]; }
-  function datos() {
-    var D = S.D, sitio = S.sitio;
-    var nvr = D.nvr.filter(function (n) { return n.sitio === sitio; });
+  function datos(sitio) {
+    var D = S.D;
+    var nvr = D.nvr.filter(function (n) { return !sitio || n.sitio === sitio; });
     var ids = nvr.map(function (n) { return n.id; });
-    var can = D.canales.filter(function (c) { return ids.indexOf(c.nvr_id) >= 0 && c.estado !== 'vacio'; });
-    var plano = (D.planos || []).find(function (p) { return p.sitio === sitio; });
+    var todos = D.canales.filter(function (c) { return ids.indexOf(c.nvr_id) >= 0 && c.estado !== 'vacio'; });
+    var can = todos.filter(function (c) { return !c.sin_uso; });
+    var plano = sitio ? (D.planos || []).find(function (p) { return p.sitio === sitio; }) : null;
     var porCam = {}; can.forEach(function (c) { if (c.cam_n != null) (porCam[c.cam_n] = porCam[c.cam_n] || []).push(c); });
-    var ev = D.eventos.filter(function (e) { return e.sitio === sitio; });
-    return { nvr: nvr, can: can, plano: plano, porCam: porCam, ev: ev };
+    var ev = D.eventos.filter(function (e) { return !sitio || e.sitio === sitio; });
+    return { nvr: nvr, can: can, todos: todos, plano: plano, porCam: porCam, ev: ev, cams: agrupar(can) };
+  }
+  // Una misma cámara puede grabarse en varios grabadores: se agrupan los canales por IP (cámara física).
+  function ipValida(ip) { return ip && !/^(0\.0\.0\.0|192\.168\.0\.0)$/.test(ip); }
+  function generico(n) { return !n || /^(ipc|ip ?camera\s*\d*|camera\s*\d+|canal\s*\d+|channel\s*\d+|d\d+)$/i.test(String(n).trim()); }
+  function agrupar(can) {
+    var m = {}, out = [];
+    can.forEach(function (c) { var k = ipValida(c.ip) ? c.ip : c.nvr_id + '|' + c.canal; if (!m[k]) { m[k] = { k: k, ip: ipValida(c.ip) ? c.ip : '', chans: [] }; out.push(m[k]); } m[k].chans.push(c); });
+    out.forEach(function (g) {
+      g.estado = g.chans.some(function (c) { return c.estado === 'ok'; }) ? 'ok' : 'caida';
+      var nom = g.chans.map(function (c) { return c.nombre; }).filter(function (x) { return !generico(x); });
+      g.nombre = nom[0] || g.chans[0].nombre || 'Canal ' + g.chans[0].canal;
+      var n = g.chans.map(function (c) { return c.cam_n; }).filter(function (x) { return x != null; }); g.cam_n = n.length ? n[0] : null;
+      g.desde = g.chans.map(function (c) { return c.desde; }).sort().pop();
+      g.keys = g.chans.map(function (c) { return c.nvr_id + '|' + c.canal; }).join(';');
+      g.donde = g.chans.map(function (c) { return corto(c.nvr_id) + ' c' + c.canal; }).join(' · ');
+    });
+    return out;
   }
   function estadoCam(n, X) { var cs = X.porCam[n]; if (!cs) return 'sin'; return cs.some(function (c) { return c.estado === 'ok'; }) ? 'ok' : 'caida'; }
   var COL = { ok: '#16a34a', caida: '#dc2626', sin: '#94a3b8' };
   function disp(c) { var m = (S.D.caido_min_30d || {})[c.nvr_id + '|' + c.canal] || 0; return Math.max(0, 100 - m / (30 * 1440) * 100); }
+  function nvrDe(id) { return S.D.nvr.find(function (n) { return n.id === id; }) || { id: id }; }
+  function corto(id) { var n = nvrDe(id); return n.ip ? n.ip.replace(/^192\.168\./, '') : id; }
+  function sinDisco(n) { return n.estado === 'ok' && (!n.discos || !n.discos.length || Number(n.capacidad_tb) === 0); }
+  // Grabadores que por diseño no graban (solo visualización): no se les exige retención.
+  function soloVer(n) { return /sin grabaci/i.test(n.nombre || ''); }
+
+  function alertas(X) {
+    var a = [];
+    X.nvr.forEach(function (n) {
+      var nom = esc(n.nombre || n.id) + ' · ' + nomSitio(n.sitio);
+      if (n.estado === 'falla' || n.estado === 'sin datos' && n.ultimo_reporte) a.push({ t: 'bad', h: 'Grabador sin respuesta', d: nom + ' · desde hace ' + hace(n.actualizado), nvr: n.id });
+      else if (n.estado === 'acceso') a.push({ t: 'warn', h: 'Falta el usuario de consulta', d: nom + ' · el servicio no puede leerlo', nvr: n.id });
+      if (sinDisco(n) && !soloVer(n)) a.push({ t: 'bad', h: 'Grabador sin disco: no graba', d: nom + ' · ' + (n.canales_total || 0) + ' cámaras se ven en vivo pero no quedan grabadas', nvr: n.id });
+      (n.discos || []).forEach(function (d) { if (['ok', 'idle', 'sleep'].indexOf(d.estado) < 0) a.push({ t: 'bad', h: 'Disco con problema', d: nom + ' · ' + esc(d.nombre) + ' ' + esc(d.estado), nvr: n.id }); });
+      if (n.estado === 'ok' && n.dias_grabacion != null && n.dias_grabacion < MIN_DIAS && !soloVer(n)) a.push({ t: 'warn', h: 'Retención baja: ' + Math.floor(n.dias_grabacion) + ' días', d: nom + ' · bajo el mínimo de ' + MIN_DIAS + ' días', nvr: n.id });
+    });
+    SITIOS.forEach(function (s) {
+      var c = datos(s.id).cams.filter(function (x) { return x.estado === 'caida'; });
+      if (c.length) a.push({ t: c.length > 3 ? 'bad' : 'warn', h: c.length + ' cámara' + (c.length === 1 ? '' : 's') + ' sin conexión en ' + s.n, d: c.slice(0, 4).map(function (x) { return esc(x.nombre || 'Canal ' + x.canal); }).join(', ') + (c.length > 4 ? '…' : ''), sitio: s.id });
+    });
+    return a.sort(function (x, y) { return (x.t === 'bad' ? 0 : 1) - (y.t === 'bad' ? 0 : 1); });
+  }
 
   // ---------- pintar ----------
-  function pintar() {
-    var X = datos(), D = S.D;
-    var nvrOk = X.nvr.filter(function (n) { return n.estado === 'ok'; }).length, conDatos = X.nvr.filter(function (n) { return n.ultimo_reporte; }).length;
-    var ok = X.can.filter(function (c) { return c.estado === 'ok'; }).length, caidas = X.can.filter(function (c) { return c.estado === 'caida'; });
-    var dias = X.nvr.filter(function (n) { return n.dias_grabacion != null && n.estado === 'ok'; }).map(function (n) { return Number(n.dias_grabacion); });
+  function tabs() {
+    var h = '<div class="tabs" id="tabs"><button data-v="resumen" aria-pressed="' + (S.vista === 'resumen') + '">Resumen</button>';
+    SITIOS.forEach(function (s) {
+      var X = datos(s.id), mal = X.cams.some(function (c) { return c.estado === 'caida'; }) || X.nvr.some(function (n) { return n.estado !== 'ok' || sinDisco(n) && !soloVer(n); });
+      h += '<button data-v="' + s.id + '" aria-pressed="' + (S.vista === s.id) + '"><span class="dot" style="background:' + (mal ? '#e8890c' : '#16a34a') + '"></span>' + s.n + '</button>';
+    });
+    return h + '</div>';
+  }
+  function kpis(X) {
+    var ok = X.cams.filter(function (c) { return c.estado === 'ok'; }).length, caidas = X.cams.length - ok;
+    var nvrOk = X.nvr.filter(function (n) { return n.estado === 'ok'; }).length;
+    var dias = X.nvr.filter(function (n) { return n.dias_grabacion != null && n.estado === 'ok' && !soloVer(n); }).map(function (n) { return Number(n.dias_grabacion); });
     var dmin = dias.length ? Math.min.apply(null, dias) : null;
     var dispProm = X.can.length ? X.can.reduce(function (s, c) { return s + disp(c); }, 0) / X.can.length : null;
-    var h = '<div class="barra"><div class="seg" id="sitio"><button data-s="kdm" aria-pressed="' + (S.sitio === 'kdm') + '">KDM</button><button data-s="starco" aria-pressed="' + (S.sitio === 'starco') + '">Starco</button></div>' +
-      '<div class="vivo"><i></i>Actualizado ' + fh(D.ahora) + ' · se refresca cada minuto</div></div>';
-    h += '<div class="kpis">' +
-      '<div class="kpi ' + (caidas.length ? 'bad' : 'good') + '"><span>Cámaras en línea</span><b>' + ok + ' / ' + X.can.length + '</b><small>' + (caidas.length ? caidas.length + ' sin conexión ahora' : 'todas conectadas') + '</small></div>' +
-      '<div class="kpi ' + (nvrOk < conDatos ? 'bad' : '') + '"><span>Grabadores (NVR)</span><b>' + nvrOk + ' / ' + X.nvr.length + '</b><small>' + (X.nvr.length - conDatos ? (X.nvr.length - conDatos) + ' aún sin monitoreo' : 'todos reportando') + '</small></div>' +
-      '<div class="kpi ' + (dmin != null && dmin < 15 ? 'warn' : '') + '"><span>Días de grabación</span><b>' + (dmin != null ? Math.floor(dmin) : '—') + '</b><small>el grabador con menos días</small></div>' +
-      '<div class="kpi"><span>Disponibilidad 30 días</span><b>' + (dispProm != null ? dispProm.toFixed(1) + '%' : '—') + '</b><small>promedio de las cámaras</small></div>' +
-      '<div class="kpi"><span>Fallas en 30 días</span><b>' + X.ev.filter(function (e) { return e.tipo === 'caida' || e.tipo === 'nvr_caido'; }).length + '</b><small>caídas de cámara o grabador</small></div></div>';
-    // plano + caídas activas
-    h += '<div class="grid2"><div class="panel"><h3>Plano<small>' + (X.plano ? 'toca una cámara para ver su ficha' : '') + '</small></h3>' + planoSvg(X) + '</div>';
-    h += '<div class="panel"><h3>Sin conexión ahora<small>' + caidas.length + '</small></h3>' + (caidas.length ? '<table><tr><th>Cámara</th><th>Grabador</th><th>Desde</th></tr>' + caidas.sort(function (a, b) { return new Date(a.desde) - new Date(b.desde); }).map(function (c) {
-      return '<tr class="cl" data-c="' + c.nvr_id + '|' + c.canal + '"><td><b>' + esc(c.nombre || 'Canal ' + c.canal) + '</b><br><span class="nota">' + esc(c.ip || '') + '</span></td><td>' + esc(c.nvr_id) + ' · c' + c.canal + '</td><td>' + hace(c.desde) + '</td></tr>'; }).join('') + '</table>' : '<p class="vacio">' + (X.can.length ? 'Todas las cámaras monitoreadas están conectadas.' : 'Aún no hay grabadores reportando.') + '</p>') + '</div></div>';
-    // NVR
-    h += '<div class="panel"><h3>Grabadores<small>' + X.nvr.length + ' NVR</small></h3><div class="nvrs">' + X.nvr.map(nvrCard).join('') + '</div></div>';
-    // historial
-    h += '<div class="panel"><h3>Historial<small>últimos 30 días</small></h3>' + (X.ev.length ? '<table><tr><th>Fecha</th><th>Evento</th><th>Duración</th></tr>' + X.ev.slice(0, 80).map(function (e) {
-      var t = { caida: ['Cámara caída', 'p-bad'], recupera: ['Recuperada', 'p-ok'], nvr_caido: ['Grabador sin respuesta', 'p-bad'], nvr_recupera: ['Grabador recuperado', 'p-ok'], disco: ['Disco', 'p-warn'] }[e.tipo] || [e.tipo, 'p-gris'];
-      return '<tr><td>' + fh(e.ts) + '</td><td><span class="pill ' + t[1] + '">' + t[0] + '</span> ' + esc(e.detalle || '') + '</td><td>' + (e.duracion_min != null ? dur(e.duracion_min) : '') + '</td></tr>'; }).join('') + '</table>' : '<p class="vacio">Sin eventos registrados todavía.</p>') + '</div>';
-    // canales sin vínculo con el plano
-    var sinVinc = X.can.filter(function (c) { return c.cam_n == null || (X.plano && !X.plano.datos.cams.some(function (p) { return p.n === c.cam_n; })); });
-    if (sinVinc.length) h += '<div class="panel"><h3>Canales sin cámara del plano<small>revisar el nombre del canal en el NVR</small></h3><table><tr><th>Grabador</th><th>Canal</th><th>Nombre en el NVR</th><th>IP</th><th>Estado</th></tr>' + sinVinc.map(function (c) {
-      return '<tr><td>' + esc(c.nvr_id) + '</td><td>' + c.canal + '</td><td>' + esc(c.nombre || '') + '</td><td>' + esc(c.ip || '') + '</td><td><span class="pill ' + (c.estado === 'ok' ? 'p-ok">En línea' : 'p-bad">Sin conexión') + '</span></td></tr>'; }).join('') + '</table></div>';
-    app.innerHTML = h;
-    app.querySelectorAll('#sitio button').forEach(function (b) { b.onclick = function () { S.sitio = b.dataset.s; localStorage.setItem('nws-cctv-sitio', S.sitio); pintar(); }; });
-    app.querySelectorAll('[data-n]').forEach(function (g) { g.onclick = function () { fichaCam(Number(g.dataset.n)); }; });
-    app.querySelectorAll('tr[data-c]').forEach(function (r) { r.onclick = function () { var c = X.can.find(function (x) { return x.nvr_id + '|' + x.canal === r.dataset.c; }); if (c && c.cam_n != null) fichaCam(c.cam_n); }; });
+    return '<div class="kpis">' +
+      '<div class="kpi ' + (caidas ? 'bad' : 'good') + '"><span>Cámaras en línea</span><b>' + ok + ' / ' + X.cams.length + '</b><small>' + (caidas ? caidas + ' sin conexión ahora' : 'todas conectadas') + (X.can.length > X.cams.length ? ' · ' + X.can.length + ' canales' : '') + '</small></div>' +
+      '<div class="kpi ' + (nvrOk < X.nvr.length ? 'warn' : 'good') + '"><span>Grabadores</span><b>' + nvrOk + ' / ' + X.nvr.length + '</b><small>' + (nvrOk < X.nvr.length ? (X.nvr.length - nvrOk) + ' con problema de lectura' : 'todos reportando') + '</small></div>' +
+      '<div class="kpi ' + (dmin != null && dmin < MIN_DIAS ? 'warn' : '') + '"><span>Retención mínima</span><b>' + (dmin != null ? Math.floor(dmin) + ' días' : '—') + '</b><small>grabador con menos días (meta ' + META_DIAS + ')</small></div>' +
+      '<div class="kpi"><span>Disponibilidad 30 días</span><b>' + (dispProm != null ? dispProm.toFixed(1) + '%' : '—') + '</b><small>promedio de las cámaras en uso</small></div></div>';
   }
+  function retencion(nvrs) {
+    var rows = nvrs.filter(function (n) { return n.estado === 'ok' || n.ultimo_reporte; });
+    if (!rows.length) return '<p class="vacio">Sin datos de grabadores.</p>';
+    return '<div class="ret">' + rows.map(function (n) {
+      var d = n.dias_grabacion != null ? Number(n.dias_grabacion) : null, sd = sinDisco(n), sv = soloVer(n);
+      var w = d != null ? Math.min(100, d / (META_DIAS * 1.6) * 100) : 0, col = sd ? '#dc2626' : d == null ? '#cbd5e1' : d < MIN_DIAS ? '#e8890c' : d < META_DIAS ? '#0e8fc7' : '#16a34a';
+      var v = sv ? 'no graba' : sd ? 'sin disco' : d != null ? Math.floor(d) + ' d' : 'por leer';
+      return '<div class="n">' + esc(n.nombre || n.id) + '<small>' + nomSitio(n.sitio) + ' · ' + (n.capacidad_tb != null ? n.capacidad_tb + ' TB' : '—') + ' · ' + (n.canales_total || 0) + ' cám.</small></div>' +
+        '<div class="rb"><i style="width:' + (sd ? 100 : w) + '%;background:' + col + (sd ? ';opacity:.25' : '') + '"></i><em style="left:' + (META_DIAS / (META_DIAS * 1.6) * 100) + '%" title="Meta ' + META_DIAS + ' días"></em></div><div class="v" style="color:' + (sd ? 'var(--bad)' : d != null && d < MIN_DIAS && !sv ? 'var(--warn)' : 'inherit') + '">' + v + '</div>';
+    }).join('') + '</div><div class="ley"><span><i style="background:#16a34a"></i>' + META_DIAS + ' días o más</span><span><i style="background:#0e8fc7"></i>' + MIN_DIAS + ' a ' + META_DIAS + '</span><span><i style="background:#e8890c"></i>menos de ' + MIN_DIAS + '</span><span>La línea marca la meta de ' + META_DIAS + ' días</span></div>';
+  }
+  function resumen() {
+    var X = datos(null), A = alertas(X);
+    var h = kpis(X);
+    h += '<div class="grid2"><div class="panel"><h3>Recintos<small>toca uno para ver su detalle</small></h3><div class="tw"><table><tr><th>Recinto</th><th>Cámaras</th><th>Grabadores</th><th>Retención mín.</th><th>Estado</th></tr>' + SITIOS.map(function (s) {
+      var Y = datos(s.id), ok = Y.cams.filter(function (c) { return c.estado === 'ok'; }).length, nOk = Y.nvr.filter(function (n) { return n.estado === 'ok'; }).length;
+      var ds = Y.nvr.filter(function (n) { return n.dias_grabacion != null && !soloVer(n); }).map(function (n) { return Number(n.dias_grabacion); });
+      var al = alertas(Y).length;
+      return '<tr class="cl" data-v="' + s.id + '"><td><b>' + s.n + '</b></td><td>' + ok + ' / ' + Y.cams.length + '</td><td>' + nOk + ' / ' + Y.nvr.length + '</td><td>' + (ds.length ? Math.floor(Math.min.apply(null, ds)) + ' días' : '—') + '</td><td>' + (al ? '<span class="pill p-warn">' + al + ' alerta' + (al === 1 ? '' : 's') + '</span>' : '<span class="pill p-ok">Normal</span>') + '</td></tr>';
+    }).join('') + '</table></div></div>';
+    h += '<div class="panel"><h3>Alertas activas<small>' + A.length + '</small></h3>' + (A.length ? '<div class="alertas">' + A.map(function (a) {
+      return '<div class="al ' + a.t + '" ' + (a.nvr ? 'data-nvr="' + a.nvr + '"' : 'data-v="' + a.sitio + '"') + '><i></i><div><b>' + a.h + '</b><span>' + a.d + '</span></div></div>'; }).join('') + '</div>' : '<p class="vacio">Sin alertas: todo funciona normal.</p>') + '</div></div>';
+    h += '<div class="panel"><h3>Días de grabación por grabador<small>cuántos días atrás se puede revisar</small></h3>' + retencion(X.nvr) + '</div>';
+    h += historial(X.ev, true);
+    return h;
+  }
+  function historial(ev, conSitio) {
+    return '<div class="panel"><h3>Historial<small>últimos 30 días</small></h3>' + (ev.length ? '<div class="tw"><table><tr><th>Fecha</th>' + (conSitio ? '<th>Recinto</th>' : '') + '<th>Evento</th><th>Duración</th></tr>' + ev.slice(0, 60).map(function (e) {
+      var t = { caida: ['Cámara caída', 'p-bad'], recupera: ['Recuperada', 'p-ok'], nvr_caido: ['Grabador sin respuesta', 'p-bad'], nvr_recupera: ['Grabador recuperado', 'p-ok'], disco: ['Disco', 'p-warn'], info: ['Nota', 'p-gris'] }[e.tipo] || [e.tipo, 'p-gris'];
+      return '<tr><td>' + fh(e.ts) + '</td>' + (conSitio ? '<td>' + nomSitio(e.sitio) + '</td>' : '') + '<td><span class="pill ' + t[1] + '">' + t[0] + '</span> ' + esc(String(e.detalle || '').replace(/ \| otra marca:.*$/, '').slice(0, 140)) + '</td><td>' + (e.duracion_min != null ? dur(e.duracion_min) : '') + '</td></tr>'; }).join('') + '</table></div>' : '<p class="vacio">Sin eventos registrados todavía.</p>') + '</div>';
+  }
+  function sitioVista(sitio) {
+    var X = datos(sitio), caidas = X.cams.filter(function (c) { return c.estado === 'caida'; });
+    var h = kpis(X);
+    var izq = X.plano ? '<div class="panel"><h3>Plano<small>toca una cámara para ver su ficha</small></h3>' + planoSvg(X) + '</div>'
+      : '<div class="panel"><h3>Cámaras<small>' + X.cams.length + ' en uso · toca una para ver su ficha</small></h3>' + tiles(X.cams) + '</div>';
+    h += '<div class="grid2">' + izq + '<div class="panel"><h3>Sin conexión ahora<small>' + caidas.length + '</small></h3>' + (caidas.length ? '<div class="tw"><table><tr><th>Cámara</th><th>Grabador</th><th>Desde</th></tr>' + caidas.sort(function (a, b) { return new Date(a.desde) - new Date(b.desde); }).map(function (c) {
+      return '<tr class="cl" data-c="' + c.chans[0].nvr_id + '|' + c.chans[0].canal + '"><td><b>' + esc(c.nombre) + '</b>' + (c.cam_n != null ? ' · N° ' + c.cam_n : '') + '<br><span class="nota">' + esc(c.ip || '') + '</span></td><td>' + esc(c.donde) + '</td><td>' + hace(c.desde) + '</td></tr>'; }).join('') + '</table></div>' : '<p class="vacio">' + (X.cams.length ? 'Todas las cámaras en uso están conectadas.' : 'Aún no hay grabadores reportando.') + '</p>') + '</div></div>';
+    h += '<div class="panel"><h3>Grabadores<small>toca uno para ver y ajustar sus canales</small></h3><div class="nvrs">' + X.nvr.map(nvrCard).join('') + '</div></div>';
+    h += '<div class="panel"><h3>Días de grabación</h3>' + retencion(X.nvr) + '</div>';
+    if (X.plano) {
+      var sinVinc = X.cams.filter(function (c) { return c.cam_n == null || !X.plano.datos.cams.some(function (p) { return p.n === c.cam_n; }); });
+      var nums = X.plano.datos.cams.map(function (p) { return p.n; }), usados = {}; X.can.forEach(function (c) { if (c.cam_n != null) usados[c.cam_n] = 1; });
+      var libres = nums.filter(function (n) { return !usados[n]; });
+      if (sinVinc.length) h += '<div class="panel"><h3>Cámaras sin N° del plano<small>' + sinVinc.length + ' cámaras · escribe el N° de la cámara del plano y pulsa Vincular</small></h3>' +
+        '<p class="nota" style="margin:-4px 0 10px">Cámaras del plano aún sin vincular: ' + (libres.length ? libres.join(', ') : 'ninguna') + '. Si una cámara se graba en varios grabadores, el N° se guarda en todos.</p><div class="tw" style="max-height:520px;overflow:auto"><table><tr><th>Cámara (nombre en el NVR)</th><th>IP</th><th>Grabadores</th><th>Estado</th><th>N° plano</th><th></th></tr>' + sinVinc.sort(function (a, b) { return (generico(a.nombre) ? 1 : 0) - (generico(b.nombre) ? 1 : 0) || String(a.ip).localeCompare(String(b.ip), 'es', { numeric: true }); }).map(function (c) {
+        return '<tr><td><b>' + esc(c.nombre) + '</b></td><td>' + esc(c.ip || '—') + '</td><td class="nota">' + esc(c.donde) + '</td><td><span class="pill ' + (c.estado === 'ok' ? 'p-ok">En línea' : 'p-bad">Sin conexión') + '</span></td>' +
+          '<td><input class="inp" inputmode="numeric" data-k="' + c.keys + '" placeholder="N°"></td><td style="white-space:nowrap"><button class="b2" data-vinc="' + c.keys + '">Vincular</button> <button class="b2" data-su="' + c.keys + '|1">Sin uso</button></td></tr>'; }).join('') + '</table></div></div>';
+    }
+    h += historial(X.ev, false);
+    return h;
+  }
+  function tiles(can) {
+    if (!can.length) return '<p class="vacio">Aún no hay cámaras reportando.</p>';
+    return '<div class="tiles">' + can.slice().sort(function (a, b) { return (a.estado === 'caida' ? 0 : 1) - (b.estado === 'caida' ? 0 : 1) || String(a.ip).localeCompare(String(b.ip), 'es', { numeric: true }); }).map(function (c) {
+      return '<div class="tile ' + (c.estado === 'caida' ? 'caida' : '') + '" data-c="' + c.chans[0].nvr_id + '|' + c.chans[0].canal + '"><b>' + esc(c.nombre) + '</b><span>' + esc(c.donde) + (c.ip ? ' · ' + esc(c.ip.replace(/^192\.168\./, '')) : '') + '</span></div>'; }).join('') + '</div>';
+  }
+  function pintar() {
+    if (S.vista !== 'resumen' && !SITIOS.some(function (s) { return s.id === S.vista; })) S.vista = 'resumen';
+    var h = '<div class="barra">' + tabs() + '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input class="busca" id="q" type="search" placeholder="Buscar cámara, N° o IP" value="' + esc(S.q) + '"><div class="vivo"><i></i>Actualizado ' + fh(S.D.ahora) + '</div></div></div>';
+    h += S.q ? buscar() : S.vista === 'resumen' ? resumen() : sitioVista(S.vista);
+    app.innerHTML = h;
+    enlazar();
+  }
+  function buscar() {
+    var q = S.q.toLowerCase(), X = datos(null);
+    var r = X.todos.filter(function (c) { return [c.nombre, c.ip, c.cam_n != null ? 'n' + c.cam_n : '', c.cam_n, nomSitio(nvrDe(c.nvr_id).sitio)].join(' ').toLowerCase().indexOf(q) >= 0 || String(c.cam_n) === q; });
+    return '<div class="panel"><h3>Resultados<small>' + r.length + ' canales</small></h3>' + (r.length ? '<div class="tw"><table><tr><th>Cámara</th><th>Recinto</th><th>Grabador</th><th>IP</th><th>Estado</th></tr>' + r.slice(0, 100).map(function (c) {
+      return '<tr class="cl' + (c.sin_uso ? ' off' : '') + '" data-c="' + c.nvr_id + '|' + c.canal + '"><td><b>' + esc(c.nombre || 'Canal ' + c.canal) + '</b>' + (c.cam_n != null ? ' · N° ' + c.cam_n : '') + '</td><td>' + nomSitio(nvrDe(c.nvr_id).sitio) + '</td><td>' + esc(corto(c.nvr_id)) + ' · c' + c.canal + '</td><td>' + esc(c.ip || '') + '</td><td>' + pillCanal(c) + '</td></tr>'; }).join('') + '</table></div>' : '<p class="vacio">Sin resultados.</p>') + '</div>';
+  }
+  function pillCanal(c) { return c.sin_uso ? '<span class="pill p-gris">Sin uso</span>' : '<span class="pill ' + (c.estado === 'ok' ? 'p-ok">En línea' : 'p-bad">Sin conexión') + '</span>'; }
+  function enlazar() {
+    app.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { S.vista = b.dataset.v; S.q = ''; localStorage.setItem('nws-cctv-vista', S.vista); pintar(); window.scrollTo(0, 0); }; });
+    var q = document.getElementById('q'); if (q) q.oninput = function () { S.q = q.value.trim(); var pos = q.selectionStart; pintar(); var q2 = document.getElementById('q'); q2.focus(); q2.setSelectionRange(pos, pos); };
+    app.querySelectorAll('[data-n]').forEach(function (g) { g.onclick = function () { fichaCam(Number(g.dataset.n)); }; });
+    app.querySelectorAll('[data-c]').forEach(function (r) { r.onclick = function () { fichaCanal(r.dataset.c); }; });
+    app.querySelectorAll('[data-nvr]').forEach(function (r) { r.onclick = function () { fichaNvr(r.dataset.nvr); }; });
+    enlazarAjustes(app);
+  }
+  function enlazarAjustes(root) {
+    root.querySelectorAll('[data-vinc]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation();
+      var k = b.dataset.vinc, inp = root.querySelector('input[data-k="' + k + '"]'), v = inp ? inp.value.trim() : '';
+      if (v !== '' && !/^\d{1,3}$/.test(v)) return toast('Escribe solo el número de la cámara.');
+      ajustar('vincular', k, { cam_n: v === '' ? null : Number(v) }, v === '' ? 'Vínculo quitado' : 'Canal vinculado a la cámara ' + v); }; });
+    root.querySelectorAll('[data-su]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var v = b.dataset.su, i = v.lastIndexOf('|');
+      ajustar('sin_uso', v.slice(0, i), { valor: v.slice(i + 1) === '1' }, v.slice(i + 1) === '1' ? 'Marcado sin uso' : 'Vuelve a monitorearse'); }; });
+  }
+  function ajustar(accion, keys, extra, msg) {
+    var lista = keys.split(';');
+    lista.reduce(function (pr, k) { var p = k.split('|');
+      return pr.then(function () { return api(accion, Object.assign({ nvr_id: p[0], canal: Number(p[1]) }, extra)).then(function (j) {
+        var c = S.D.canales.find(function (x) { return x.nvr_id === p[0] && x.canal === Number(p[1]); });
+        if (c) { c.cam_n = j.canal.cam_n; c.sin_uso = j.canal.sin_uso; } }); }); }, Promise.resolve())
+      .then(function () { toast(msg + (lista.length > 1 ? ' (' + lista.length + ' canales)' : '')); var abierta = modal.dataset.nvr; pintar(); if (abierta) fichaNvr(abierta); })
+      .catch(function (e) { toast('No se pudo guardar: ' + e.message); });
+  }
+
   function planoSvg(X) {
-    if (!X.plano) return '<p class="vacio">El plano se copia desde el ERP en el primer uso.</p>';
     var P = X.plano, d = P.datos, v = d.view || [0, 0, P.ancho || 1188, P.alto || 900];
-    var s = '<svg viewBox="' + v.join(' ') + '" role="img" aria-label="Plano CCTV con estado en vivo"><image href="' + esc(P.base_url) + '" x="0" y="0" width="' + (P.ancho || 1188) + '" height="' + (P.alto || 900) + '" opacity=".85"/>';
+    var s = '<div class="plano"><svg viewBox="' + v.join(' ') + '" role="img" aria-label="Plano CCTV con estado en vivo"><image href="' + esc(P.base_url) + '" x="0" y="0" width="' + (P.ancho || 1188) + '" height="' + (P.alto || 900) + '" opacity=".85"/>';
     d.cams.forEach(function (c) {
       var e = estadoCam(c.n, X), col = COL[e];
-      s += '<g class="cam" data-n="' + c.n + '"><title>Cámara ' + c.n + ' · ' + ({ ok: 'en línea', caida: 'sin conexión', sin: 'sin monitoreo todavía' })[e] + '</title>' +
+      s += '<g class="cam" data-n="' + c.n + '"><title>Cámara ' + c.n + ' · ' + ({ ok: 'en línea', caida: 'sin conexión', sin: 'sin canal vinculado' })[e] + '</title>' +
         (e === 'caida' ? '<circle cx="' + c.x + '" cy="' + c.y + '" r="15" fill="none" stroke="#dc2626" stroke-width="2"><animate attributeName="r" values="11;19;11" dur="1.6s" repeatCount="indefinite"/></circle>' : '') +
         '<circle cx="' + c.x + '" cy="' + c.y + '" r="10" fill="' + col + '"/><text x="' + c.x + '" y="' + (c.y + 3) + '">' + c.n + '</text></g>';
     });
-    return s + '</svg><div class="ley"><span><i style="background:#16a34a"></i>En línea</span><span><i style="background:#dc2626"></i>Sin conexión</span><span><i style="background:#94a3b8"></i>Sin monitoreo todavía (su grabador aún no reporta)</span></div>';
+    var vin = d.cams.filter(function (c) { return X.porCam[c.n]; }).length;
+    return s + '</svg></div><div class="ley"><span><i style="background:#16a34a"></i>En línea</span><span><i style="background:#dc2626"></i>Sin conexión</span><span><i style="background:#94a3b8"></i>Sin canal vinculado</span><span>' + vin + ' de ' + d.cams.length + ' cámaras del plano vinculadas a un canal</span></div>';
   }
   function nvrCard(n) {
-    var st = !n.ultimo_reporte ? ['Sin monitoreo', 'p-gris'] : n.estado === 'ok' ? ['En línea', 'p-ok'] : n.estado === 'falla' ? ['Sin respuesta', 'p-bad'] : n.estado === 'acceso' ? ['Falta usuario de consulta', 'p-warn'] : ['Sin reporte', 'p-warn'];
+    var st = !n.ultimo_reporte ? ['Sin monitoreo', 'p-gris'] : n.estado === 'ok' ? (sinDisco(n) && !soloVer(n) ? ['Sin disco', 'p-bad'] : ['En línea', 'p-ok']) : n.estado === 'falla' ? ['Sin respuesta', 'p-bad'] : n.estado === 'acceso' ? ['Falta usuario de consulta', 'p-warn'] : ['Sin reporte', 'p-warn'];
     var discos = (n.discos || []).map(function (d) { return d.tb + ' TB' + (d.estado !== 'ok' ? ' (' + esc(d.estado) + ')' : ''); }).join(' + ');
-    return '<div class="nvr"><h4>' + esc(n.nombre || n.id) + '<span class="pill ' + st[1] + '">' + st[0] + '</span></h4><div class="sub">' + esc([n.marca, n.modelo, n.ip].filter(Boolean).join(' · ')) + '</div>' +
-      (n.ultimo_reporte ? '<div class="met"><div>Cámaras<b>' + (n.canales_ok != null ? n.canales_ok + '/' + n.canales_total : '—') + '</b></div><div>Días grab.<b>' + (n.dias_grabacion != null ? Math.floor(n.dias_grabacion) : '—') + '</b></div><div>Procesador<b>' + (n.cpu != null ? n.cpu + '%' : '—') + '</b><div class="bar"><i style="width:' + (n.cpu || 0) + '%"></i></div></div>' +
-        '<div>Memoria<b>' + (n.mem != null ? n.mem + '%' : '—') + '</b></div><div>Red<b>' + (n.rx_mbps != null ? n.rx_mbps + ' Mb/s' : '—') + '</b></div><div>Discos<b style="font-size:12.5px">' + (discos || '—') + '</b></div></div>' +
-        '<div class="sub" style="margin-top:8px">Último reporte hace ' + hace(n.ultimo_reporte) + (n.error ? ' · ' + esc(n.error) : '') + '</div>' : '<div class="sub" style="margin-top:8px">Falta cargar el usuario de consulta en el servicio Edge CCTV.</div>') + '</div>';
+    return '<div class="nvr" data-nvr="' + n.id + '"><h4>' + esc(n.nombre || n.id) + '<span class="pill ' + st[1] + '">' + st[0] + '</span></h4><div class="sub">' + esc([n.marca, n.modelo, n.ip].filter(Boolean).join(' · ')) + '</div>' +
+      (n.ultimo_reporte ? '<div class="met"><div>Cámaras<b>' + (n.canales_ok != null ? n.canales_ok + '/' + n.canales_total : '—') + '</b></div><div>Días grab.<b>' + (soloVer(n) ? '—' : n.dias_grabacion != null ? Math.floor(n.dias_grabacion) : '—') + '</b></div><div>Procesador<b>' + (n.cpu != null ? n.cpu + '%' : '—') + '</b><div class="bar"><i style="width:' + (n.cpu || 0) + '%"></i></div></div>' +
+        '<div>Memoria<b>' + (n.mem != null ? n.mem + '%' : '—') + '</b></div><div>Red<b>' + (n.rx_mbps ? n.rx_mbps + ' Mb/s' : '—') + '</b></div><div>Discos<b style="font-size:12.5px">' + (discos || 'ninguno') + '</b></div></div>' +
+        '<div class="sub" style="margin-top:8px">Último reporte hace ' + hace(n.ultimo_reporte) + '</div>' : '<div class="sub" style="margin-top:8px">Falta cargar el usuario de consulta en el servicio Edge CCTV.</div>') + '</div>';
   }
-  function fichaCam(n) {
-    var X = datos(), cs = X.porCam[n] || [], pc = X.plano && X.plano.datos.cams.find(function (c) { return c.n === n; });
+  function abrir(h, nvr) { modal.innerHTML = h; modal.dataset.nvr = nvr || ''; document.getElementById('cerrar').onclick = cerrar; document.getElementById('fc').onclick = function (e) { if (e.target.id === 'fc') cerrar(); }; }
+  function cerrar() { modal.innerHTML = ''; modal.dataset.nvr = ''; }
+  function fichaNvr(id) {
+    var n = nvrDe(id), cs = S.D.canales.filter(function (c) { return c.nvr_id === id && c.estado !== 'vacio'; });
+    var h = '<div class="ficha" id="fc"><div><button class="b" id="cerrar" style="float:right">Cerrar</button><h2>' + esc(n.nombre || id) + '</h2><div class="nota">' + esc([nomSitio(n.sitio), n.marca, n.modelo, n.ip, n.firmware].filter(Boolean).join(' · ')) + '</div>' +
+      '<dl class="dl"><dt>Estado</dt><dd>' + esc(n.estado || '—') + (n.error ? ' · ' + esc(n.error).slice(0, 160) : '') + '</dd><dt>Discos</dt><dd>' + ((n.discos || []).map(function (d) { return esc(d.nombre) + ' ' + d.tb + ' TB (' + esc(d.estado) + ')'; }).join(', ') || 'ninguno') + '</dd><dt>Graba desde</dt><dd>' + fh(n.grabacion_desde) + (n.dias_grabacion != null ? ' · ' + Number(n.dias_grabacion).toFixed(1) + ' días' : '') + '</dd><dt>Último reporte</dt><dd>' + fh(n.ultimo_reporte) + '</dd></dl>' +
+      '<h3 style="margin-top:14px">Canales<small>' + cs.length + ' · N° de cámara del plano y uso</small></h3><div class="tw"><table><tr><th>Canal</th><th>Nombre / IP</th><th>Estado</th><th>N° plano</th><th></th></tr>' + cs.map(function (c) {
+        var k = c.nvr_id + '|' + c.canal;
+        return '<tr class="' + (c.sin_uso ? 'off' : '') + '"><td>' + c.canal + '</td><td><b>' + esc(c.nombre || '') + '</b><br><span class="nota">' + esc(c.ip || '') + '</span></td><td>' + pillCanal(c) + '</td>' +
+          '<td><input class="inp" inputmode="numeric" data-k="' + k + '" value="' + (c.cam_n != null ? c.cam_n : '') + '" placeholder="N°"></td><td style="white-space:nowrap"><button class="b2" data-vinc="' + k + '">Guardar N°</button> <button class="b2" data-su="' + k + '|' + (c.sin_uso ? '0' : '1') + '">' + (c.sin_uso ? 'Volver a usar' : 'Sin uso') + '</button></td></tr>'; }).join('') + '</table></div>' +
+      '<p class="nota">«Sin uso» saca el canal de los totales, del plano y de los avisos (por ejemplo, entradas libres de un DVR). El N° vincula el canal con la cámara del plano.</p></div></div>';
+    abrir(h, id); enlazarAjustes(modal);
+  }
+  function fichaCanal(k) {
+    var p = k.split('|'), c = S.D.canales.find(function (x) { return x.nvr_id === p[0] && x.canal === Number(p[1]); });
+    if (!c) return; if (c.cam_n != null && datos(nvrDe(c.nvr_id).sitio).plano) return fichaCam(c.cam_n, nvrDe(c.nvr_id).sitio);
+    abrir('<div class="ficha" id="fc"><div><button class="b" id="cerrar" style="float:right">Cerrar</button><h2>' + esc(c.nombre || 'Canal ' + c.canal) + '</h2><div class="nota">' + nomSitio(nvrDe(c.nvr_id).sitio) + '</div>' + detalleCanal(c) + eventosDe(function (e) { return e.nvr_id === c.nvr_id && e.canal === c.canal; }) + '</div></div>');
+  }
+  function detalleCanal(c) {
+    return '<dl class="dl"><dt>Estado</dt><dd>' + pillCanal(c) + ' desde hace ' + hace(c.desde) + '</dd><dt>Grabador</dt><dd>' + esc(nvrDe(c.nvr_id).nombre || c.nvr_id) + ' · canal ' + c.canal + '</dd><dt>Nombre en NVR</dt><dd>' + esc(c.nombre || '') + '</dd><dt>IP</dt><dd>' + esc(c.ip || '—') + '</dd><dt>Modelo</dt><dd>' + esc(c.modelo || '—') + '</dd>' +
+      '<dt>Video</dt><dd>' + esc([c.codec, c.resolucion, c.fps ? c.fps + ' cps' : '', c.kbps ? c.kbps + ' kb/s' : ''].filter(Boolean).join(' · ') || '—') + '</dd><dt>Disponibilidad 30 d</dt><dd>' + disp(c).toFixed(2) + '%</dd><dt>Visto por última vez</dt><dd>' + fh(c.ultimo_visto) + '</dd></dl>';
+  }
+  function eventosDe(f) { var evs = S.D.eventos.filter(f).slice(0, 20); return '<h3 style="margin-top:14px">Eventos</h3>' + (evs.length ? '<table>' + evs.map(function (e) { return '<tr><td>' + fh(e.ts) + '</td><td>' + esc(e.detalle || e.tipo) + '</td></tr>'; }).join('') + '</table>' : '<p class="vacio">Sin eventos en 30 días.</p>'); }
+  function fichaCam(n, sitio) {
+    sitio = sitio || S.vista; var X = datos(sitio), cs = X.porCam[n] || [], pc = X.plano && X.plano.datos.cams.find(function (c) { return c.n === n; });
     var sec = pc && pc.sec && X.plano.datos.sectors[pc.sec] ? X.plano.datos.sectors[pc.sec].name : (pc && pc.sec ? 'Sector ' + pc.sec : '—');
-    var evs = X.ev.filter(function (e) { return e.cam_n === n; }).slice(0, 20);
-    var h = '<div class="ficha" id="fc"><div><button class="b" id="cerrar" style="float:right">Cerrar</button><h2>Cámara ' + n + '</h2><div class="nota">' + esc(sec) + (pc && pc.status && pc.status !== 'ok' ? ' · plano: ' + ({ falla: 'en falla', cambio: 'requiere reemplazo' })[pc.status] : '') + '</div>';
-    if (!cs.length) h += '<p class="vacio">Esta cámara todavía no aparece en ningún grabador monitoreado.</p>';
-    cs.forEach(function (c) {
-      h += '<dl class="dl"><dt>Estado</dt><dd><span class="pill ' + (c.estado === 'ok' ? 'p-ok">En línea' : 'p-bad">Sin conexión') + '</span> desde hace ' + hace(c.desde) + '</dd><dt>Grabador</dt><dd>' + esc(c.nvr_id) + ' · canal ' + c.canal + '</dd><dt>Nombre en NVR</dt><dd>' + esc(c.nombre || '') + '</dd><dt>IP</dt><dd>' + esc(c.ip || '—') + '</dd><dt>Modelo</dt><dd>' + esc(c.modelo || '—') + '</dd>' +
-        '<dt>Video</dt><dd>' + esc([c.codec, c.resolucion, c.fps ? c.fps + ' cps' : '', c.kbps ? c.kbps + ' kb/s' : ''].filter(Boolean).join(' · ') || '—') + '</dd><dt>Disponibilidad 30 d</dt><dd>' + disp(c).toFixed(2) + '%</dd><dt>Visto por última vez</dt><dd>' + fh(c.ultimo_visto) + '</dd></dl>';
-    });
-    h += '<h3 style="margin-top:14px">Eventos</h3>' + (evs.length ? '<table>' + evs.map(function (e) { return '<tr><td>' + fh(e.ts) + '</td><td>' + esc(e.detalle || e.tipo) + '</td></tr>'; }).join('') + '</table>' : '<p class="vacio">Sin eventos en 30 días.</p>') + '</div></div>';
-    modal.innerHTML = h;
-    document.getElementById('cerrar').onclick = function () { modal.innerHTML = ''; };
-    document.getElementById('fc').onclick = function (e) { if (e.target.id === 'fc') modal.innerHTML = ''; };
+    var h = '<div class="ficha" id="fc"><div><button class="b" id="cerrar" style="float:right">Cerrar</button><h2>Cámara ' + n + '</h2><div class="nota">' + nomSitio(sitio) + ' · ' + esc(sec) + (pc && pc.status && pc.status !== 'ok' ? ' · plano: ' + ({ falla: 'en falla', cambio: 'requiere reemplazo' })[pc.status] : '') + '</div>';
+    if (!cs.length) h += '<p class="vacio">Esta cámara del plano todavía no está vinculada a un canal. Ábrela en «Canales sin cámara del plano» o en la ficha de su grabador y escribe el N° ' + n + '.</p>';
+    cs.forEach(function (c) { h += detalleCanal(c); });
+    h += eventosDe(function (e) { return e.sitio === sitio && e.cam_n === n; }) + '</div></div>';
+    abrir(h);
   }
   var T = null;
   function cargar() {
     sb.auth.getSession().then(function (r) { if (r.data.session) TOKEN = r.data.session.access_token;
       document.getElementById('quien').innerHTML = esc(r.data.session ? r.data.session.user.email : '') + ' · <button id="out">salir</button>'; document.getElementById('out').onclick = salir;
-      return api('estado'); }).then(function (j) { S.D = j; pintar(); clearTimeout(T); T = setTimeout(cargar, 60000); })
+      return api('estado'); }).then(function (j) {
+        S.D = j; var foco = document.activeElement && document.activeElement.tagName === 'INPUT';
+        if (!foco && !modal.innerHTML) pintar(); else if (!foco && modal.dataset.nvr) { pintar(); fichaNvr(modal.dataset.nvr); }
+        clearTimeout(T); T = setTimeout(cargar, 60000); })
       .catch(function (e) { if (!/sesi/i.test(e.message)) app.innerHTML = '<p class="nota">No se pudo cargar: ' + esc(e.message) + '</p>'; });
   }
   sb.auth.getSession().then(function (r) { if (r.data.session) { TOKEN = r.data.session.access_token; cargar(); } else login(''); });
