@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<title>Propuesta NWS · CCTV solar con 4G · Planta de áridos Rungue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../_propuesta/propuesta.css">
+</head>
+<body>
+<script>
+window.PROPUESTA = {
+  numero: 'NWS-COT-EJOHN-2026-01', erp: 'COT-2026-9914',
+  fecha: '18 de diciembre de 2026 · preliminar', validez: '15 de enero de 2027',
+  cliente: 'Edward John · Planta de áridos, Rungue (Tiltil)', contacto_cliente: 'Edward John',
+  linea: 'Seguridad · CCTV',
+  titulo: 'Su planta vigilada 24/7, sin red eléctrica ni internet fijo.',
+  bajada: '5 cámaras con inteligencia artificial en 2 postes solares autónomos, con grabación en el sitio, conexión 4G Claro y alertas de intrusión al celular.',
+  resumen: [
+    { t: 'Lo que necesita', d: 'Vigilar la zona de trabajo de la planta de áridos en Rungue (aprox. 2.000 m², hasta 100 m entre puntos), con maquinaria en el lugar, sin energía eléctrica ni wifi y con señal Claro.' },
+    { t: 'Lo que proponemos', d: '2 postes de 6 m, cada uno con su sistema solar y batería de litio. El poste principal concentra la grabación y la salida a internet por 4G; el secundario se conecta a él por enlace inalámbrico, así se usa un solo plan de datos.' },
+    { t: 'Lo que obtiene', d: 'Operación continua 24/7, unos 30 días de grabación, alertas de personas y vehículos al celular y visualización en vivo desde la aplicación.' }
+  ],
+  solucion: {
+    titulo: '2 postes solares, 5 cámaras y un solo chip 4G',
+    bajada: 'P1 se ubica junto al acceso desde la ruta G-16 y P2 en el extremo sur, cerca del estero, a unos 63 m entre sí. Las ubicaciones son preliminares, sobre imagen satelital, y se confirman en la visita técnica. Vea el plano satelital interactivo en la portada o en la sección de documentos.',
+    bloques: [
+      { nombre: 'Cámaras con IA', sub: 'Dahua 4 MP WizSense, IR 50 m', cifra: 5, unidad: 'cámaras',
+        incluye: ['C1 acceso desde la ruta G-16', 'C2 patio oeste y acopio · C3 camino interior noreste', 'C4 maquinaria y centro del patio · C5 borde sur hacia el estero', 'Detección de personas y vehículos con alerta al celular'] },
+      { nombre: 'Energía solar autónoma', sub: 'Un sistema independiente por poste', cifra: '2,5', unidad: 'días sin sol',
+        incluye: ['P1: 1.100 W de paneles y batería de litio de 2,56 kWh (consumo aprox. 40 W)', 'P2: 550 W de paneles y batería de litio de 1,28 kWh (consumo aprox. 19 W)', 'En invierno los paneles generan cerca del doble del consumo diario', 'Si la batería se agota, el sistema se protege y se reactiva solo al volver el sol, sin perder lo grabado'] },
+      { nombre: 'Grabación y conexión', sub: 'NVR en el poste principal', cifra: 30, unidad: 'días de grabación',
+        incluye: ['NVR Dahua 12 V con disco de 4 TB, grabación continua', 'Hasta 45 a 60 días con H.265+ en escenas de poco movimiento', 'Router 4G exterior Claro (un solo plan de datos)', 'Enlace inalámbrico 5 GHz entre los postes'] }
+    ]
+  },
+  plan: [
+    { t: 'Solicitud y datos del sitio', d: 'Ubicación, superficie, compañía con señal y necesidades de alerta.', estado: 'hecho' },
+    { t: 'Propuesta preliminar', d: 'Esta propuesta con plano satelital de ubicaciones.', estado: 'ahora' },
+    { t: 'Visita técnica', d: 'Ubicación de postes, medición de señal Claro y línea de vista del enlace.' },
+    { t: 'Cotización definitiva y aceptación', d: 'Ajuste de cantidades según la visita.' },
+    { t: 'Instalación', d: '10 días hábiles desde la aceptación, sujeto a stock.' },
+    { t: 'Entrega', d: 'Pruebas de funcionamiento y autonomía, y capacitación de uso de la aplicación.' }
+  ],
+  inversion: {
+    titulo: 'Inversión',
+    bajada: 'Valores netos en pesos chilenos, iguales a la cotización NWS-COT-EJOHN-2026-01. El adicional se puede marcar para ver el total con él.',
+    grupos: [
+      { id: 'cam', nombre: 'A. Cámaras y grabación', detalle: '5 cámaras con IA y grabador NVR', pago: 'unico',
+        items: [['Cámara bullet Dahua 4 MP WizSense IR 50 m · HFW3441EP-S-S2', 5, 101286], ['Grabador NVR Dahua 8 canales WizSense, alimentación 12 V DC', 1, 135000], ['Disco duro 4 TB Seagate SkyHawk para videovigilancia 24/7', 1, 207800], ['Switch PoE industrial 4 + 2 puertos, entrada 12–48 V DC', 2, 95000]] },
+      { id: 'red', nombre: 'B. Conectividad 4G y enlace inalámbrico', detalle: 'Un solo plan de datos Claro', pago: 'unico',
+        items: [['Router 4G LTE exterior MikroTik SXT LTE6 (chip Claro)', 1, 120000], ['Kit enlace inalámbrico 5 GHz punto a punto, par AP + CPE', 1, 126000]] },
+      { id: 'sol', nombre: 'C. Energía solar autónoma', detalle: 'Un sistema por poste', pago: 'unico',
+        items: [['Panel solar monocristalino 550 W', 3, 130000], ['Batería de litio LiFePO4 24 V 100 Ah (2,56 kWh) · poste principal', 1, 750000], ['Batería de litio LiFePO4 12 V 100 Ah (1,28 kWh) · poste secundario', 1, 380000], ['Controlador MPPT con monitoreo Bluetooth, protecciones DC, conversores y cableado (por poste)', 2, 270000]] },
+      { id: 'pos', nombre: 'D. Postación y montaje', detalle: '2 postes de 6 m', pago: 'unico',
+        items: [['Poste galvanizado 6 m con fundación de hormigón, anclaje y estructura para paneles', 2, 545000], ['Gabinete exterior IP66 con bandeja (baterías y equipos)', 2, 216000], ['Soporte de poste para cámara', 5, 54000], ['Cable UTP Cat6 exterior y canalización en poste (m)', 40, 3500]] },
+      { id: 'srv', nombre: 'E. Servicios', detalle: 'Instalación, configuración y entrega', pago: 'unico',
+        items: [['Instalación, orientación y configuración de cámara', 5, 65000], ['Montaje e instalación de sistema solar', 2, 180000], ['Configuración del NVR, reglas de IA y acceso desde el celular', 1, 250000], ['Instalación del enlace inalámbrico y configuración del router 4G', 1, 200000], ['Traslado de equipos y personal a Rungue', 1, 150000], ['Pruebas de autonomía, entrega y capacitación', 1, 80000]] },
+      { id: 'bat', nombre: 'F. Adicional · segunda batería en el poste principal', detalle: 'Autonomía sin sol de aprox. 2,5 a 5 días', pago: 'unico', opcional: true, marcado: false,
+        items: [['Batería LiFePO4 24 V 100 Ah adicional, instalada en paralelo y configurada', 1, 750000]] }
+    ],
+    nota_unico: 'Forma de pago: 50 % al aceptar y 50 % contra entrega del sistema funcionando. El plan de datos Claro se contrata aparte, a nombre del cliente.'
+  },
+  porque: [
+    { v: '16 años', d: 'en telecomunicaciones, redes y seguridad' },
+    { v: 'IA', d: 'configuramos alertas de intrusión, no solo grabación' },
+    { v: 'Dahua · MikroTik', d: 'partners con soporte y repuestos en Chile' },
+    { v: 'Tiltil', d: 'atención en terreno, con trabajos frecuentes en la comuna' }
+  ],
+  condiciones: [
+    ['Forma de pago', '50 % al aceptar la cotización y 50 % contra entrega del sistema funcionando.'],
+    ['Plazo', '10 días hábiles desde la aceptación, sujeto a disponibilidad de stock.'],
+    ['Garantía', '12 meses en instalación y servicios; equipos, paneles y baterías según fabricante.'],
+    ['Mantención recomendada', 'Limpieza mensual de los paneles: el polvo de la planta puede reducir la generación entre 20 y 40 %.'],
+    ['No incluye', 'Plan de datos Claro, obras civiles distintas a la fundación de los postes, cierre perimetral, iluminación y monitoreo por central de alarmas.'],
+    ['Validez', '30 días desde la emisión. Valores netos más IVA. Valor preliminar, sujeto a visita técnica.']
+  ],
+  docs_portada: [
+    { nombre: 'Plano satelital de ubicaciones', url: 'satelital/' },
+    { nombre: 'Cotización en PDF', url: 'NWS-COT-EJOHN-2026-01.pdf' }
+  ],
+  documentos: [
+    { nombre: 'Cotización en PDF', url: 'NWS-COT-EJOHN-2026-01.pdf' },
+    { nombre: 'Plano satelital de ubicaciones (interactivo)', url: 'satelital/' }
+  ],
+  aceptar_texto: 'Al aceptar, Edward John autoriza a NWS a coordinar la visita técnica y la instalación.',
+  nws: { nombre: 'Jerry Lolandes', cargo: 'Jefe de Proyecto', email: 'jlolandes@nws.cl', fono: '+56 9 9327 5874', wa: '56993275874' }
+};
+</script>
+<script src="../_propuesta/propuesta.js"></script>
+</body>
+</html>
