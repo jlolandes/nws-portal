@@ -14,28 +14,29 @@ h1{font-size:18px;margin:0}header p{margin:3px 0 0;color:#b8c6dd;font-size:13px}
 .ttl{color:#0b1f3a;font:13px/1.45 Inter,sans-serif}.ttl b{display:block;font-size:14px}
 @media(max-width:600px){#map{top:84px}.lg{font-size:12px;max-width:230px}}
 </style></head><body>
-<header><div><h1>Plano satelital · CCTV solar con 4G · Planta de áridos Rungue</h1><p>NWS-COT-EJOHN-2026-01 · Edward John · Rungue, Tiltil · −33.008744, −70.897210 · ubicaciones preliminares, a confirmar en visita técnica</p></div></header>
+<header><div><h1>Plano satelital · CCTV solar con 4G · Planta de áridos Rungue</h1><p>NWS-COT-EJOHN-2026-01 Rev. 2 · Edward John · Rungue, Tiltil · −33.008744, −70.897210 · ubicaciones preliminares, a confirmar en visita técnica</p></div></header>
 <div id="map"></div>
 <div class="lg"><b>Leyenda</b><br>
 <i style="background:#f5a623"></i>Zona de trabajo a cubrir (aprox.)<br>
-<i style="background:#1aa3e0"></i>Cámaras Dahua 4 MP WizSense, IR 50 m (C1–C5)<br>
+<i style="background:#1aa3e0"></i>X-Spans 8 MP + PTZ 4 MP (X1, X2) · bullet 4 MP (B1)<br>
 <i style="background:#e5484d"></i>Postes de 6 m con sistema solar autónomo<br>
 <i style="background:#7c4dff"></i>Enlace inalámbrico 5 GHz P1 ↔ P2<br>
-P1: NVR, router 4G Claro, 3 cámaras · P2: 2 cámaras</div>
+P1: NVR, router 4G Claro, X1 y B1 · P2: X2</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const map=L.map('map',{zoomControl:true,attributionControl:true}).setView([-33.00890,-70.89730],19);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:17,attribution:'Imagen © Esri, Maxar · Propuesta NWS'}).addTo(map);
 const pin=(ll,txt,col,tip,info,dir='right')=>L.marker(ll,{icon:L.divIcon({className:'pin',html:`<div style="background:${col}">${txt}</div>`,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map).bindTooltip(tip,{permanent:true,direction:dir,offset:[dir=='left'?-14:14,0],className:'lbl'}).bindPopup(`<div class="ttl">${info}</div>`);
 L.polygon([[-33.008668,-70.897526],[-33.008623,-70.897419],[-33.008555,-70.897071],[-33.008668,-70.896937],[-33.008937,-70.89683],[-33.009049,-70.897071],[-33.009229,-70.897285],[-33.009319,-70.897553],[-33.009274,-70.897713],[-33.009005,-70.897606]],{color:'#f5a623',weight:2,fillOpacity:.12,dashArray:'6 4'}).addTo(map);L.tooltip({permanent:true,direction:'center',className:'lbl'}).setLatLng([-33.00876,-70.89697]).setContent('Zona de trabajo · planta de áridos').addTo(map);
+const fov2=(c,deg,r,sp,col)=>{const p=[c];for(let a=deg-sp/2;a<=deg+sp/2;a+=5){const q=a*Math.PI/180;p.push([c[0]+r*Math.cos(q)/111320,c[1]+r*Math.sin(q)/(111320*Math.cos(c[0]*Math.PI/180))])}L.polygon(p,{color:col,weight:1,fillOpacity:.14,interactive:false}).addTo(map)};
 const fov=(c,deg,r,col)=>{const p=[c];for(let a=deg-40;a<=deg+40;a+=5){const t=a*Math.PI/180;p.push([c[0]+r*Math.cos(t)/111320,c[1]+r*Math.sin(t)/(111320*Math.cos(c[0]*Math.PI/180))])}L.polygon(p,{color:col,weight:1,fillOpacity:.16,interactive:false}).addTo(map)};
 const P1=[-33.008656,-70.897419],P2=[-33.009207,-70.897499];
 const off=(c,deg,m)=>{const t=deg*Math.PI/180;return[c[0]+m*Math.cos(t)/111320,c[1]+m*Math.sin(t)/(111320*Math.cos(c[0]*Math.PI/180))]};
-const cams=[[P1,'C1',305,'Acceso desde la ruta G-16'],[P1,'C2',205,'Patio oeste y acopio'],[P1,'C3',60,'Camino interior noreste'],[P2,'C4',40,'Maquinaria y centro del patio'],[P2,'C5',100,'Borde sur, hacia el estero']];
-const cam='Dahua 4 MP WizSense HFW3441EP-S-S2 · IR 50 m · detección IA de personas y vehículos con alerta al celular';
-cams.forEach(([p,n,a,t])=>{fov(p,a,40,'#1aa3e0');pin(off(p,a,18),n,'#1aa3e0',`${n} · ${t}`,`<b>${n} · ${t}</b>`+cam,a>180?'left':'right')});
-L.circleMarker(P1,{radius:9,color:'#fff',weight:2,fillColor:'#e5484d',fillOpacity:1}).addTo(map).bindTooltip('P1 · poste principal',{permanent:true,direction:'top',offset:[0,-10],className:'lbl'}).bindPopup('<div class="ttl"><b>Poste principal P1 · 6 m</b>3 cámaras, grabador NVR con disco 4 TB, router 4G Claro, radio del enlace y sistema solar de 1.100 W con batería de litio de 2,56 kWh.</div>');
-L.circleMarker(P2,{radius:9,color:'#fff',weight:2,fillColor:'#e5484d',fillOpacity:1}).addTo(map).bindTooltip('P2 · poste secundario',{permanent:true,direction:'bottom',offset:[0,10],className:'lbl'}).bindPopup('<div class="ttl"><b>Poste secundario P2 · 6 m</b>2 cámaras, radio del enlace y sistema solar de 550 W con batería de litio de 1,28 kWh.</div>');
+const cams=[[P1,'X1',180,'X-Spans · patio y acopio',180,50],[P1,'B1',305,'Bullet · acceso desde la ruta G-16',80,40],[P2,'X2',35,'X-Spans · maquinaria y borde del estero',180,50]];
+const info={X1:'Dahua X-Spans SDT3E410 · panorámica 180° de 8 MP + PTZ 4 MP zoom 10× con seguimiento automático · IR 70 m',X2:'Dahua X-Spans SDT3E410 · panorámica 180° de 8 MP + PTZ 4 MP zoom 10× con seguimiento automático · IR 70 m',B1:'Dahua 4 MP WizSense HFW3441EP-S-S2 · IR 50 m · detección IA de personas y vehículos'};
+cams.forEach(([p,n,a,t,sp,r])=>{fov2(p,a,r,sp,'#1aa3e0');pin(off(p,a,16),n,'#1aa3e0',`${n} · ${t}`,`<b>${n} · ${t}</b>`+info[n],a>180||a<0?'left':'right')});
+L.circleMarker(P1,{radius:9,color:'#fff',weight:2,fillColor:'#e5484d',fillOpacity:1}).addTo(map).bindTooltip('P1 · poste principal',{permanent:true,direction:'top',offset:[0,-10],className:'lbl'}).bindPopup('<div class="ttl"><b>Poste principal P1 · 6 m</b>cámara X-Spans X1, bullet B1, grabador NVR con disco 4 TB, router 4G Claro, radio del enlace y sistema solar de 1.100 W con batería de litio de 2,56 kWh.</div>');
+L.circleMarker(P2,{radius:9,color:'#fff',weight:2,fillColor:'#e5484d',fillOpacity:1}).addTo(map).bindTooltip('P2 · poste secundario',{permanent:true,direction:'bottom',offset:[0,10],className:'lbl'}).bindPopup('<div class="ttl"><b>Poste secundario P2 · 6 m</b>cámara X-Spans X2, radio del enlace y sistema solar de 550 W con batería de litio de 2,56 kWh.</div>');
 const d=Math.round(map.distance(P1,P2));
 L.polyline([P1,P2],{color:'#7c4dff',weight:4,dashArray:'8 6'}).addTo(map).bindTooltip(`Enlace 5 GHz · ≈${d} m`,{permanent:true,direction:'left',className:'lbl'});
 </script></body></html>
