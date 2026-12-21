@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<title>Propuesta NWS · KDM · Barrera con lector de patentes acceso gerencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../_propuesta/propuesta.css">
+</head>
+<body>
+<script>
+window.PROPUESTA = {
+  numero: 'NWS-COT-KDM-2026-16', erp: 'COT-2026-9915',
+  fecha: '20 de diciembre de 2026 · Rev. 2', validez: '19 de enero de 2027',
+  cliente: 'KDM S.A. · Acceso gerencia, costado caseta', contacto_cliente: 'José Moreno',
+  linea: 'Seguridad · Control de acceso vehicular',
+  titulo: 'Un segundo ingreso de gerencia que abre solo para quien corresponde y registra cada entrada y salida.',
+  bajada: 'Barrera vehicular ZKTeco con dos cámaras lectoras de patentes (entrada y salida), conectada por el enlace PTP de la caseta y respaldada con UPS ante cortes de energía.',
+  docs_portada: [
+    { nombre: 'Cotización PDF', url: 'NWS-COT-KDM-2026-16.pdf' },
+    { nombre: 'Video de la solución', url: 'animacion.mp4' },
+    { nombre: 'Presentación', url: 'presentacion/' }
+  ],
+  resumen: [
+    { t: 'Lo que necesita', d: 'Habilitar un segundo ingreso para gerencia al costado de la caseta, con barrera y lectura de patentes, sin depender de que el guardia abra cada vez.' },
+    { t: 'Lo que proponemos', d: 'Barrera ZKTeco con pluma LED de 6 m, cámara LPR de entrada y cámara LPR de salida en un poste junto al gabinete, espiras de seguridad y salida, switch PoE en la caseta sobre el enlace PTP existente y UPS online de 1 kVA.' },
+    { t: 'Lo que obtiene', d: 'Apertura automática para patentes autorizadas, apertura desde la caseta para visitas, registro de cada entrada y salida con foto, patente y hora, y operación continua ante un corte de energía.' }
+  ],
+  solucion: {
+    titulo: 'Barrera y lectura de patentes en el acceso de gerencia',
+    bajada: 'La barrera va al lado izquierdo, junto a la caseta, con la pluma hasta la solera del cerco vivo. Las dos cámaras LPR van en un poste junto al gabinete, fuera del paso peatonal: una mira hacia el acceso y la otra hacia el interior. Vea el video de la solución sobre la imagen real de la cámara 110.',
+    bloques: [
+      { nombre: 'Barrera', sub: 'ZKTeco ProBG3060L-LED', cifra: 6, unidad: 'm de pluma',
+        incluye: ['Servomotor 24 V DC, apertura en 4,5 s', 'Pluma LED rojo/verde y apoyo fijo', 'Espira de seguridad y fotocelda: la pluma no baja sobre un vehículo', 'Pulsador de apertura en la caseta para visitas'] },
+      { nombre: 'Lectura de patentes', sub: 'ZKTeco ZK-BL-852Q38A-LP', cifra: 2, unidad: 'cámaras LPR',
+        incluye: ['Cámara de entrada: lista blanca y apertura automática', 'Cámara de salida: registro de patente y hora', 'Espira de salida para apertura automática', 'Integración al NVR de KDM'] },
+      { nombre: 'Red y energía', sub: 'Caseta con enlace PTP', cifra: 1, unidad: 'kVA de respaldo',
+        incluye: ['Switch PoE gigabit de 8 puertos en la caseta', 'Verificación del enlace PTP con las 2 cámaras existentes', 'UPS online para barrera, cámaras, switch y radio PTP', 'Canalización y circuito eléctrico dedicado'] }
+    ]
+  },
+  plan: [
+    { t: 'Solicitud y revisión del punto', d: 'Video del acceso (17-12) y revisión con la cámara 110 del NVR KDM Quilicura.', estado: 'hecho' },
+    { t: 'Propuesta', d: 'Esta propuesta con cotización y video de la solución.', estado: 'ahora' },
+    { t: 'Visita técnica', d: 'Medición del acceso, ubicación del gabinete y prueba del enlace PTP.' },
+    { t: 'Instalación', d: '7 días hábiles desde la orden de compra; 2 días de trabajo en terreno.' },
+    { t: 'Puesta en marcha', d: 'Carga de la lista blanca, pruebas de entrada, visita, salida y corte de energía.' },
+    { t: 'Entrega', d: 'Capacitación a guardias y documentación.' }
+  ],
+  inversion: {
+    titulo: 'Inversión',
+    bajada: 'Valores netos en pesos chilenos, iguales a la cotización NWS-COT-KDM-2026-16. Los servicios adicionales se pueden marcar o desmarcar; el portal NWS viene marcado por ser la opción recomendada.',
+    grupos: [
+      { id: 'equ', nombre: 'A. Equipos ZKTeco', detalle: 'Barrera, 2 cámaras LPR y accesorios', pago: 'unico',
+        items: [['Barrera ZKTeco ProBG3060L-LED, servo 24 V DC, pluma LED 6 m, 4,5 s', 1, 1572000], ['Cámara LPR ZKTeco ZK-BL-852Q38A-LP 2 MP · entrada, lista blanca y relé', 1, 788000], ['Cámara LPR ZKTeco ZK-BL-852Q38A-LP 2 MP · salida, en el mismo poste', 1, 788000], ['Detector de masa doble canal y cable para 2 espiras †', 1, 215000], ['Fotocelda infrarroja de seguridad †', 1, 65000], ['Poste galvanizado 2 m para cámara LPR, con placa base †', 1, 95000], ['Apoyo fijo (horquilla) para pluma de 6 m †', 1, 78000], ['Pulsador de apertura manual en caseta, con caja y cableado', 1, 45000]] },
+      { id: 'red', nombre: 'B. Conectividad y respaldo de energía', detalle: 'Enlace PTP de la caseta y UPS', pago: 'unico',
+        items: [['Switch PoE gigabit 8 puertos en caseta (2 LPR + 2 cámaras existentes) †', 1, 110000], ['Verificación del enlace PTP de la caseta, IP/VLAN y prueba al NVR', 1, 120000], ['Cableado Cat6 exterior gabinete–caseta (2 cámaras) y conexión al switch', 1, 140000], ['UPS online 1 kVA para barrera, 2 LPR, switch y radio PTP de la caseta', 1, 320000]] },
+      { id: 'obr', nombre: 'C. Obras e instalación', detalle: 'Obras civiles y eléctricas', pago: 'unico',
+        items: [['Dado de hormigón de la barrera y fundaciones de poste LPR y apoyo', 1, 260000], ['Corte de pavimento, tendido y sellado de 2 espiras', 1, 300000], ['Canalización subterránea gabinete–caseta, energía y datos (15 m) †', 1, 360000], ['Circuito eléctrico dedicado 220 V con protecciones, desde tablero caseta', 1, 240000], ['Reubicación de la señal PARE existente', 1, 50000]] },
+      { id: 'cfg', nombre: 'D. Configuración y puesta en marcha', detalle: 'LPR, NVR, pruebas y capacitación', pago: 'unico',
+        items: [['Configuración de 2 LPR (lectura, lista blanca, relé) e integración al NVR', 1, 340000], ['Pruebas, capacitación a guardias y documentación', 1, 120000]] },
+      { id: 'o1', nombre: 'O1. Portal NWS (recomendado)', detalle: 'Lista blanca por gerencia, entradas y salidas con permanencia, informe diario por correo', pago: 'unico', opcional: true, marcado: true,
+        items: [['Portal NWS: lista blanca administrable, registro de accesos con foto, hora y permanencia, informe diario 08:00', 1, 450000]] },
+      { id: 'o2', nombre: 'O2. Radar vehicular', detalle: 'Seguridad adicional bajo la pluma', pago: 'unico', opcional: true, marcado: false,
+        items: [['Radar vehicular ZKTeco ZK-VR10 PRO', 1, 190000]] },
+      { id: 'o3', nombre: 'O3. Controles remotos', detalle: 'Para vehículos de gerencia', pago: 'unico', opcional: true, marcado: false,
+        items: [['Control remoto ZKTeco PSA55', 5, 25000]] },
+      { id: 'o4', nombre: 'O4. Mantención preventiva 12 meses', detalle: '2 visitas: pluma, espiras, LPR, UPS y enlace; alerta de fallas', pago: 'unico', opcional: true, marcado: false,
+        items: [['Mantención preventiva por 12 meses (2 visitas)', 1, 180000]] }
+    ],
+    nota_unico: 'Alcance base $6.006.000 + IVA. Con el portal NWS recomendado $6.456.000 + IVA. Pago único, contado a 30 días desde la recepción conforme.'
+  },
+  porque: [
+    { v: '16 años', d: 'en telecomunicaciones, redes y seguridad' },
+    { v: 'Ya en KDM', d: 'mantenemos el CCTV de KDM y conocemos su red, su NVR y el enlace de la caseta' },
+    { v: 'LPR operando', d: 'el control de velocidad con lectura de patentes en la rampa ya funciona para KDM' },
+    { v: '12 meses', d: 'de garantía en equipos, según fabricante' }
+  ],
+  condiciones: [
+    ['Forma de pago', 'Contado a 30 días desde la recepción conforme y la factura.'],
+    ['Plazo', '7 días hábiles desde la orden de compra, sujeto a stock; 2 días de trabajo en terreno.'],
+    ['Garantía', '12 meses en equipos (según fabricante) y 90 días en instalación y configuración.'],
+    ['No incluye', 'Reparación de pavimento más allá de los cortes de espiras, cambios al tablero general o a la radio PTP existente, señalética nueva, permisos municipales y trabajos fuera de horario no acordados.'],
+    ['Validez', '30 días desde la emisión. Valores netos más IVA.'],
+    ['Proveedor', 'NetWatch Solutions SpA, RUT 77.859.162-6. Cotización N° NWS-COT-KDM-2026-16.']
+  ],
+  documentos: [
+    { nombre: 'Cotización en PDF', url: 'NWS-COT-KDM-2026-16.pdf' },
+    { nombre: 'Video de la solución sobre la cámara 110', url: 'animacion.mp4' },
+    { nombre: 'Presentación', url: 'presentacion/' }
+  ],
+  aceptar_texto: 'Al aceptar, KDM S.A. autoriza a NWS a coordinar la visita técnica y la instalación.',
+  nws: { nombre: 'Jerry Lolandes', cargo: 'Jefe de Proyecto', email: 'jlolandes@nws.cl', fono: '+56 9 9327 5874', wa: '56993275874' }
+};
+</script>
+<script src="../_propuesta/propuesta.js"></script>
+</body>
+</html>
