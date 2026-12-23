@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<title>Propuesta NWS · KDM Energía · Monitoreo térmico Lomas Los Colorados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../_propuesta/propuesta.css">
+</head>
+<body>
+<script>
+window.PROPUESTA = {
+ "numero": "NWS-COT-KDM-2026-19",
+ "erp": "COT-2026-9918",
+ "fecha": "23 de diciembre de 2026 · Rev. 2",
+ "validez": "22 de enero de 2027",
+ "cliente": "KDM Energía S.A. · Relleno Sanitario Lomas Los Colorados, Tiltil",
+ "contacto_cliente": "Bartolomé Cabrera",
+ "linea": "Monitoreo térmico · Detección de humo · Control de acceso",
+ "titulo": "Temperatura de transformadores, motores y salas eléctricas, vigilada las 24 horas.",
+ "bajada": "10 cámaras térmicas radiométricas Dahua con alarma por umbral, detección de humo en las 3 salas eléctricas y control de acceso con huella o tarjeta en 3 puertas. Reemplaza la propuesta CCTV NWS-COT-KDM-2026-03.",
+ "docs_portada": [
+  {
+   "nombre": "Cotización PDF",
+   "url": "NWS-COT-KDM-2026-19.pdf"
+  },
+  {
+   "nombre": "Video de la solución",
+   "url": "animacion.mp4"
+  },
+  {
+   "nombre": "Plano interactivo",
+   "url": "plano/index.html"
+  }
+ ],
+ "resumen": [
+  {
+   "t": "Lo que necesita",
+   "d": "Detectar a tiempo el sobrecalentamiento en transformadores, motores y tableros, saber si hay humo en las salas eléctricas y controlar quién entra al data center, la subestación y la portería del biogás. El CCTV antiguo del biogás ya no funcionaba."
+  },
+  {
+   "t": "Lo que proponemos",
+   "d": "10 cámaras térmicas bi-espectrales Dahua (térmica 256 × 192 + visible 4 MP) que miden de –20 a 550 °C, 1 PTZ en el biogás, 6 detectores de humo con sirena y central Hub 2, 3 controles de acceso con huella o tarjeta, NVR de 32 canales y un enlace de fibra nuevo a la nave."
+  },
+  {
+   "t": "Lo que obtiene",
+   "d": "Alarma con imagen al celular y al correo apenas un equipo supera su umbral de temperatura, aviso inmediato ante humo, registro de entradas a las salas críticas y grabación continua, todo en el mismo ecosistema Dahua del CCTV de KDM."
+  }
+ ],
+ "solucion": {
+  "titulo": "Monitoreo térmico sobre el plano del sitio",
+  "bajada": "Ubicaciones según el bosquejo acordado con KDM Energía el 23-12-2026, sobre la imagen satelital del sitio. Las térmicas de 7 mm se montan a 8 m o menos de los bornes (distancia de medición de referencia del fabricante: 3 a 8 m). Vea el plano interactivo y el video.",
+  "bloques": [
+   {
+    "nombre": "Patio de transformadores y patio AT",
+    "sub": "Dahua TPC-BF2241-TB7F8-DW-S2",
+    "cifra": 4,
+    "unidad": "térmicas 7 mm",
+    "incluye": [
+     "3 cámaras frente a los transformadores y 1 en el patio AT de la subestación",
+     "Medición por punto, línea y área en cada borne",
+     "Umbral por equipo y alarma con imagen",
+     "IP67, imagen térmica + visible 4 MP"
+    ]
+   },
+   {
+    "nombre": "Naves y salas eléctricas",
+    "sub": "Dahua TPC-BF2241-TB3F4-DW-S2",
+    "cifra": 6,
+    "unidad": "térmicas 3,5 mm",
+    "incluye": [
+     "3 en las naves MS y NN: motores y tableros",
+     "3 en salas eléctricas: SUB, SE de la nave y SE del biogás",
+     "Gran angular para cubrir toda la sala",
+     "PTZ 4 MP 25× en el sector del biogás"
+    ]
+   },
+   {
+    "nombre": "Humo y control de acceso",
+    "sub": "Dahua Airshield y ASI2212H-W",
+    "cifra": 3,
+    "unidad": "salas y 3 puertas",
+    "incluye": [
+     "2 detectores de humo y 1 sirena por sala",
+     "Central Hub 2 con aviso por aplicación y 4G",
+     "Huella o tarjeta en data center, subestación y portería biogás",
+     "Registro de quién entra y cuándo"
+    ]
+   },
+   {
+    "nombre": "Red y grabación",
+    "sub": "NVR Dahua 32 canales",
+    "cifra": 3,
+    "unidad": "enlaces de fibra",
+    "incluye": [
+     "2 troncales existentes (salas C1 y C15) y 1 enlace OM3 nuevo a la nave",
+     "NVR con 16 PoE y 2 discos de 10 TB en el data center",
+     "Switch PoE y UPS en cada nodo",
+     "Alarmas a celular y correo, acceso remoto"
+    ]
+   }
+  ]
+ },
+ "plan": [
+  {
+   "t": "Visita y levantamiento",
+   "d": "Visita al sitio (26-10) y normalización de racks del data center y del biogás.",
+   "estado": "hecho"
+  },
+  {
+   "t": "Bosquejo con KDM Energía",
+   "d": "Definición de cámaras térmicas, humo y control de acceso con Pablo Bustos (23-12).",
+   "estado": "hecho"
+  },
+  {
+   "t": "Propuesta",
+   "d": "Esta propuesta con cotización, fichas técnicas, plano y video.",
+   "estado": "ahora"
+  },
+  {
+   "t": "Visita conjunta",
+   "d": "Confirmar ubicaciones, distancias a los bornes y ventanas de desenergización."
+  },
+  {
+   "t": "Instalación",
+   "d": "15 días hábiles desde la orden de compra, sujeto a stock de las cámaras térmicas."
+  },
+  {
+   "t": "Puesta en marcha y entrega",
+   "d": "Umbrales por equipo, pruebas con humo, carga de usuarios, capacitación y as-built."
+  }
+ ],
+ "inversion": {
+  "titulo": "Inversión",
+  "bajada": "Valores netos en pesos chilenos, iguales a la cotización NWS-COT-KDM-2026-19 Rev. 2. Los servicios opcionales se pueden marcar o desmarcar.",
+  "grupos": [
+   {
+    "id": "equ",
+    "nombre": "A. Cámaras térmicas radiométricas y PTZ",
+    "detalle": "10 térmicas Dahua, PTZ, instalación y reglas de temperatura",
+    "pago": "unico",
+    "items": [
+     [
+      "Cámara térmica bi-espectral 256×192 + 4 MP, 7 mm, medición –20 a 550 °C, IP67, montada a ≤ 8 m del equipo · patios · Dahua TPC-BF2241-TB7F8-DW-S2",
+      4,
+      1208750
+     ],
+     [
+      "Cámara térmica bi-espectral 256×192 + 4 MP, 3,5 mm gran angular · naves y salas · Dahua TPC-BF2241-TB3F4-DW-S2",
+      6,
+      1131120
+     ],
+     [
+      "Cámara PTZ Dahua 4 MP 25× IR 100 m, IP66 · DH-SD49425GB-HNR · biogás",
+      1,
+      774370
+     ],
+     [
+      "Caja de conexiones Dahua PFA130-E y protector de sobretensión PoE † (cámaras exteriores)",
+      5,
+      44450
+     ],
+     [
+      "Instalación y ajuste de encuadre de cámara",
+      11,
+      65000
+     ],
+     [
+      "Reglas de medición por zona (bornes, tableros, motores), umbrales y alarma",
+      10,
+      45000
+     ]
+    ]
+   },
+   {
+    "id": "red",
+    "nombre": "B. Grabación y red",
+    "detalle": "NVR 32 canales con 16 PoE, discos, switches, gabinetes, UPS y cableado",
+    "pago": "unico",
+    "items": [
+     [
+      "Grabador NVR Dahua 32 canales, 16 PoE, 4 discos, IA · DHI-NVR5432-16P-EI (data center)",
+      1,
+      954440
+     ],
+     [
+      "Disco 10 TB videovigilancia 24/7 Seagate SkyHawk AI 7200 rpm",
+      2,
+      806530
+     ],
+     [
+      "Switch Dahua 8 PoE + SFP, 96 W · DH-PFS3110-8ET-96 (sala C1, sala C15, nodo nave)",
+      3,
+      128190
+     ],
+     [
+      "Gabinete exterior IP66 con placa y bandeja · nodo nave †",
+      1,
+      216000
+     ],
+     [
+      "Gabinete rack 6U Dahua DH-PFC200D-6U4D (salas C1 y C15)",
+      2,
+      86550
+     ],
+     [
+      "UPS interactiva Dahua 1500 VA / 900 W (un respaldo por nodo)",
+      4,
+      182750
+     ],
+     [
+      "Cable UTP Cat6 exterior Dahua DH-PFM920-6U, caja 305 m",
+      2,
+      266700
+     ],
+     [
+      "Canalización conduit y flexible, sin cables a la vista",
+      400,
+      3500
+     ],
+     [
+      "Tendido de cableado UTP y canalización",
+      560,
+      2500
+     ]
+    ]
+   },
+   {
+    "id": "fo",
+    "nombre": "C. Enlaces de fibra óptica",
+    "detalle": "Enlace OM3 nuevo a la nave y SFP para las troncales existentes",
+    "pago": "unico",
+    "items": [
+     [
+      "Fibra multimodo OM3 6 hilos interior/exterior · data center → nodo nave †",
+      70,
+      1900
+     ],
+     [
+      "Tendido de fibra óptica",
+      70,
+      2500
+     ],
+     [
+      "Cabecera ODF 6 puertos LC con pigtails †",
+      2,
+      65000
+     ],
+     [
+      "Fusión de hilos (6 hilos × 2 extremos)",
+      12,
+      8000
+     ],
+     [
+      "Módulo SFP Dahua multimodo 1 Gb LC · GSFP-850-MMF (enlace nuevo y troncales a C1 y C15)",
+      6,
+      43760
+     ],
+     [
+      "Patch cord de fibra LC–LC OM3 †",
+      6,
+      12000
+     ]
+    ]
+   },
+   {
+    "id": "humo",
+    "nombre": "D. Detección de humo",
+    "detalle": "SUB, SE de la nave y SE del biogás",
+    "pago": "unico",
+    "items": [
+     [
+      "Central de alarma Dahua Airshield Hub 2 (Ethernet, WiFi, 4G) · DHI-ARC3800H-FW2",
+      1,
+      248790
+     ],
+     [
+      "Detector de humo inalámbrico · DHI-HY-SA21A-W2 (2 por sala: SUB, SE nave, SE biogás)",
+      6,
+      49880
+     ],
+     [
+      "Sirena interior inalámbrica 105 dB · DHI-ARA12-W2 (1 por sala)",
+      3,
+      42710
+     ],
+     [
+      "Instalación y fijación de detectores y sirenas",
+      9,
+      20000
+     ],
+     [
+      "Configuración de zonas y avisos, integración con NVR, prueba con humo",
+      1,
+      180000
+     ]
+    ]
+   },
+   {
+    "id": "acc",
+    "nombre": "E. Control de acceso con huella o tarjeta",
+    "detalle": "Data center, subestación y portería del biogás",
+    "pago": "unico",
+    "items": [
+     [
+      "Lectora Dahua huella / tarjeta / clave IP65 · ASI2212H-W (DC, subestación, portería biogás)",
+      3,
+      183290
+     ],
+     [
+      "Kit de puerta: cerradura electromagnética 280 kg con sensor, módulo de seguridad DEE1010B-S2 y botón de emergencia",
+      3,
+      72280
+     ],
+     [
+      "Tarjeta de proximidad Mifare Dahua IC-M1",
+      30,
+      1210
+     ],
+     [
+      "Fuente 12 V 5 A con respaldo y batería 7 Ah para cerradura y lectora †",
+      3,
+      45000
+     ],
+     [
+      "Instalación de punto de acceso: lectora, cerradura, botón, cableado y pruebas",
+      3,
+      120000
+     ]
+    ]
+   },
+   {
+    "id": "cfg",
+    "nombre": "F. Configuración, puesta en marcha y documentación",
+    "detalle": "NVR, alarmas, control de acceso, capacitación y as-built",
+    "pago": "unico",
+    "items": [
+     [
+      "Configuración de NVR, VLAN, grabación 24/7, alarmas de temperatura a celular y correo",
+      1,
+      350000
+     ],
+     [
+      "Configuración de control de acceso: usuarios, horarios e informes",
+      1,
+      150000
+     ],
+     [
+      "Pruebas, capacitación (2 sesiones), as-built, rotulado y planilla de cámaras, IP y umbrales",
+      1,
+      150000
+     ]
+    ]
+   },
+   {
+    "id": "o1",
+    "nombre": "O1. Mantención mensual",
+    "detalle": "Cámaras, humo y control de acceso; visita mensual y revisión de umbrales",
+    "pago": "mensual",
+    "opcional": true,
+    "marcado": false,
+    "items": [
+     [
+      "Servicio mensual de mantención y soporte",
+      1,
+      330000
+     ]
+    ]
+   },
+   {
+    "id": "o2",
+    "nombre": "O2. Cámaras visibles adicionales",
+    "detalle": "Dahua 4 MP IR 50 m instalada (acceso subestación, portería u oficinas)",
+    "pago": "unico",
+    "opcional": true,
+    "marcado": false,
+    "cantidad": {
+     "etiqueta": "Cámaras",
+     "valor": 2,
+     "min": 1,
+     "item": 0
+    },
+    "items": [
+     [
+      "Cámara bullet Dahua 4 MP IR 50 m instalada · HFW3441EP-S-S2",
+      2,
+      166286
+     ]
+    ]
+   }
+  ],
+  "nota_unico": "Alcance base $25.041.680 + IVA. Pago único a 30 días desde la recepción conforme. Ítems † con valor referencial a confirmar con proveedor.",
+  "nota_mensual": "Mantención mensual opcional: $330.000 + IVA al mes."
+ },
+ "porque": [
+  {
+   "v": "16 años",
+   "d": "en telecomunicaciones, redes y seguridad"
+  },
+  {
+   "v": "Ya en el sitio",
+   "d": "levantamos el data center y normalizamos el rack de biogás de Lomas Los Colorados"
+  },
+  {
+   "v": "Dahua",
+   "d": "misma marca del CCTV de KDM: un solo grabador y una sola aplicación"
+  },
+  {
+   "v": "12 meses",
+   "d": "de garantía en equipos, según fabricante"
+  }
+ ],
+ "condiciones": [
+  [
+   "Forma de pago",
+   "Contado a 30 días desde la recepción conforme y la factura."
+  ],
+  [
+   "Plazo",
+   "15 días hábiles desde la orden de compra, sujeto a stock de las cámaras térmicas."
+  ],
+  [
+   "Garantía",
+   "12 meses en equipos (según fabricante) y 90 días en instalación."
+  ],
+  [
+   "No incluye",
+   "Alzahombre (lo facilita KDM), desenergización cerca de equipos energizados (según procedimientos KDM), obras civiles y circuitos eléctricos nuevos."
+  ],
+  [
+   "Validez",
+   "30 días desde la emisión. Valores netos más IVA."
+  ],
+  [
+   "Proveedor",
+   "NetWatch Solutions SpA, RUT 77.859.162-6. Cotización N° NWS-COT-KDM-2026-19."
+  ]
+ ],
+ "documentos": [
+  {
+   "nombre": "Cotización en PDF",
+   "url": "NWS-COT-KDM-2026-19.pdf"
+  },
+  {
+   "nombre": "Fichas técnicas de los equipos",
+   "url": "Fichas_tecnicas_NWS-COT-KDM-2026-19.pdf"
+  },
+  {
+   "nombre": "Lámina TER-01 · plano A3",
+   "url": "Lamina_TER-01_KDM_LomasLosColorados.pdf"
+  },
+  {
+   "nombre": "Plano interactivo",
+   "url": "plano/index.html"
+  },
+  {
+   "nombre": "Video de la solución",
+   "url": "animacion.mp4"
+  }
+ ],
+ "aceptar_texto": "Al aceptar, KDM Energía S.A. autoriza a NWS a coordinar la visita conjunta y la instalación.",
+ "nws": {
+  "nombre": "Jerry Lolandes",
+  "cargo": "Jefe de Proyecto",
+  "email": "jlolandes@nws.cl",
+  "fono": "+56 9 9327 5874",
+  "wa": "56993275874"
+ }
+};
+</script>
+<script src="../_propuesta/propuesta.js"></script>
+</body>
+</html>
