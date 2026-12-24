@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Tu voz en el ramo · Flores & Espinas</title>
+<meta name="description" content="Graba un mensaje y va en la tarjeta de tu ramo. Quien lo recibe la escanea y te escucha. Gratis."><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;500;700&display=swap">
+<meta name="theme-color" content="#f6bfbd"><meta property="og:title" content="Un mensaje con flores"><meta property="og:description" content="Tócalo y escúchalo. Flores & Espinas, Santiago."><meta property="og:image" content="https://floresyespinas.cl/img/compartir.jpg">
+<style>
+:root{--wine:#4d0a16;--serif:'Cormorant Garamond',Georgia,serif}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f6bfbd;color:var(--wine);font:17px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100svh;padding:20px max(18px,calc(50vw - 250px)) 44px;display:flex;flex-direction:column}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);font-weight:600;line-height:1.03;text-wrap:balance}h1{font-size:clamp(40px,10.5vw,58px)}
+.top{display:flex;align-items:center;gap:10px;font:600 23px/1 var(--serif);margin-bottom:26px;color:inherit;text-decoration:none;min-height:46px}.top img{width:46px;height:46px;border-radius:50%}
+a{color:inherit}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;border:1.5px solid var(--wine);font-weight:700;text-decoration:none}.btn.full{background:var(--wine);color:#fff}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
+.oir{text-align:center;align-items:center}.oir .top{align-self:flex-start}
+.ring{position:relative;width:min(100%,440px,60svh);aspect-ratio:1;margin:14px auto 6px}
+.ring img{position:absolute;width:31%;height:31%;object-fit:contain;left:calc(50% + var(--x)*1%);top:calc(50% + var(--y)*1%);translate:-50% -50%;scale:.5;rotate:-50deg;opacity:.3;transition:scale .9s cubic-bezier(.2,1.5,.4,1),rotate .9s,opacity .5s}.ring img.on{scale:1;rotate:0deg;opacity:1}
+#play{position:absolute;inset:29%;border:0;border-radius:50%;background:var(--wine);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}#play svg{width:38%;height:38%}#play:disabled{opacity:.6}
+#t{font-weight:700;font-variant-numeric:tabular-nums;min-height:26px}
+.fin{margin-top:30px;display:grid;gap:12px;justify-items:center}.fin p{max-width:34ch}
+.gr{display:grid;gap:18px}.gr>p{max-width:42ch}.listo{display:grid;gap:12px;background:#fff6f3;border-radius:18px;padding:18px}
+.foot{margin-top:auto;padding-top:34px;font-size:15px}
+@media(prefers-reduced-motion:reduce){.ring img{transition:none}}
+</style></head><body><main id="m"><p>Cargando…</p></main>
+<script src="grabar.js"></script><script>
+{const $=i=>document.getElementById(i),{E,mmss}=feVoz,FL=['rosa-roja','girasol','peonia','lirio','rosa-rosada','margarita','hortensia','gerbera'],top=`<a class="top" href="/"><img src="logo.jpg" alt="">Flores & Espinas</a>`;
+const WA=t=>'https://wa.me/56965945686?text='+encodeURIComponent(t),P='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.5v17l14-8.500z"/></svg>'.replace('8.500','8.5'),S='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>';
+let au=null;
+async function oir(c){
+  $('m').className='oir';$('m').innerHTML=top+'<h1>Un momento…</h1>';let r;
+  try{r=await feVoz.rpc('voz_oir',{p_code:c})}catch{$('m').innerHTML=top+'<h1>No pudimos cargar tu mensaje</h1><p style="margin:14px 0 20px">Revisa tu internet e inténtalo otra vez.</p><button class="btn full" id="re">Reintentar</button>';$('re').onclick=()=>oir(c);return}
+  if(!r){$('m').innerHTML=top+'<h1>Este mensaje ya no está</h1><p style="margin:14px 0 20px">Los mensajes se guardan por un año, o hasta que quien lo grabó lo borra.</p><a class="btn full" href="/ramos/">Ver ramos</a>';return}
+  const h=r.para&&r.de?`${E(r.para)}, ${E(r.de)} te dejó un mensaje`:r.de?`${E(r.de)} te dejó un mensaje`:r.para?`${E(r.para)}, tienes un mensaje`:'Tienes un mensaje';
+  $('m').innerHTML=top+`<h1>${h}</h1><div class="ring">${FL.map((f,i)=>{const a=(i/8*2-.5)*Math.PI;return`<img src="/ramos/f-${f}.webp" alt="" style="--x:${(Math.cos(a)*36).toFixed(1)};--y:${(Math.sin(a)*36).toFixed(1)}">`}).join('')}<button id="play" aria-label="Escuchar">${P}</button></div><p id="t">Toca para escuchar</p>
+   <div class="fin"><p>Las flores duran unos días. Guarda la tarjeta y vuelve a escucharlo cuando quieras.</p><a class="btn full" href="/ramos/#armar">Regalar un ramo de vuelta</a></div><p class="foot">El mensaje se guarda por un año. Si quieres que lo borremos antes, <a href="${E(WA('Hola, quiero borrar el mensaje de voz '+c))}" target="_blank" rel="noopener">escríbenos</a>.</p>`;
+  const u=URL.createObjectURL(new Blob([feVoz.bytes(r.audio)],{type:'audio/mpeg'})),im=[...document.querySelectorAll('.ring img')];au=new Audio(u);
+  const pon=()=>{$('play').innerHTML=au.paused?P:S;$('play').setAttribute('aria-label',au.paused?'Escuchar':'Pausar')},D=()=>isFinite(au.duration)&&au.duration||r.seg;
+  const abre=()=>{const k=au.ended?8:Math.floor(au.currentTime/D()*7.99)+(au.currentTime||!au.paused?1:0);im.forEach((x,i)=>x.classList.toggle('on',i<k))};
+  au.onplay=au.onpause=()=>{pon();abre()};au.ontimeupdate=()=>{$('t').textContent=mmss(au.currentTime)+' de '+mmss(D());abre()};au.onended=()=>{pon();abre();$('t').textContent='Toca para escuchar de nuevo'};
+  $('play').onclick=()=>au.paused?au.play().catch(()=>{$('t').textContent='No se pudo reproducir. Prueba abriendo el enlace en Safari o Chrome.'}):au.pause()}
+function grabar(){
+  $('m').className='';$('m').innerHTML=top+`<div class="gr"><h1>Tu voz en el ramo</h1><p>Graba un mensaje y lo ponemos en la tarjeta. Quien recibe las flores la escanea y te escucha.</p><div id="g"></div><div class="listo" id="l" hidden><h2 style="font-size:30px">¿Con qué lo mandamos?</h2><p>Elige el ramo y tu mensaje se suma solo al pedido. Si ya estás en la tienda, envíanos el código.</p><a class="btn full" href="/#ya">Elegir un ramo</a><a class="btn" href="/ramos/#armar">Armar mi ramo</a><a class="btn" id="w" target="_blank" rel="noopener">Enviar el código por WhatsApp</a></div></div>
+   <p class="foot">Guardamos el audio y los nombres por un año, en un servidor de Supabase en São Paulo, Brasil, solo para que suene en la tarjeta. Puedes quitarlo aquí mismo o pedirlo a hola@floresyespinas.cl.</p>`;
+  feVoz.montar($('g'),g=>{$('l').hidden=!g;if(g)$('w').href=WA('Hola, grabé un mensaje de voz para un ramo.\nTarjeta para imprimir: '+feVoz.tarjeta(g.c))})}
+const ir=()=>{if(au){au.pause();au=null}const c=location.hash.slice(1);/^[A-Z0-9]{10}$/.test(c)?oir(c):grabar()};addEventListener('hashchange',ir);ir()}
+</script></body></html>

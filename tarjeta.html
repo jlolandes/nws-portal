@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Tarjeta con voz · Flores & Espinas</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9f0cf;color:#262e1c;font:16px/1.5 Karla,system-ui,sans-serif}main{max-width:460px;margin:auto;padding:24px 18px 48px;display:grid;gap:18px}
+h1{margin:0;font:600 38px/1.05 'Cormorant Garamond',Georgia,serif}p{margin:0}
+#c{display:block;width:100%;max-width:300px;margin:auto;border-radius:12px;box-shadow:0 14px 34px rgba(38,46,28,.22)}
+.a{display:flex;gap:10px;flex-wrap:wrap}.btn{flex:1 1 170px;min-height:50px;border-radius:99px;border:1.5px solid #4f5f2a;background:none;color:inherit;font:700 16px Karla,sans-serif;cursor:pointer;display:grid;place-items:center;text-decoration:none}.btn.on{background:#4f5f2a;color:#fff}
+@page{margin:12mm}@media print{body{background:#fff}main{padding:0;max-width:none;display:block}main>*:not(#c){display:none}#c{width:55mm;max-width:none;margin:0;box-shadow:none;border-radius:0}}
+</style></head><body><main id="m"><h1>Tarjeta con voz</h1><p id="i">Preparando la tarjeta…</p><img id="c" alt="Tarjeta con código QR" hidden><div class="a" id="a" hidden><button class="btn on" id="p">Imprimir</button><button class="btn" id="s">Guardar imagen</button><a class="btn" id="o">Probar el audio</a></div><p id="n" hidden>Sale de 5,5 × 8,5 cm. Recorta por la línea, perfórala arriba y amárrala a la cinta. Antes de despachar, escanéala con tu teléfono.</p></main>
+<script src="qrcode.js"></script><script src="grabar.js"></script><script>
+(async()=>{const $=i=>document.getElementById(i),c=location.hash.slice(1);let r=null;
+ try{r=/^[A-Z0-9]{10}$/.test(c)&&await feVoz.rpc('voz_oir',{p_code:c,p_audio:false})}catch{$('i').textContent='Sin conexión. Recarga la página.';return}
+ if(!r){$('i').textContent='Ese mensaje no existe o ya se borró.';return}
+ const W=650,H=1004,k=document.createElement('canvas');k.width=W;k.height=H;const x=k.getContext('2d'),wine='#4d0a16';
+ try{await Promise.all(['600 90px "Cormorant Garamond"','700 30px Karla'].map(f=>document.fonts.load(f)))}catch{}
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle='#b9a9a4';x.lineWidth=2;x.setLineDash([12,9]);x.strokeRect(1,1,W-2,H-2);x.setLineDash([]);
+ x.beginPath();x.arc(W/2,54,17,0,7);x.stroke();
+ x.fillStyle=wine;x.textAlign='center';const T=(t,y,f,max=W-90)=>{let z=+/(\d+)px/.exec(f)[1];do{x.font=f.replace(/\d+px/,z+'px');z-=2}while(x.measureText(t).width>max&&z>18);x.fillText(t,W/2,y)};
+ T(r.para?'Para '+r.para:'Escúchame',170,'600 84px "Cormorant Garamond",Georgia,serif');
+ const q=qrcode(0,'M');q.addData(feVoz.oir(c));q.make();const n=q.getModuleCount(),S=Math.floor(430/n),o=(W-S*n)/2,y0=226;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(o+j*S,y0+i*S,S,S);
+ const y=y0+S*n;T('Escanéame con la cámara',y+66,'700 32px Karla,sans-serif');T('y sube el volumen',y+106,'400 30px Karla,sans-serif');if(r.de)T('De '+r.de,y+186,'600 52px "Cormorant Garamond",Georgia,serif');
+ T('Flores & Espinas · floresyespinas.cl',H-46,'400 25px Karla,sans-serif');
+ $('c').src=k.toDataURL('image/png');$('c').hidden=$('a').hidden=$('n').hidden=false;$('i').textContent=`Mensaje de ${r.seg} segundos${r.de?' de '+r.de:''}${r.para?' para '+r.para:''}.`;$('o').href='./#'+c;
+ $('p').onclick=()=>print();$('s').onclick=()=>k.toBlob(async b=>{const f=new File([b],'tarjeta-'+c+'.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})&&/iP|Android/.test(navigator.userAgent)){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()})
+})();
+</script></body></html>
