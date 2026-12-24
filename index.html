@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Arma tu ramo · Flores & Espinas</title>
+<meta name="description" content="Diseña tu ramo de flores en línea: elige flores, papel, cinta, tarjeta y regalos, y pídelo por WhatsApp. Retiro en Lastarria o despacho en Santiago.">
+<link rel="canonical" href="https://floresyespinas.cl/ramos/">
+<link rel="icon" href="logo.jpg">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CL"><meta property="og:url" content="https://floresyespinas.cl/ramos/">
+<meta property="og:title" content="Arma tu ramo · Flores & Espinas"><meta property="og:description" content="Elige las flores, el papel y la cinta, y pídelo por WhatsApp.">
+<meta property="og:image" content="https://floresyespinas.cl/ramos/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9f0cf">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#262e1c;--leaf:#4f5f2a;--paper:#fbfcf7;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1;text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;border:1.5px solid var(--fg,var(--ink));background:none;color:var(--fg,var(--ink));font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.full{background:var(--fg,var(--ink));color:var(--bg,var(--paper))}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(18px,5vw,56px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.stage{--bg:#e9f0cf;--fg:#262e1c;position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:var(--bg);color:var(--fg);transition:background-color .9s,color .6s;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.top{position:absolute;inset:0 0 auto;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(18px,5vw,56px)}
+.brand{display:flex;align-items:center;gap:10px;font:600 23px/1 var(--serif);text-decoration:none;background:none;border:0;padding:0;min-height:48px}
+.brand img{width:46px;height:46px;border-radius:50%}
+.top nav{display:flex;gap:22px}.top nav a{text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
+.ghost{position:absolute;z-index:0;left:0;right:0;text-align:center;font:500 34vw/.8 var(--serif);opacity:.13;white-space:nowrap;top:15%;pointer-events:none}
+.figs{position:absolute;inset:0;z-index:1;perspective:1400px}
+.fig{position:absolute;left:0;top:0;aspect-ratio:3/4;transform-origin:50% 50%;transition:transform 1.15s cubic-bezier(.2,.8,.2,1),opacity .55s;will-change:transform;opacity:0}
+.fig i{position:absolute;inset:0;display:block;transform-origin:50% 100%}
+.fig img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;pointer-events:none}
+.fig.on i{animation:sway 6s ease-in-out infinite}
+.fig.zoom i{animation:none}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+.scrim{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .7s;pointer-events:none;background:linear-gradient(0deg,var(--bg) 34%,transparent 62%)}
+.thorn .scrim{opacity:1}
+#petals{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.copy{position:absolute;z-index:4;left:0;right:0;bottom:92px;padding-inline:18px;text-align:center}
+.copy h1,.copy h2{font-size:clamp(38px,10.5vw,52px)}
+.copy p{max-width:36ch;margin:10px auto 0}
+.copy .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.copy .btn{padding-inline:18px}
+.home .copy{bottom:auto;top:84px}
+.home .ghost{opacity:0}
+.dock{position:absolute;z-index:5;inset:auto 0 16px;display:flex;justify-content:center;align-items:center;gap:4px}
+.dock button{width:52px;height:60px;padding:0;border:0;background:none;border-radius:26px;position:relative;opacity:.72;transition:opacity .3s,transform .4s}
+.dock button img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}
+.dock button[aria-current=true]{opacity:1;transform:translateY(-6px) scale(1.18)}
+.dock button[aria-current=true]::after{content:"";position:absolute;left:50%;bottom:-5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.dock #auto{width:44px;height:44px;opacity:.85;display:grid;place-items:center}
+@media(max-width:700px){.top nav a:not(:last-child){display:none}}
+@media(max-width:860px){.copy .acts{gap:8px;flex-wrap:nowrap}.copy .btn{padding-inline:clamp(10px,3.8vw,18px);font-size:clamp(14px,4vw,16px)}}
+@media(min-width:861px){
+ .copy{bottom:auto;top:50%;transform:translateY(-54%);right:auto;left:max(56px,calc(50vw - 564px));width:min(440px,38vw);padding:0;text-align:left}
+ .copy h1,.copy h2{font-size:clamp(50px,5.4vw,78px)}.copy p{margin-inline:0;font-size:19px}.copy .acts{justify-content:flex-start;margin-top:26px}
+ .home .copy{top:96px;left:0;right:0;width:auto;transform:none;text-align:center}.home .copy p{margin-inline:auto}.home .copy .acts{justify-content:center;margin-top:18px}
+ .ghost{display:none}
+ .scrim{background:linear-gradient(90deg,var(--bg) 34%,transparent 62%)}
+ .dock button{width:60px;height:72px}
+}
+@media(min-width:861px) and (max-height:820px){.home .copy{top:74px}.home .copy h1{font-size:52px}}
+</style>
+<section class="stage home" id="stage" aria-label="Nuestras flores">
+  <header class="top"><button class="brand" id="home" aria-label="Flores & Espinas, inicio"><img src="logo.jpg" alt="">Flores & Espinas</button>
+    <nav><a href="#elegir">Cuál elegir</a><a href="#pedir">Cómo pedir</a><a href="#armar">Arma tu ramo</a></nav></header>
+  <div class="ghost" id="ghost" aria-hidden="true"></div>
+  <div class="figs" id="figs"></div><div class="scrim"></div>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div class="copy" id="copy" aria-live="polite"><h1>Toda flor tiene sus espinas</h1><p>Aquí te enseñamos a cuidar las dos.</p><div class="acts"><a class="btn full" href="#armar">Arma tu ramo</a></div></div>
+  <div class="dock" id="dock"></div>
+</section>
+
+<style>
+.make{--bg:#f6d5d0;--fg:#4d0a16;background:var(--bg);color:var(--fg);padding-block:clamp(48px,7vw,96px)}
+.make h2{font-size:clamp(40px,6vw,64px)}.make h2+p{max-width:46ch;margin:10px 0 20px}
+.make .grid{display:grid;gap:14px}
+.view{position:sticky;top:8px;z-index:3;background:#fbe9e5;border-radius:26px;box-shadow:0 10px 26px rgba(77,10,22,.14);overflow:hidden}
+.bq{position:relative;height:min(47svh,430px);aspect-ratio:400/500;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#zo{position:absolute;inset:0;transform-origin:0 0}.bq canvas,.bq #its{position:absolute;inset:0;width:100%;height:100%}.bq canvas{pointer-events:none;filter:drop-shadow(0 4px 7px rgba(60,20,15,.24))}.bq #its{z-index:1}.bq #lf{z-index:2}.bq #lr{z-index:3}
+.ex{position:absolute;z-index:4;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 6px 5px rgba(60,20,15,.28))}
+.bq .it{position:absolute;padding:0;border:0;background:none;transform:translate(-50%,-50%) rotate(var(--r));cursor:grab;touch-action:none}
+.bq .it img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.bq .it.new img{animation:pop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.1) rotate(-60deg);opacity:0}}
+.bq .it:focus{outline:none}.bq .it.sel::after,.bq .it:focus-visible::after{content:"";position:absolute;inset:-2px;border:2.5px dashed var(--fg);border-radius:50%}
+.note{position:absolute;left:65%;top:64%;width:34%;padding:4% 4%;background:#fffdf7;color:#3a2a20;transform:rotate(5deg);box-shadow:0 5px 14px rgba(60,20,20,.22);font:italic 500 clamp(13px,3.5vw,16px)/1.15 var(--serif);max-height:24%;overflow:hidden;overflow-wrap:anywhere;z-index:60;pointer-events:none}
+.tools{position:absolute;left:8px;top:8px;display:grid;gap:6px;z-index:70}
+.tools button{width:44px;height:44px;border-radius:50%;border:0;background:#fffdf7;display:grid;place-items:center;box-shadow:0 2px 8px rgba(77,10,22,.16)}
+.tools button:disabled{opacity:.4;cursor:default}
+.zoom{position:absolute;right:8px;top:8px;z-index:70;display:flex;gap:6px}
+.zoom button{min-width:44px;height:44px;border-radius:22px;border:0;background:#fffdf7;box-shadow:0 2px 8px rgba(77,10,22,.16);font-weight:700;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.view:not(.big):not(.near) .zbar{display:none}.zbar{position:absolute;right:8px;bottom:8px;z-index:70;display:flex;background:#fffdf7;border-radius:24px;box-shadow:0 2px 10px rgba(77,10,22,.18)}
+.zbar button{min-width:46px;height:46px;border:0;background:none;font:700 15px Karla,sans-serif;padding:0 10px}.zbar button:disabled{opacity:.35;cursor:default}
+.zbar b{font:500 26px/1 Karla,sans-serif}.stagebox{position:relative;overflow:hidden}
+.view.big{position:fixed;inset:0;z-index:999;border-radius:0;display:flex;flex-direction:column;background:#fbe9e5}
+.view.big .stagebox{flex:1;display:grid;place-items:center}.view.big .bq{height:auto;width:min(100vw,calc((100svh - 90px)*.8));aspect-ratio:400/500}
+.view.big .sum{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 18px;background:#fffdf7;position:relative;z-index:71}
+.sum b{display:block;font:600 clamp(18px,5vw,22px)/1.1 var(--serif)}.sum span{font-size:14px}
+.panel fieldset{border:0;margin:0 0 22px;padding:0}.panel legend{font:600 26px/1 var(--serif);padding:0;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 20px}
+.tabs button{min-height:46px;border:0;border-bottom:3px solid transparent;background:none;font-weight:700;padding:0 2px}
+.tabs button[aria-selected=true]{border-color:var(--fg)}
+.panel h3{font-size:26px;margin:22px 0 12px}.cat .on{background:var(--fg);color:#fff}
+.cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cat button{border:0;border-radius:18px;background:#fffaf6;padding:10px 4px 10px;display:grid;justify-items:center;gap:6px;font-size:15px;line-height:1.15;font-weight:500;position:relative;align-content:start}
+.cat img{width:64px;height:64px;object-fit:contain}
+.cat em{position:absolute;right:6px;top:6px;min-width:24px;height:24px;border-radius:12px;background:var(--fg);color:#fff;font:700 13px/24px Karla,sans-serif;text-align:center;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;border-radius:99px;border:1.5px solid rgba(77,10,22,.35);background:none;padding:0 16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.chips button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg)}
+.chips i{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(77,10,22,.3)}
+.panel label{display:block;font-weight:700;margin-bottom:16px}
+.panel input,.panel textarea{display:block;width:100%;margin-top:6px;border:1.5px solid rgba(77,10,22,.35);border-radius:14px;background:#fffaf6;padding:11px 14px;font:16px/1.4 Karla,sans-serif;color:inherit;min-height:48px}
+.hint{font-size:15px;margin:0 0 12px;min-height:23px}
+@media(min-width:861px){.make .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}.view{top:20px}.bq{height:min(68svh,620px)}.cat img{width:84px;height:84px}}
+</style>
+<section class="make" id="armar"><div class="wrap">
+<h2>Arma tu ramo</h2><p>Agrega flores, muévelas con el dedo y acércate con dos dedos para ver el detalle. La lista nos llega por WhatsApp; adjunta una captura si quieres mostrarnos cómo quedó.</p>
+<div class="chips" id="starts" style="margin-bottom:18px"></div>
+<div class="grid">
+<div class="view" id="view"><div class="stagebox"><div class="bq" id="bq"><div id="zo"><canvas id="lb" width="800" height="1000"></canvas><div id="its"></div><canvas id="lf" width="800" height="1000"></canvas><canvas id="lr" width="800" height="1000"></canvas><div id="exs"></div><div class="note" id="note" hidden></div></div></div>
+<div class="zoom"><button id="big"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 5.5v-4h4M11.5 1.5h4v4M15.5 11.5v4h-4M5.5 15.5h-4v-4"/></svg><span>Ampliar</span></button></div><div class="zbar"><button id="zout" aria-label="Alejar"><b>−</b></button><button id="zin" aria-label="Acercar"><b>+</b></button><button id="zfit">Todo</button></div>
+<div class="tools"><button id="undo" aria-label="Deshacer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 10H8"/></svg></button><button id="del" aria-label="Quitar la flor elegida"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12"/></svg></button></div></div>
+<div class="sum"><div aria-live="polite"><b id="cnt"></b><span id="price"></span></div><a class="btn full" id="send" target="_blank" rel="noopener">Pedir este ramo</a></div></div>
+<div class="panel">
+<div class="tabs" role="tablist" id="tabs"><button role="tab" data-t="0">Flores</button><button role="tab" data-t="1">Papel y cinta</button><button role="tab" data-t="2">Detalles</button></div>
+<div data-p="0"><p class="hint" id="hint" aria-live="polite"></p><div class="cat" id="cat"></div><h3>Follaje</h3><div class="cat" id="cat2"></div></div>
+<div data-p="1" hidden><fieldset><legend>Forma</legend><div class="chips" id="shape"></div></fieldset><fieldset><legend>Papel</legend><div class="chips" id="paper"></div></fieldset><fieldset><legend>Cinta</legend><div class="chips" id="ribbon"></div></fieldset></div>
+<div data-p="2" hidden><fieldset><legend>Súmale un regalo</legend><div class="cat" id="extras"></div></fieldset><label for="msg">Mensaje de la tarjeta<textarea id="msg" rows="2" maxlength="90" placeholder="Con cariño, para ti"></textarea></label>
+<label for="when">Para cuándo<input type="date" id="when"></label>
+<fieldset><legend>Cómo lo recibe</legend><div class="chips" id="how"></div></fieldset>
+<label for="where" id="whereL">Comuna de despacho<input id="where" autocomplete="address-level2" placeholder="Providencia"></label></div>
+</div></div></div></section>
+
+<style>
+.pick{padding-block:clamp(64px,10vw,120px)}
+.pick h2,.how h2{font-size:clamp(40px,6vw,64px);margin-bottom:28px}
+.pick button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;border:0;border-top:1px solid #cfd6b8;background:none;text-align:left;padding:14px 0;min-height:92px}
+.pick button:last-child{border-bottom:1px solid #cfd6b8}
+.pick b{display:block;font:500 clamp(25px,4vw,40px)/1.1 var(--serif)}
+.pick span span{color:#59624c}
+.pick .im{position:relative;width:66px;height:88px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pick .im img{position:absolute;inset:0;width:100%;height:100%}
+.pick button:hover .im{transform:scale(1.35) rotate(-4deg)}
+</style>
+<section class="pick wrap" id="elegir"><h2>¿Para quién es?</h2><div id="list"></div></section>
+
+<style>
+.how{background:var(--leaf);color:#fbfcf7;padding-block:clamp(56px,8vw,104px)}
+.how ol{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.how h3{font-size:30px;margin-bottom:6px}
+.how .btn{--fg:#fbfcf7;--bg:#4f5f2a}
+footer{background:#262e1c;color:#fbfcf7;padding-block:36px 44px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:baseline}
+footer b{font:600 28px var(--serif);flex-basis:100%}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+footer small{flex-basis:100%;font-size:14px;opacity:.8}
+</style>
+<section class="how" id="pedir"><div class="wrap"><h2>Cómo pedir</h2><ol>
+<li><h3>Elige o arma</h3>Pide una de las nuestras o arma tu propio ramo. El mensaje se escribe solo.</li>
+<li><h3>Confirmamos contigo</h3>Te respondemos por WhatsApp con disponibilidad, tamaño y precio.</li>
+<li><h3>La recibes</h3>Retiro en Lastarria, Santiago, o despacho coordinado contigo.</li></ol>
+<a class="btn full" id="wa">Escribir por WhatsApp</a></div></section>
+<footer><div class="wrap"><b>Flores & Espinas</b><span>WhatsApp +56 9 6594 5686</span><a href="/">Tienda de plantas</a><a href="https://instagram.com/floresyespinas_plantshop" target="_blank" rel="noopener">Instagram @floresyespinas_plantshop</a><small>Imágenes referenciales. Cada flor es distinta y depende de la temporada.</small></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// split: alto (0-1) donde nace la flor; focus: punto de la imagen que se acerca al ver las espinas
+const F=[
+ {id:'rosas',name:'Rosas',bg:'#f6bfbd',fg:'#4d0a16',dark:'#3b0a12',split:.553,focus:[.5,.8],petal:['#c8102e','#7d0719'],shape:'round',
+  t:'El amor también pincha',d:'Un ramo de rosas rojas para decirlo sin rodeos.',
+  tt:'Tallo con carácter',td:'Corta 2 cm en diagonal y cambia el agua cada dos días. Quita solo las espinas que toques: el tallo dura más si lo dejas entero.',who:'Para quien amas',why:'Rosas rojas, el clásico que no falla'},
+ {id:'girasoles',name:'Girasol',bg:'#ffd964',fg:'#432c00',dark:'#3d2704',split:.572,focus:[.5,.35],petal:['#ffc61a','#e58a00'],shape:'long',
+  t:'Manda un poco de sol',d:'Girasoles grandes para alegrar una casa entera.',
+  tt:'Sin espinas, con mucha sed',td:'Es la flor más fácil de tomar y la que más agua bebe. Revisa el florero todos los días y rellénalo.',who:'Para quien necesita ánimo',why:'Girasoles, alegría que se ve de lejos'},
+ {id:'cactus',name:'Cactus',bg:'#ffc3d9',fg:'#4b0c2c',dark:'#12321c',split:.366,focus:[.5,.5],petal:['#f0389a','#b5106a'],shape:'long',
+  t:'Duro por fuera, en flor por dentro',d:'Un cactus florecido que vuelve a sorprender.',
+  tt:'Mírame, no me toques',td:'Mucho sol directo y poca agua: riega recién cuando la tierra esté seca por completo. En invierno, casi nada.',who:'Para quien olvida regar',why:'Cactus en flor, vive con muy poco'},
+ {id:'cardos',name:'Cardos',bg:'#c5d3ee',fg:'#17264a',dark:'#16233f',split:.576,focus:[.6,.33],petal:['#9fb8ae','#5f7f78'],shape:'round',
+  t:'Belleza que no se marchita',d:'Cardos azules, lavanda y eucalipto en un ramo distinto.',
+  tt:'Pincha fresco, dura seco',td:'Cuélgalo boca abajo en un lugar oscuro y ventilado por unas dos semanas. Queda como ramo seco por meses.',who:'Para que dure meses',why:'Cardos azules, frescos hoy y secos después'},
+ {id:'corona',name:'Corona',bg:'#ffc9ad',fg:'#4a1a08',dark:'#40180b',split:.711,focus:[.5,.56],petal:['#ff7a55','#d9472a'],shape:'heart',
+  t:'Más espinas, más flores',d:'La corona de Cristo florece casi todo el año si tiene sol.',
+  tt:'Se poda con guantes',td:'Su savia blanca irrita la piel y es tóxica para mascotas. Ponla en alto, a pleno sol, y riega cuando la tierra esté seca.',who:'Para un balcón con sol',why:'Corona de Cristo, flores casi todo el año'}];
+const wa=t=>'https://wa.me/56965945686?text='+encodeURIComponent(t);
+const pic=(f,l='')=>`<img src="${f.id}-tallo.webp" alt=""${l}><img src="${f.id}-flor.webp" alt=""${l}>`;
+$('wa').href=wa('Hola, quiero hacer un pedido en Flores y Espinas'); $('wa').target='_blank'; $('wa').rel='noopener';
+$('figs').innerHTML=F.map(f=>`<div class="fig"><i><img src="${f.id}-tallo.webp" alt=""><img class="head" src="${f.id}-flor.webp" alt="" style="transform-origin:50% ${f.split*100}%"></i></div>`).join('');
+$('dock').innerHTML=F.map((f,i)=>`<button data-i="${i}" aria-label="${f.name}">${pic(f)}</button>`).join('')+(still?'':'<button id="auto"></button>');
+$('list').innerHTML=F.map((f,i)=>`<button data-i="${i}"><span><b>${f.who}</b><span>${f.why}</span></span><span class="im">${pic(f)}</span></button>`).join('');
+const stage=$('stage'),figs=[...$('figs').children],homeCopy=$('copy').innerHTML;
+let cur=-1,thorn=false,auto=!still,timer=0,W,H,fw,fh;
+
+function place(from){
+  W=stage.clientWidth;H=stage.clientHeight;const wide=W>860;
+  const ct=cur<0?0:$('copy').offsetTop; // en el celular la flor usa el espacio que deja el texto
+  fh=wide?Math.min(H*.8,W*.56):cur<0?Math.min(H*.5,W*1.12):Math.min(ct-70,W*1.25);fw=fh*.75;
+  const cx=wide?W*.68:W/2, cy=wide?H*.49:64+fh/2+4;
+  figs.forEach((el,i)=>{
+    el.style.width=fw+'px';let x,y,s=1,o=1,r=0,z=1;
+    if(cur<0){const k=[-2,-1,0,1,2][i],a=Math.abs(k);s=wide?.8-a*.06:.82-a*.1;
+      const step=wide?Math.min(W*.165,fw*.6):W*.185;x=W/2+k*step;
+      y=H-(wide?96:104)-fh*s*.5+(wide?0:a*4-H*.03);z=5-a;
+      if(wide){const lim=(H-400)/fh;s=Math.min(s,Math.max(.5,lim+.12)-a*.05);y=H-88-fh*s*.5}
+    }else if(i===cur){x=cx;y=cy;z=5;
+      if(thorn){const f=F[i].focus;s=wide?2:2.3;x=cx+(.5-f[0])*fw*s;y=(wide?cy:ct*.5+20)+(.5-f[1])*fh*s}
+    }else{const d=i<cur?-1:1;x=d<0?-fw*.6:W+fw*.6;y=cy+40;s=.6;o=0;r=d*50;z=0}
+    el.style.zIndex=z;el.style.opacity=o;
+    el.style.transform=`translate(${x-fw/2}px,${y-fh/2}px) rotateY(${r}deg) scale(${s})`;
+    el.classList.toggle('on',o>0);el.classList.toggle('zoom',thorn&&i===cur);
+  });
+}
+function bloom(i,delay=0){ // el tallo crece y luego la flor se abre
+  if(still)return;const [t,h]=figs[i].querySelectorAll('img'),e='cubic-bezier(.2,.9,.25,1)',b=F[i].split*100;
+  t.animate([{clipPath:'inset(100% -10% 0 -10%)'},{clipPath:`inset(${b*.8}% -10% 0 -10%)`,offset:.999},{clipPath:'none'}],{duration:650,delay,easing:'ease-out',fill:'backwards'});
+  h.animate([{transform:'scale(.04) rotate(-28deg)',opacity:0},{opacity:1,offset:.12},{transform:'scale(1.05) rotate(2deg)',offset:.72},{transform:'none'}],{duration:1500,delay:delay+300,easing:e,fill:'backwards'});
+}
+function copyIn(html){$('copy').innerHTML=html;if(!still)[...$('copy').children].forEach((c,k)=>c.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,delay:180+k*90,easing:'ease-out',fill:'backwards'}))}
+function paint(){
+  const f=F[cur];stage.classList.toggle('home',cur<0);stage.classList.toggle('thorn',thorn);
+  stage.style.setProperty('--bg',f?(thorn?f.dark:f.bg):'#e9f0cf');stage.style.setProperty('--fg',f?(thorn?'#fff6ec':f.fg):'#262e1c');
+  $('dock').querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur));
+  if(!f)return copyIn(homeCopy);
+  $('ghost').textContent=thorn?'':f.name;
+  copyIn(`<h2>${thorn?f.tt:f.t}</h2><p>${thorn?f.td:f.d}</p><div class="acts"><a class="btn full" target="_blank" rel="noopener" href="${wa('Hola, quiero pedir: '+(f.id==='corona'?'Corona de Cristo':f.id==='girasoles'?'Girasoles':f.name)+'. ¿Tienen disponible?')}">Pedir por WhatsApp</a><button class="btn" id="flip">${thorn?'Volver a la flor':'Ver sus espinas'}</button></div>`);
+  $('flip').onclick=()=>{stop();thorn=!thorn;paint();place()};
+}
+function go(i){i=(i+6)%6===5?-1:(i+6)%6;if(i===cur&&!thorn)return;const same=i===cur;cur=i;thorn=false;paint();place();
+  if(!same){if(i>=0)bloom(i);burst(i)}arm()}
+function arm(){clearTimeout(timer);if(auto)timer=setTimeout(()=>{if(document.hidden||!seen)return arm();go(cur+1)},cur<0?4200:5600);drawAuto()}
+function stop(){auto=false;clearTimeout(timer);drawAuto()}
+function drawAuto(){const b=$('auto');if(!b)return;b.setAttribute('aria-label',auto?'Pausar':'Reproducir');
+  b.innerHTML=`<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="${auto?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z'}"/></svg>`}
+
+/* pétalos */
+const cv=$('petals'),g=cv.getContext('2d'),N=innerWidth<700?20:38;let ps=[],dpr=1,seen=true,wind=0,last=0;
+function sprite([a,b],shape){const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.translate(48,48);
+  x.beginPath();if(shape==='long'){x.moveTo(0,-42);x.bezierCurveTo(20,-20,17,20,3,42);x.lineTo(-3,42);x.bezierCurveTo(-17,20,-20,-20,0,-42)}
+  else if(shape==='heart'){x.moveTo(0,-26);x.bezierCurveTo(14,-44,42,-30,34,0);x.bezierCurveTo(28,22,10,32,0,40);x.bezierCurveTo(-10,32,-28,22,-34,0);x.bezierCurveTo(-42,-30,-14,-44,0,-26)}
+  else{x.moveTo(-4,40);x.bezierCurveTo(-38,24,-40,-20,-14,-36);x.bezierCurveTo(4,-44,34,-30,34,-2);x.bezierCurveTo(34,20,14,36,-4,40)}
+  const l=x.createLinearGradient(-24,-36,22,40);l.addColorStop(0,a);l.addColorStop(1,b);x.fillStyle=l;x.fill();x.clip();
+  const r=x.createRadialGradient(-12,-16,2,-8,-10,40);r.addColorStop(0,'rgba(255,255,255,.42)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(-48,-48,96,96);
+  x.strokeStyle='rgba(60,0,10,.13)';x.lineWidth=1;for(let k=-3;k<4;k++){x.beginPath();x.moveTo(0,42);x.quadraticCurveTo(k*9,4,k*11,-40);x.stroke()}
+  const soft=document.createElement('canvas');soft.width=soft.height=96;const s=soft.getContext('2d');s.globalAlpha=.09;for(let k=0;k<16;k++){const q=k*Math.PI/8;s.drawImage(c,8+Math.cos(q)*5,8+Math.sin(q)*5,80,80)}
+  return [c,soft]}
+const SP=F.map(f=>sprite(f.petal,f.shape));
+const R=(a,b)=>a+Math.random()*(b-a),pickS=i=>SP[i<0?Math.floor(Math.random()*5):i];
+function make(i,x,y,vx=0,vy=0){const near=Math.random()<.16,z=near?R(1.5,2.3):R(.3,.85);return{s:pickS(i)[near?1:0],x,y,vx,vy,z,a:R(0,6.3),va:R(-.9,.9),f:R(0,6.3),vf:R(.8,2.4),p:R(0,6.3)}}
+function burst(i){if(still)return;const w=cv.clientWidth,h=cv.clientHeight,x=i<0?w/2:w>860?w*.68:w/2,y=i<0?h*.6:h*.3;
+  ps=ps.slice(-N).concat(Array.from({length:N},()=>{const q=R(0,6.3),v=R(120,560);return make(i,x,y,Math.cos(q)*v,Math.sin(q)*v-140)}))}
+function size(){dpr=Math.min(devicePixelRatio||1,1.75);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr}
+function draw(p){g.setTransform(dpr,0,0,dpr,p.x*1,0);const c=Math.cos(p.a),s=Math.sin(p.a),k=p.z*.42,fl=Math.cos(p.f)*.8+.2;
+  g.setTransform(dpr*c*k,dpr*s*k,-dpr*s*k*fl,dpr*c*k*fl,p.x*dpr,p.y*dpr);g.drawImage(p.s,-48,-48)}
+function tick(t){if(!seen||document.hidden){last=0;return setTimeout(()=>requestAnimationFrame(tick),300)}
+  const dt=Math.min(.05,last?(t-last)/1000:.016);last=t;const w=cv.clientWidth,h=cv.clientHeight;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);wind*=.97;
+  while(ps.length<N)ps.push(make(cur,R(0,w),R(-h*.5,-40)));
+  for(let k=ps.length;k--;){const p=ps[k],d=Math.exp(-dt*1.7);p.vx*=d;p.vy*=d;p.p+=dt*1.5;
+    p.x+=(p.vx+Math.sin(p.p)*26*p.z+wind*p.z)*dt;p.y+=(p.vy+(34+46*p.z))*dt;p.a+=p.va*dt;p.f+=p.vf*dt;
+    if(p.y>h+60||p.x<-160||p.x>w+160){if(ps.length>N)ps.splice(k,1);else ps[k]=make(cur,R(0,w),-50);continue}
+    draw(p)}
+  requestAnimationFrame(tick)}
+
+/* gestos */
+let sx=null,sy=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;sx=e.clientX;sy=e.clientY});
+stage.addEventListener('pointermove',e=>{wind=Math.max(-260,Math.min(260,wind+e.movementX*3))});
+addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){stop();go(cur+(dx<0?1:-1))}});
+addEventListener('pointercancel',()=>sx=null);
+addEventListener('keydown',e=>{if(!seen||e.target.matches('input,textarea,select')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
+$('dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='auto'){auto=!auto;arm();return}stop();go(+b.dataset.i)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();scrollTo({top:0,behavior:still?'auto':'smooth'});go(+b.dataset.i)};
+$('home').onclick=()=>{stop();go(-1)};
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(stage);
+const ro=new ResizeObserver(()=>{size();place()});ro.observe(stage);
+
+size();place();drawAuto();
+Promise.all([...document.querySelectorAll('.fig img')].map(i=>i.decode().catch(()=>{}))).then(()=>{
+  F.forEach((f,i)=>bloom(i,[420,210,0,210,420][i]));setTimeout(()=>burst(-1),500);arm();
+  if(!still)requestAnimationFrame(tick)});
+}
+</script>
+<script>
+{
+// ===== Armador de ramos =====
+// Para mostrar el total estimado, pon el precio en pesos de cada flor (hoy null = «lo confirmamos por WhatsApp»).
+const FL=[
+ {id:'rosa-roja',n:'Rosa roja',pl:'rosas rojas',w:70,precio:null},{id:'rosa-rosada',n:'Rosa rosada',pl:'rosas rosadas',w:70,precio:null},{id:'rosa-blanca',n:'Rosa blanca',pl:'rosas blancas',w:70,precio:null},
+ {id:'rosa-negra',n:'Rosa negra',pl:'rosas negras',w:70,precio:null},{id:'rosa-amarilla',n:'Rosa amarilla',pl:'rosas amarillas',w:72,precio:null},{id:'peonia',n:'Peonía',pl:'peonías',w:86,precio:null},{id:'hortensia',n:'Hortensia',pl:'hortensias',w:92,precio:null},
+ {id:'girasol',n:'Girasol',pl:'girasoles',w:86,precio:null},{id:'lirio',n:'Lirio',pl:'lirios',w:88,precio:null},{id:'clavel',n:'Clavel',pl:'claveles',w:70,precio:null},
+ {id:'lirio-rosado',n:'Lirio rosado',pl:'lirios rosados',w:90,precio:null},{id:'gerbera',n:'Gerbera',pl:'gerberas',w:76,precio:null},{id:'margarita',n:'Margarita',pl:'margaritas',w:64,precio:null},
+ {id:'lisianthus',n:'Lisianthus',pl:'lisianthus',w:72,precio:null},{id:'tulipan',n:'Tulipán',pl:'tulipanes',w:62,precio:null},{id:'cardo-azul',n:'Cardo azul',pl:'cardos azules',w:80,precio:null},
+ {id:'eucalipto',n:'Eucalipto',pl:'ramas de eucalipto',w:78,h:140,verde:1,precio:null},{id:'gypsophila',n:'Ilusión',pl:'ramas de ilusión',w:116,h:139,verde:1,precio:null},{id:'lavanda',n:'Lavanda',pl:'ramas de lavanda',w:28,h:142,verde:1,precio:null}];
+const PAPER=[['Kraft','#cfa673'],['Blanco','#f7f3ea'],['Rosado','#eeb0b6'],['Verde','#93a368'],['Celofán negro','#2b2828']];
+const RIB=[['Burdeo','#7c1027'],['Dorada','#d99a2b'],['Rosada','#e58a9c'],['Blanca','#fbf7ef'],['Verde','#4f5f2a']];
+const EX=[{id:'oso',n:'Peluche',w:100,h:120,precio:null},{id:'chocolates',n:'Chocolates',w:92,h:88,precio:null},{id:'vela',n:'Vela',w:60,h:81,precio:null},{id:'suculenta',n:'Suculenta',w:70,h:95,precio:null}];
+const SHAPE=[['clasico','Clásico'],['redondo','Redondo'],['corazon','Corazón']],HOW=['Retiro en Lastarria','Despacho'];
+const START=[['Romántico',{peonia:4,'rosa-blanca':4,'rosa-rosada':5,hortensia:2,eucalipto:4,gypsophila:3},2,2],['Solo rosas',{'rosa-roja':15,gypsophila:5},4,0],['Girasoles',{girasol:12,eucalipto:3,gypsophila:4},0,1],['Silvestre',{gerbera:4,margarita:6,'cardo-azul':3,lisianthus:3,lavanda:5},0,4],['Desde cero',{},0,0]];
+const $=i=>document.getElementById(i),by=i=>FL.find(f=>f.id===i),N=400,HH=500;
+let st={items:[],paper:0,rib:0,shape:'clasico',how:0,ex:[],msg:'',when:'',where:''},past=[],sel=-1,uid=1,fresh=0;
+
+const inside={clasico:(x,y)=>((x-200)/114)**2+((y-196)/92)**2<=1&&y<278,redondo:(x,y)=>Math.hypot(x-200,y-222)<=116,
+ corazon:(x,y)=>{const a=(x-200)/112,b=-(y-222)/112+.12;return (a*a+b*b-1)**3-a*a*b*b*b<=0}};
+const mid={clasico:[200,198],redondo:[200,222],corazon:[200,222]};
+const rnd=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+const slots={};for(const k in inside){const a=[],dx=k==='clasico'?54:49,dy=k==='clasico'?44:43,[cx,cy]=mid[k];let q=1;
+  for(let j=-5;j<=5;j++)for(let i=-5;i<=5;i++){const x=cx+i*dx+(j&1?dx/2:0),y=cy+j*dy;if(inside[k](x,y))a.push([x+(rnd(q++)-.5)*9,y+(rnd(q++)-.5)*9])}
+  slots[k]=a.sort((p,r)=>Math.hypot(p[0]-cx,p[1]-cy)-Math.hypot(r[0]-cx,r[1]-cy))}
+{ // corazón: primero el contorno a distancias iguales, luego el centro
+  const H=(t,k)=>[200+6.7*k*16*Math.sin(t)**3,212-6.7*k*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))];
+  const ring=(k,n)=>{const P=[];let L=0,pr=H(0,k);for(let i=0;i<=600;i++){const p=H(i/600*2*Math.PI,k);L+=Math.hypot(p[0]-pr[0],p[1]-pr[1]);P.push([p,L]);pr=p}return Array.from({length:n},(_,i)=>P.find(q=>q[1]>=L*i/n)[0])};
+  const o=ring(.98,14),half=Math.ceil(o.length/2),mix=[];for(let i=0;i<half;i++)for(const j of i?[i,o.length-i]:[0])if(!mix.includes(j)&&o[j])mix.push(j);
+  const alt=[...mix.filter((_,i)=>i%4<2),...mix.filter((_,i)=>i%4>1)];if(!mix.includes(7))alt.push(7);
+  slots.corazon=[...new Set(alt)].map(i=>o[i]).concat([[200,216],[160,182],[240,182],[200,262],[160,228],[240,228]])}
+const greens=k=>{const [cx,cy]=mid[k],a=[];const list=k==='clasico'?[-90,-52,-128,-20,-160,-71,-109,-36,-144,-4,-176]:[-90,30,150,-30,-150,90,0,180,-60,-120,60,120];
+  for(const d of list){const t=d*Math.PI/180,R=k==='clasico'?[122,92]:k==='corazon'?[118,104]:[104,104];a.push([cx+Math.cos(t)*R[0],cy+Math.sin(t)*R[1],d+90])}return a};
+function spot(id,items){const v=by(id).verde,L=v?greens(st.shape):slots[st.shape],same=items.filter(i=>!!by(i.id).verde===!!v);
+  const free=(S,d)=>S.find(s=>!same.some(i=>Math.hypot(i.x-s[0],i.y-s[1])<d));
+  const p=free(L,24)||(v?null:free(L.map(s=>[s[0]+20,s[1]+15]).filter(s=>inside[st.shape](s[0],s[1])),12)); // si se llena, usa los huecos
+  return p?{x:p[0],y:p[1],r:v?p[2]:(rnd(items.length+3)-.5)*70}:null}
+function relay(items){const out=[];for(const i of items){const s=spot(i.id,out);if(s)out.push({...i,...s})}return out}
+function build(o){const a=[];const order=[];const m={...o};let more=1;while(more){more=0;for(const k in m)if(m[k]>0){order.push(k);m[k]--;more=1}}
+  for(const id of order){const s=spot(id,a);if(s)a.push({id,u:uid++,...s})}return a}
+
+// papel, caja y cinta: fotos en gris que se tiñen con el color elegido
+const IM={},paint=()=>{layers(true)};for(const n of ['celofan-atras','celofan-frente','celofan-redondo','papel-atras','papel-frente','papel-redondo','caja-corazon','cinta']){const i=IM[n]=new Image();i.onload=paint;i.src=n+'.webp'}
+const tmp=document.createElement('canvas');
+function put(c,n,color,x,y,w){const i=IM[n];if(!i.naturalWidth)return;tmp.width=i.naturalWidth;tmp.height=i.naturalHeight;const t=tmp.getContext('2d');t.drawImage(i,0,0);if(color){t.globalCompositeOperation='multiply';t.fillStyle=color;t.fillRect(0,0,tmp.width,tmp.height);t.globalCompositeOperation='destination-in';t.drawImage(i,0,0)}
+  c.drawImage(tmp,x*2,y*2,w*2,w*2*tmp.height/tmp.width)}
+let key='';
+function layers(force){const k=[st.shape,st.paper,st.rib].join();if(k===key&&!force)return;key=k;
+  const [b,f,o]=['lb','lf','lr'].map(i=>{const c=$(i).getContext('2d');c.clearRect(0,0,800,1000);return c}),negro=PAPER[st.paper][0]==='Celofán negro',p=PAPER[st.paper][1],P2=negro?['celofan',null]:['papel',p],z=RIB[st.rib][1];
+  if(st.shape==='clasico'){put(b,P2[0]+'-atras',P2[1],6.5,28,387);put(f,P2[0]+'-frente',P2[1],6.5,28,387);put(o,'cinta',z,142,303,116)}
+  else if(st.shape==='redondo'){put(b,P2[0]+'-redondo',P2[1],16,-24,368);put(o,'cinta',z,127,316,147)}
+  else{put(b,'caja-corazon',p,24,-3,352);put(o,'cinta',z,132,318,137)}}
+
+const snap=()=>{past.push(JSON.stringify(st));if(past.length>40)past.shift()};
+const plural=(n,f)=>n+' '+(n===1?f.n.toLowerCase():f.pl);
+function counts(){const c={};for(const i of st.items)c[i.id]=(c[i.id]||0)+1;return c}
+function clp(n){return '$'+n.toLocaleString('es-CL')}
+function dateTxt(){if(!st.when)return '';const [y,m,d]=st.when.split('-');return `${d}-${m}-${y}`}
+function draw(){
+  const c=counts(),K=st.shape==='clasico'?1.16:1;layers();
+  const ord=st.items.map((it,i)=>({it,i,f:by(it.id)})).sort((a,b)=>(b.f.verde||0)-(a.f.verde||0)||a.it.y-b.it.y);
+  $('its').innerHTML=ord.map(({it,i,f})=>`<button class="it${i===sel?' sel':''}${it.u>fresh?' new':''}" data-n="${i}" aria-label="${f.n}" style="--r:${it.r}deg;left:${it.x/4}%;top:${it.y/5}%;width:${f.w*K/4}%;height:${(f.h||f.w)*K/5}%"><img src="f-${f.id}.webp" alt=""></button>`).join('');
+  fresh=uid-1;$('note').hidden=!st.msg.trim();$('note').textContent=st.msg;
+  const P=[[64,494],[340,496],[132,498],[270,498]];$('exs').innerHTML=EX.filter(e=>st.ex.includes(e.id)).map((e,i)=>`<img class="ex" src="x-${e.id}.webp" alt="${e.n}" style="left:${P[i][0]/4}%;top:${P[i][1]/5}%;width:${e.w/4}%">`).join('');
+  const card=f=>`<button data-id="${f.id}"><img src="f-${f.id}.webp" alt="" loading="lazy">${f.n}${f.precio?`<span>${clp(f.precio)}</span>`:''}${c[f.id]?`<em>${c[f.id]}</em>`:''}</button>`;
+  $('cat').innerHTML=FL.filter(f=>!f.verde).map(card).join('');$('cat2').innerHTML=FL.filter(f=>f.verde).map(card).join('');
+  $('extras').innerHTML=EX.map(e=>`<button data-x="${e.id}" class="${st.ex.includes(e.id)?'on':''}" aria-pressed="${st.ex.includes(e.id)}"><img src="x-${e.id}.webp" alt="" loading="lazy">${e.n}${e.precio?`<span>${clp(e.precio)}</span>`:''}</button>`).join('');
+  const chip=(L,on,k)=>L.map((v,i)=>`<button data-k="${k}" data-v="${i}" aria-pressed="${on(i)}">${v[1]&&v[1][0]==='#'?`<i style="background:${v[1]}"></i>`:''}${k==='shape'?v[1]:Array.isArray(v)?v[0]:v}</button>`).join('');
+  $('paper').innerHTML=chip(PAPER,i=>i===st.paper,'paper');$('ribbon').innerHTML=chip(RIB,i=>i===st.rib,'rib');
+  $('shape').innerHTML=chip(SHAPE,i=>SHAPE[i][0]===st.shape,'shape');$('how').innerHTML=chip(HOW,i=>i===st.how,'how');$('whereL').hidden=st.how!==1;
+  info(c)}
+function info(c=counts()){
+  const fl=st.items.filter(i=>!by(i.id).verde).length,gr=st.items.length-fl;
+  $('cnt').textContent=st.items.length?`${fl} ${fl===1?'flor':'flores'}${gr?` y ${gr} ${gr===1?'rama':'ramas'}`:''}`:'Ramo vacío';
+  const xs=EX.filter(e=>st.ex.includes(e.id)),full=st.items.length&&st.items.every(i=>by(i.id).precio)&&xs.every(e=>e.precio);
+  $('price').textContent=full?'Desde '+clp(st.items.reduce((s,i)=>s+by(i.id).precio,0)+xs.reduce((s,e)=>s+e.precio,0)):'Precio por WhatsApp';
+  $('undo').disabled=!past.length;$('del').disabled=sel<0;
+  $('hint').textContent=sel>=0?'Arrástrala para moverla, o toca otra de la lista para cambiarla.':'Toca una flor para agregarla.';
+  const L=['Hola, armé este ramo en la página de Flores y Espinas:','',...FL.filter(f=>c[f.id]).map(f=>'• '+plural(c[f.id],f)),'',`Forma: ${SHAPE.find(s=>s[0]===st.shape)[1]}`,`Papel: ${PAPER[st.paper][0]}`,`Cinta: ${RIB[st.rib][0]}`];
+  if(xs.length)L.push('Regalos: '+xs.map(e=>e.n.toLowerCase()).join(', '));if(st.msg.trim())L.push('Tarjeta: «'+st.msg.trim()+'»');if(st.when)L.push('Para el: '+dateTxt());L.push(st.how===1?'Despacho'+(st.where.trim()?' a '+st.where.trim():''):HOW[0],'','¿Me confirman disponibilidad y precio?');
+  const s=$('send');if(st.items.length){s.href='https://wa.me/56965945686?text='+encodeURIComponent(L.join('\n'));s.style.opacity=1;s.removeAttribute('aria-disabled')}else{s.removeAttribute('href');s.style.opacity=.45;s.setAttribute('aria-disabled','true')}
+  try{localStorage.setItem('fe-ramo-3',JSON.stringify(st))}catch{}}
+
+$('starts').innerHTML=START.map((s,i)=>`<button data-s="${i}">${s[0]}</button>`).join('');
+$('starts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=START[b.dataset.s];snap();sel=-1;st.items=build(s[1]);st.paper=s[2];st.rib=s[3];draw()};
+$('extras').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;snap();st.ex=st.ex.includes(x)?st.ex.filter(i=>i!==x):[...st.ex,x];draw();document.querySelector(`[data-x=${x}]`).focus({preventScroll:true})};
+$('cat').onclick=$('cat2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;
+  if(sel>=0){const i=st.items[sel];if(!by(i.id).verde===!by(id).verde){snap();i.id=id;i.u=uid++;sel=-1;draw();return}sel=-1}
+  const s=spot(id,st.items);if(!s){draw();$('hint').textContent=by(id).verde?'Ya no caben más ramas en este ramo.':'Ramo completo. Quita o cambia una flor.';return}
+  snap();st.items.push({id,u:uid++,...s});draw()};
+document.querySelector('.make .panel').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const v=+b.dataset.v,k=b.dataset.k;snap();sel=-1;
+  if(k==='shape'){st.shape=SHAPE[v][0];st.items=relay(st.items)}else st[k]=v;draw();document.querySelector(`[data-k=${k}][data-v="${v}"]`).focus({preventScroll:true})});
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.t)};
+function tab(t){for(const b of $('tabs').children)b.setAttribute('aria-selected',+b.dataset.t===t);document.querySelectorAll('[data-p]').forEach(p=>p.hidden=+p.dataset.p!==t)}
+$('undo').onclick=()=>{if(!past.length)return;st=JSON.parse(past.pop());sel=-1;fields();draw()};
+const drop=()=>{if(sel<0)return;snap();st.items.splice(sel,1);sel=-1;draw()};$('del').onclick=drop;
+for(const k of ['msg','when','where'])$(k).addEventListener('input',e=>{st[k]=e.target.value;k==='msg'?draw():info()});
+function fields(){for(const k of ['msg','when','where'])$(k).value=st[k]||''}
+// mover flores, acercar con dos dedos o doble toque, y recorrer el ramo ampliado
+let dg=null,pan=null,pin=null,tap=null,Z=1,X=0,Y=0;const q=$('bq'),pts=new Map();
+function view(){const w=q.clientWidth,h=q.clientHeight;Z=Math.max(1,Math.min(4,Z));X=Math.min(0,Math.max(w-w*Z,X));Y=Math.min(0,Math.max(h-h*Z,Y));$('zo').style.transform=Z===1?'none':`translate(${X}px,${Y}px) scale(${Z})`;$('zout').disabled=$('zfit').disabled=Z<=1;$('zin').disabled=Z>=4;$('view').classList.toggle('near',Z>1)}
+function zoomAt(z,cx,cy,soft){z=Math.max(1,Math.min(4,z));X=cx-(cx-X)*z/Z;Y=cy-(cy-Y)*z/Z;Z=z;$('zo').style.transition=soft?'transform .28s ease-out':'none';view()}
+const at=e=>{const b=q.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+const pair=()=>{const [a,b]=[...pts.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
+q.addEventListener('pointerdown',e=>{const p=at(e);pts.set(e.pointerId,p);try{q.setPointerCapture(e.pointerId)}catch{}
+  if(pts.size===2){if(dg&&dg.m){st=JSON.parse(dg.s);draw()}dg=pan=tap=null;pin={...pair(),z:Z,X,Y};return}
+  if(pts.size>2)return;const b=e.target.closest('.it'),i=b?+b.dataset.n:-1;tap={i,p,t:Date.now(),last:tap&&tap.up?tap:null};
+  if(b&&(Z===1||i===sel))dg={i,b,p,ox:st.items[i].x,oy:st.items[i].y,m:0,k:N/q.clientWidth/Z,s:JSON.stringify(st)};else if(Z>1)pan={p,X,Y}});
+q.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=at(e);pts.set(e.pointerId,p);
+  if(pin&&pts.size===2){const n=pair(),z=Math.max(1,Math.min(4,pin.z*n.d/pin.d));$('zo').style.transition='none';X=n.x-(pin.x-pin.X)*z/pin.z;Y=n.y-(pin.y-pin.Y)*z/pin.z;Z=z;view();return}
+  if(tap&&Math.hypot(p[0]-tap.p[0],p[1]-tap.p[1])>8)tap.mv=1;
+  if(dg){const dx=(p[0]-dg.p[0])*dg.k,dy=(p[1]-dg.p[1])*dg.k;if(!dg.m&&!(tap&&tap.mv))return;dg.m=1;const it=st.items[dg.i];it.x=Math.max(40,Math.min(360,dg.ox+dx));it.y=Math.max(28,Math.min(st.shape==='clasico'?290:380,dg.oy+dy));dg.b.style.left=it.x/4+'%';dg.b.style.top=it.y/5+'%'}
+  else if(pan){$('zo').style.transition='none';X=pan.X+p[0]-pan.p[0];Y=pan.Y+p[1]-pan.p[1];view()}});
+const up=e=>{if(!pts.delete(e.pointerId))return;if(pin){if(!pts.size)pin=null;return}
+  const d=dg,t=tap;dg=pan=null;if(d&&d.m){past.push(d.s);tap=null;draw();return}if(e.type==='pointercancel'||!t||t.mv){tap=null;return}
+  const L=t.last;if(L&&Date.now()-L.up<320&&Math.hypot(L.p[0]-t.p[0],L.p[1]-t.p[1])<30){tap=null;sel=-1;draw();zoomAt(Z>1?1:2.4,t.p[0],t.p[1],true);return}
+  t.up=Date.now();t.last=null;const n=t.i<0||t.i===sel?-1:t.i;if(n!==sel){sel=n;draw()}};
+q.addEventListener('pointerup',up);q.addEventListener('pointercancel',up);
+q.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const p=at(e);zoomAt(Z*Math.exp(-e.deltaY*.01),p[0],p[1])},{passive:false});
+const step=f=>zoomAt(Z*f,q.clientWidth/2,q.clientHeight*.42,true);$('zin').onclick=()=>step(1.5);$('zout').onclick=()=>step(1/1.5);$('zfit').onclick=()=>zoomAt(1,0,0,true);
+function big(on){$('view').classList.toggle('big',on);document.documentElement.style.overflow=on?'hidden':'';$('big').lastElementChild.textContent=on?'Cerrar':'Ampliar';Z=1;X=Y=0;$('zo').style.transition='none';view()}
+$('big').onclick=()=>big(!$('view').classList.contains('big'));addEventListener('keydown',e=>{if(e.key==='Escape'&&$('view').classList.contains('big'))big(false)});
+const zro=new ResizeObserver(view);zro.observe(q);
+q.addEventListener('keydown',e=>{const b=e.target.closest('.it');if(!b)return;const i=+b.dataset.n,it=st.items[i],m={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
+  if(m){snap();it.x=Math.max(40,Math.min(360,it.x+m[0]));it.y=Math.max(28,Math.min(st.shape==='clasico'?290:380,it.y+m[1]))}else if(e.key==='Enter'||e.key===' ')sel=sel===i?-1:i;else if(e.key==='Delete'||e.key==='Backspace'){sel=i;e.preventDefault();return drop()}else return;
+  e.preventDefault();e.stopPropagation();draw();q.querySelector(`[data-n="${i}"]`)?.focus({preventScroll:true})});
+
+function boot(d){let s=d&&d.st;if(!s)try{s=JSON.parse(localStorage.getItem('fe-ramo-3'))}catch{}
+  if(s&&Array.isArray(s.items)&&inside[s.shape]&&PAPER[s.paper]&&RIB[s.rib]){st={...st,...s,ex:Array.isArray(s.ex)?s.ex.filter(x=>EX.some(e=>e.id===x)):[],items:s.items.filter(i=>by(i.id)).map(i=>({id:i.id,x:+i.x||200,y:+i.y||170,r:+i.r||0,u:uid++}))}}
+  else{st.items=build(START[0][1]);st.paper=START[0][2];st.rib=START[0][3]}
+  fresh=uid;const t=new Date(),z=n=>String(n).padStart(2,'0');$('when').min=`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`;fields();tab(0);draw()}
+window.claude?.hot?.snapshot?.(()=>({st}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
