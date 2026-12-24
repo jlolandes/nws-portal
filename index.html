@@ -7,13 +7,13 @@
 <meta property="og:title" content="Club Flores & Espinas"><meta property="og:description" content="Tus compras florecen: junta flores y gana premios."><meta property="og:image" content="https://floresyespinas.cl/club/logo.jpg"><meta property="og:url" content="https://floresyespinas.cl/club/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="club.css"></head><body>
+<link rel="stylesheet" href="club.css?v=2"></head><body>
 <main class="cli" id="cli"><p>Cargando tu tarjeta…</p></main><div id="toast" role="status" hidden></div>
 <script src="qrcode.js"></script><script src="club.js"></script>
 <script>
 {
 const FL=['f-rosa-roja','f-margarita','f-rosa-rosada','f-lirio','f-girasol','f-lisianthus','f-gerbera','f-peonia','f-hortensia','x-suculenta'];
-const WA='https://wa.me/56965945686?text=',top='<div class="top"><img src="logo.jpg" alt="">Club Flores & Espinas</div>';
+const WA='https://wa.me/56965945686?text=',top='<nav class="volver" aria-label="Volver"><a href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6"/></svg>Volver a la tienda</a><a href="/ramos/">Ramos</a></nav><div class="top"><img src="logo.jpg" alt="">Club Flores & Espinas</div>';
 let key=null,c=null,adding=false,fresh=0;
 const nextTxt=n=>{const p=place(n)%10;if(n&&p===0)return'Completaste tu tarjeta. Retira tu suculenta y usa tu 10% en la próxima compra.';if(p===4)return'Tu próxima compra tiene 5% de descuento.';if(p<4)return`Te faltan ${5-p} compras para tu 5% de descuento.`;if(p===9)return'Con tu próxima compra te llevas una suculenta de regalo.';return`Te faltan ${10-p} compras para tu suculenta y tu 10%.`};
 const qr=k=>{const g=qrcode(0,'M');g.addData('https://floresyespinas.cl/club/panel/#'+k);g.make();return g.createSvgTag({cellSize:4,margin:1,scalable:true})};
