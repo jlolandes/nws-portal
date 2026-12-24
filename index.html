@@ -53,7 +53,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .dock button[aria-current=true]{opacity:1;transform:translateY(-6px) scale(1.18)}
 .dock button[aria-current=true]::after{content:"";position:absolute;left:50%;bottom:-5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
 .dock #auto{width:44px;height:44px;opacity:.85;display:grid;place-items:center}
-@media(max-width:700px){.top nav a:not(:last-child){display:none}}
+@media(max-width:700px){.top nav a.w{display:none}.top nav{gap:16px}.top .brand{gap:7px;font-size:20px}.top .brand img{width:40px;height:40px}}
 @media(max-width:860px){.copy .acts{gap:8px;flex-wrap:nowrap}.copy .btn{padding-inline:clamp(10px,3.8vw,18px);font-size:clamp(14px,4vw,16px)}}
 @media(min-width:861px){
  .copy{bottom:auto;top:50%;transform:translateY(-54%);right:auto;left:max(56px,calc(50vw - 564px));width:min(440px,38vw);padding:0;text-align:left}
@@ -66,8 +66,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(min-width:861px) and (max-height:820px){.home .copy{top:74px}.home .copy h1{font-size:52px}}
 </style>
 <section class="stage home" id="stage" aria-label="Nuestras flores">
-  <header class="top"><button class="brand" id="home" aria-label="Flores & Espinas, inicio"><img src="logo.jpg" alt="">Flores & Espinas</button>
-    <nav><a href="#elegir">Cuál elegir</a><a href="#pedir">Cómo pedir</a><a href="#armar">Arma tu ramo</a></nav></header>
+  <header class="top"><a class="brand" href="/" aria-label="Volver a la tienda Flores & Espinas"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6"/></svg><img src="logo.jpg" alt=""><span>Flores & Espinas</span></a>
+    <nav><a class="w" href="#armar">Arma tu ramo</a><a class="w" href="#pedir">Cómo pedir</a><a href="/#tienda">Plantas</a><a href="/club/">Club</a></nav></header>
   <div class="ghost" id="ghost" aria-hidden="true"></div>
   <div class="figs" id="figs"></div><div class="scrim"></div>
   <canvas id="petals" aria-hidden="true"></canvas>
@@ -78,6 +78,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .make{--bg:#f6d5d0;--fg:#4d0a16;background:var(--bg);color:var(--fg);padding-block:clamp(48px,7vw,96px)}
 .make h2{font-size:clamp(40px,6vw,64px)}.make h2+p{max-width:46ch;margin:10px 0 20px}
+.volver{display:flex;justify-content:space-between;gap:16px;margin:-24px 0 20px}.volver a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none}
 .make .grid{display:grid;gap:14px}
 .view{position:sticky;top:8px;z-index:3;background:#fbe9e5;border-radius:26px;box-shadow:0 10px 26px rgba(77,10,22,.14);overflow:hidden}
 .bq{position:relative;height:min(47svh,430px);aspect-ratio:400/500;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -122,6 +123,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(min-width:861px){.make .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}.view{top:20px}.bq{height:min(68svh,620px)}.cat img{width:84px;height:84px}}
 </style>
 <section class="make" id="armar"><div class="wrap">
+<nav class="volver" aria-label="Volver"><a href="/"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6"/></svg>Volver a la tienda</a><a href="/club/">Club</a></nav>
 <h2>Arma tu ramo</h2><p>Agrega flores, muévelas con el dedo y acércate con dos dedos para ver el detalle. El precio se suma solo y la lista nos llega por WhatsApp; adjunta una captura si quieres mostrarnos cómo quedó.</p>
 <div class="chips" id="starts" style="margin-bottom:18px"></div>
 <div class="grid">
@@ -168,7 +170,7 @@ footer small{flex-basis:100%;font-size:14px;opacity:.8}
 <li><h3>Confirmamos contigo</h3>Te respondemos por WhatsApp con la disponibilidad y el total. El despacho se cobra aparte.</li>
 <li><h3>La recibes</h3>Retiro en Lastarria, Santiago, o despacho coordinado contigo.</li></ol>
 <a class="btn full" id="wa">Escribir por WhatsApp</a></div></section>
-<footer><div class="wrap"><b>Flores & Espinas</b><span>WhatsApp +56 9 6594 5686</span><a href="/">Tienda de plantas</a><a href="https://instagram.com/floresyespinas_plantshop" target="_blank" rel="noopener">Instagram @floresyespinas_plantshop</a><small>Imágenes referenciales. Cada flor es distinta y depende de la temporada. Precios en pesos chilenos.</small></div></footer>
+<footer><div class="wrap"><b>Flores & Espinas</b><a href="/">Volver a la tienda</a><a href="/club/">Club Flores & Espinas</a><span>WhatsApp +56 9 6594 5686</span><a href="https://instagram.com/floresyespinas_plantshop" target="_blank" rel="noopener">Instagram @floresyespinas_plantshop</a><small>Imágenes referenciales. Cada flor es distinta y depende de la temporada. Precios en pesos chilenos.</small></div></footer>
 
 <script>
 {
@@ -278,7 +280,6 @@ addEventListener('pointercancel',()=>sx=null);
 addEventListener('keydown',e=>{if(!seen||e.target.matches('input,textarea,select')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
 $('dock').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='auto'){auto=!auto;arm();return}stop();go(+b.dataset.i)};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();scrollTo({top:0,behavior:still?'auto':'smooth'});go(+b.dataset.i)};
-$('home').onclick=()=>{stop();go(-1)};
 const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(stage);
 const ro=new ResizeObserver(()=>{size();place()});ro.observe(stage);
 
