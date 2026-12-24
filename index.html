@@ -136,6 +136,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <div data-p="0"><p class="hint" id="hint" aria-live="polite"></p><div class="cat" id="cat"></div><h3>Follaje</h3><div class="cat" id="cat2"></div></div>
 <div data-p="1" hidden><fieldset><legend>Forma</legend><div class="chips" id="shape"></div></fieldset><fieldset><legend>Papel</legend><div class="chips" id="paper"></div></fieldset><fieldset><legend>Cinta</legend><div class="chips" id="ribbon"></div></fieldset></div>
 <div data-p="2" hidden><fieldset><legend>Súmale un regalo</legend><div class="cat" id="extras"></div></fieldset><label for="msg">Mensaje de la tarjeta<textarea id="msg" rows="2" maxlength="90" placeholder="Con cariño, para ti"></textarea></label>
+<fieldset id="fsVoz" hidden><legend>Tu voz en la tarjeta</legend><div id="fVoz"></div></fieldset>
 <label for="when">Para cuándo<input type="date" id="when"></label>
 <fieldset><legend>Cómo lo recibe</legend><div class="chips" id="how"></div></fieldset>
 <label for="where" id="whereL">Comuna de despacho<input id="where" autocomplete="address-level2" placeholder="Providencia"></label></div>
@@ -172,6 +173,7 @@ footer small{flex-basis:100%;font-size:14px;opacity:.8}
 <a class="btn full" id="wa">Escribir por WhatsApp</a></div></section>
 <footer><div class="wrap"><b>Flores & Espinas</b><a href="/">Volver a la tienda</a><a href="/club/">Club Flores & Espinas</a><span>WhatsApp +56 9 6594 5686</span><a href="https://instagram.com/floresyespinas_plantshop" target="_blank" rel="noopener">Instagram @floresyespinas_plantshop</a><small>Imágenes referenciales. Cada flor es distinta y depende de la temporada. Precios en pesos chilenos.</small></div></footer>
 
+<script src="/voz/grabar.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -371,10 +373,11 @@ function info(c=counts()){
   $('undo').disabled=!past.length;$('del').disabled=sel<0;
   $('hint').textContent=sel>=0?'Arrástrala para moverla, o toca otra de la lista para cambiarla.':'Toca una flor para agregarla.';
   const L=['Hola, armé este ramo en la página de Flores y Espinas:','',...FL.filter(f=>c[f.id]).map(f=>'• '+plural(c[f.id],f)+': '+clp(c[f.id]*f.precio)),'',`Forma: ${SHAPE.find(s=>s[0]===st.shape)[1]}`,`Papel: ${PAPER[st.paper][0]}`,`Cinta: ${RIB[st.rib][0]}`];
-  if(xs.length)L.push('Regalos: '+xs.map(e=>e.n.toLowerCase()+' '+clp(e.precio)).join(', '));if(st.msg.trim())L.push('Tarjeta: «'+st.msg.trim()+'»');if(st.when)L.push('Para el: '+dateTxt());L.push(st.how===1?'Despacho'+(st.where.trim()?' a '+st.where.trim():''):HOW[0],'','Papel, cinta y armado: '+clp(ARMADO),'*Total: '+clp(T)+'*'+(st.how===1?' más despacho':''),'','¿Me confirman disponibilidad?');
+  if(xs.length)L.push('Regalos: '+xs.map(e=>e.n.toLowerCase()+' '+clp(e.precio)).join(', '));if(st.msg.trim())L.push('Tarjeta: «'+st.msg.trim()+'»');{const v=window.feVoz&&feVoz.guardado();if(v)L.push('Mensaje de voz: sí. Tarjeta para imprimir: '+feVoz.tarjeta(v.c))}if(st.when)L.push('Para el: '+dateTxt());L.push(st.how===1?'Despacho'+(st.where.trim()?' a '+st.where.trim():''):HOW[0],'','Papel, cinta y armado: '+clp(ARMADO),'*Total: '+clp(T)+'*'+(st.how===1?' más despacho':''),'','¿Me confirman disponibilidad?');
   const s=$('send');if(st.items.length){s.href='https://wa.me/56965945686?text='+encodeURIComponent(L.join('\n'));s.style.opacity=1;s.removeAttribute('aria-disabled')}else{s.removeAttribute('href');s.style.opacity=.45;s.setAttribute('aria-disabled','true')}
   try{localStorage.setItem('fe-ramo-3',JSON.stringify(st))}catch{}}
 
+if(window.feVoz){$('fsVoz').hidden=false;feVoz.montar($('fVoz'),()=>info())}
 $('starts').innerHTML=START.map((s,i)=>`<button data-s="${i}">${s[0]}${Object.keys(s[1]).length?` <small>${clp(total(Object.entries(s[1]).flatMap(([id,n])=>Array(n).fill({id}))))}</small>`:''}</button>`).join('');
 $('starts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=START[b.dataset.s];snap();sel=-1;st.items=build(s[1]);st.paper=s[2];st.rib=s[3];draw()};
 $('extras').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x;snap();st.ex=st.ex.includes(x)?st.ex.filter(i=>i!==x):[...st.ex,x];draw();document.querySelector(`[data-x=${x}]`).focus({preventScroll:true})};
