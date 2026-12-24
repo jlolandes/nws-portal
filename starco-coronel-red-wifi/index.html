@@ -37,7 +37,7 @@
   },
   {
    "nombre": "Video",
-   "url": "video-solucion.mp4?v=7"
+   "url": "video-solucion.mp4?v=8"
   }
  ],
  "resumen": [
@@ -491,7 +491,7 @@
   },
   {
    "nombre": "Video",
-   "url": "video-solucion.mp4?v=7"
+   "url": "video-solucion.mp4?v=8"
   }
  ],
  "aceptar_texto": "Indique los datos de facturación. La alternativa marcada en la sección de inversión queda incluida en el mensaje.",
@@ -507,7 +507,7 @@
 <script>(function(){var sol=document.getElementById('solucion');
 var D={1:['Fibra óptica','Fibra adosada a las fachadas y vano aéreo de 17 m sobre los patios. Puntos: 1 origen, 2 fachada N° 1013, 3 cruce aéreo, 4 galpón, 5 rack 6U.'],2:['Enlace inalámbrico','Radios frente a frente en las esquinas de ambos edificios. Puntos: 1 origen, 2 radio 1, 3 enlace, 4 radio 2, 5 rack 6U.'],3:['Fibra con respaldo','Fibra como enlace principal y radios en espera. Puntos: 1 origen, 2 fachada, 3 cruce aéreo, 4 galpón, 5 rack 6U, 6 radio 1, 7 radio 2.'],4:['Red interior','Planta de oficinas y diagrama de conexión. Los triángulos son los 9 puntos de red; su posición y la del rack se acuerdan con el cliente.']};
 var f=function(s,a,c,z){return '<figure><div class="'+(z?'z':'')+'"><a href="'+s+'" target="_blank" rel="noopener"><img src="'+s+'" alt="'+a+'" loading="lazy"></a></div><figcaption>'+c+'</figcaption></figure>'};
-sol.insertAdjacentHTML('afterend','<section class="sec" id="video"><div class="sec-cab"><h2>Video de la solución</h2><p>Las tres alternativas sobre fotografías del lugar. Dura 1 min 39 s, sin audio.</p></div><video controls preload="none" playsinline poster="img/portada-video.jpg?v=7" src="video-solucion.mp4?v=7"></video></section><section class="sec" id="planos"><div class="sec-cab"><h2>Planos</h2><p>Toque un plano para verlo completo. También están en PDF, tamaño A3 y a escala.</p></div><div class="tabs" role="tablist">'+[1,2,3,4].map(function(n){return '<button type="button" role="tab" data-l="'+n+'">'+(n<4?n+'. ':'')+D[n][0]+'</button>'}).join('')+'</div><div class="lam" id="lam"></div><div class="docs"><a class="btn" href="Planos_Red_WiFi_Coronel.pdf" target="_blank" rel="noopener">Descargar planos A3 (PDF)</a></div></section>');
+sol.insertAdjacentHTML('afterend','<section class="sec" id="video"><div class="sec-cab"><h2>Video de la solución</h2><p>La instalación paso a paso, simulada sobre fotografías del lugar. Dura 54 segundos, sin audio.</p></div><video controls preload="none" playsinline poster="img/portada-video.jpg?v=8" src="video-solucion.mp4?v=8"></video></section><section class="sec" id="planos"><div class="sec-cab"><h2>Planos</h2><p>Toque un plano para verlo completo. También están en PDF, tamaño A3 y a escala.</p></div><div class="tabs" role="tablist">'+[1,2,3,4].map(function(n){return '<button type="button" role="tab" data-l="'+n+'">'+(n<4?n+'. ':'')+D[n][0]+'</button>'}).join('')+'</div><div class="lam" id="lam"></div><div class="docs"><a class="btn" href="Planos_Red_WiFi_Coronel.pdf" target="_blank" rel="noopener">Descargar planos A3 (PDF)</a></div></section>');
 function ver(n){document.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.l==n)});document.getElementById('lam').innerHTML='<p>'+D[n][1]+'</p>'+(n<4?f('img/planta-'+n+'.png','Planta general','Planta general. Cotas aproximadas, tomadas de imagen satelital.',1)+f('img/foto-'+n+'.jpg','Vista desde Av. Forestal','Vista desde Av. Forestal. Fotografía: Google Street View, © 2026 Google.')+f('img/corte-'+n+'.png','Corte del cruce','Corte del cruce. Las alturas se validan en la visita técnica.',1):f('img/conexion.png','Diagrama de conexión','Diagrama de conexión.',1)+f('img/rack.png','Elevación del rack 6U','Elevación frontal del rack mural 6U.')+'<div style="max-width:460px">'+f('img/oficinas.png','Planta de oficinas','Planta de oficinas, según plano del cliente. Medidas en metros.')+'</div>')}
 document.querySelectorAll('[data-l]').forEach(function(b){b.addEventListener('click',function(){ver(b.dataset.l)})});ver(1);
 var a=document.querySelector('.top nav a[href="#solucion"]');a.insertAdjacentHTML('afterend','<a href="#video">Video</a><a href="#planos">Planos</a>')})();</script>
