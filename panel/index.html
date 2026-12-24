@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Panel del Club · Flores & Espinas</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbfcf7"><link rel="icon" href="../logo.jpg"><link rel="apple-touch-icon" href="../logo.jpg"><meta name="apple-mobile-web-app-title" content="Panel Club">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../club.css"></head><body class="pagina">
+<main class="pan" id="pan"><p>Cargando…</p></main><div id="toast" role="status" hidden></div>
+<script src="../club.js"></script>
+<script>
+{
+let S={cl:[],eq:[]},ses=null,tab=0,open=null,q='',amt='',want=null,cam=null,link='';
+try{ses=JSON.parse(mem.get('fe-panel'))}catch{}
+const setSes=s=>{ses=s;mem.set('fe-panel',s&&JSON.stringify(s))};
+async function auth(grant,b){let r;try{r=await fetch(API+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)})}catch{throw Error('red')}
+  if(!r.ok)throw Error(r.status===429?'espera':r.status<500?'clave':'servidor');const j=await r.json();setSes({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in-60)*1e3})}
+async function call(f,b){if(!ses)throw Error('permiso');if(Date.now()>ses.x)try{await auth('refresh_token',{refresh_token:ses.r})}catch(e){if(e.message==='clave'){setSes(null);login();throw Error('permiso')}throw e}return rpc(f,b,ses.a)}
+const by=c=>S.cl.find(x=>x.code===c),head='<div class="top"><img src="../logo.jpg" alt="">Panel del Club</div>';
+async function load(){try{S=await call('club_panel');if(want){open=by(want)?want:null;if(!open)toast('Ese código no está en el club.');want=null;tab=0}panel()}
+  catch(e){if(!ses)return;if(e.message==='permiso'){setSes(null);login('Esa cuenta no tiene acceso al panel.');return}$('pan').innerHTML=head+`<p style="margin-bottom:16px">${falla(e)}</p><button class="btn leaf" id="re">Reintentar</button>`;$('re').onclick=load}}
+function login(m=''){stopCam();$('pan').innerHTML=head+`<h1>Entrar</h1><form id="f"><label for="em">Correo<input id="em" type="email" required autocomplete="username"></label><label for="pw">Clave<input id="pw" type="password" required autocomplete="current-password"></label><p class="err" id="err" role="alert" ${m?'':'hidden'}>${m}</p><button class="btn leaf" id="go">Entrar</button></form><p class="muted" style="margin-top:22px">Este panel es para el equipo de la tienda. ¿Eres cliente? <a href="../">Ve a tu tarjeta</a>.</p>`;
+  $('f').onsubmit=e=>{e.preventDefault();busy($('go'),async()=>{try{await auth('password',{email:$('em').value.trim(),password:$('pw').value})}catch(x){if(x.message==='red'||x.message==='servidor')throw x;$('err').hidden=false;$('err').textContent=x.message==='espera'?'Demasiados intentos. Espera unos minutos.':'El correo o la clave no coinciden.';return}await load()})}}
+function alta(token){$('pan').innerHTML=head+`<h1>Crea tu clave</h1><p style="margin-bottom:18px">Este enlace sirve una sola vez. Escribe tu correo y elige una clave que solo sepas tú.</p><form id="f"><label for="em">Correo<input id="em" type="email" required autocomplete="username"></label><label for="pw">Clave nueva, mínimo 10 caracteres<input id="pw" type="password" required minlength="10" maxlength="72" autocomplete="new-password"></label><p class="err" id="err" role="alert" hidden></p><button class="btn leaf" id="go">Guardar y entrar</button></form>`;
+  $('f').onsubmit=e=>{e.preventDefault();busy($('go'),async()=>{let r;const correo=$('em').value.trim(),clave=$('pw').value;try{r=await fetch(API+'/functions/v1/club-alta',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({token,correo,clave})})}catch{throw Error('red')}
+    const j=await r.json().catch(()=>({error:'servidor'}));if(j.error){$('err').hidden=false;$('err').textContent={invitacion:'Este enlace ya se usó o venció. Pide uno nuevo.',existe:'Ese correo ya tiene cuenta. Entra con tu clave.',correo:'El enlace es para otro correo.',clave:'Esa clave no sirve. Prueba con una más larga.',datos:'Revisa el correo y la clave.'}[j.error]||'No se pudo completar. Inténtalo otra vez.';return}
+    history.replaceState(null,'',location.pathname);await auth('password',{email:correo,password:clave});await load()})}}
+const left=f=>{const t=new Date();t.setHours(0,0,0,0);let x=new Date(t.getFullYear(),f.m,f.d);if(x<t)x=new Date(t.getFullYear()+1,f.m,f.d);return Math.round((x-t)/864e5)};
+const first=c=>c.name.split(' ')[0],wa=(c,m)=>`https://wa.me/56${c.phone}?text=${encodeURIComponent(m)}`;
+const dots=n=>`<span class="dots" role="img" aria-label="${place(n)} de 10">${Array.from({length:10},(_,i)=>`<i class="${i<place(n)?'on':''}"></i>`).join('')}</span>`;
+const row=c=>`<button class="row" data-c="${c.code}"><span><b>${E(c.name)}</b><span>${c.n} ${c.n===1?'compra':'compras'}</span></span>${dots(c.n)}</button>`;
+function msgs(){const L=[];for(const c of S.cl){for(const f of c.dates){const k=left(f);if(k<=7){const cu=k===0?'hoy':k===1?'mañana':`en ${k} días`,o=f.who.replace(/^mi /i,'tu '),w=f.who?' de '+o:'';
+    L.push({k,c,h:`${TIPO[f.t]}${w}`,s:cu,m:`Hola ${first(c)}, te escribimos de Flores & Espinas. ${cu[0].toUpperCase()+cu.slice(1)} es ${f.t===2?'la fecha que nos anotaste'+(w?' ('+o+')':''):(f.t?'el aniversario':'el cumpleaños')+w}. ¿Te preparamos algo? Puedes armar tu ramo aquí: https://floresyespinas.cl/ramos`})}}
+    const p=place(c.n)%10;if(p===4||p===9)L.push({k:50,c,h:'A una compra del premio',s:p===4?'5% de descuento':'suculenta de regalo',m:`Hola ${first(c)}, ¡estás a una compra de tu premio en el Club Flores & Espinas! ${p===4?'La próxima lleva 5% de descuento.':'Con la próxima te llevas una suculenta de regalo.'}`})}return L.sort((a,b)=>a.k-b.k)}
+function stopCam(){if(cam){cam.getTracks().forEach(t=>t.stop());cam=null}}
+async function scan(){try{cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch{return toast('No pudimos usar la cámara. Busca al cliente por nombre o código.')}
+  if(!window.jsQR)await new Promise(r=>{const s=document.createElement('script');s.src='jsqr.js';s.onload=s.onerror=r;document.head.append(s)});
+  $('pan').innerHTML=head+'<h1>Escanear tarjeta</h1><video id="v" playsinline muted></video><p class="muted" style="margin:12px 0">Apunta al código del cliente.</p><button class="btn" id="x">Cancelar</button>';
+  const v=$('v'),k=document.createElement('canvas'),g=k.getContext('2d',{willReadFrequently:true});v.srcObject=cam;v.play();$('x').onclick=()=>{stopCam();panel()};
+  const t=()=>{if(!cam||!v.isConnected)return stopCam();if(v.videoWidth&&window.jsQR){const z=Math.min(1,480/v.videoWidth);k.width=v.videoWidth*z;k.height=v.videoHeight*z;g.drawImage(v,0,0,k.width,k.height);const r=jsQR(g.getImageData(0,0,k.width,k.height).data,k.width,k.height),m=r&&/\/club\/panel\/#([A-Z0-9]{5})$/.exec(r.data);if(m){stopCam();want=m[1];return load()}}setTimeout(t,150)};t()}
+function panel(){
+  stopCam();const M=msgs(),c=open&&by(open);
+  let h=head+`<div class="tabs" role="tablist" style="grid-template-columns:repeat(4,minmax(0,1fr))">${['Compra',`Escribir ${M.length||''}`,'Clientes','Equipo'].map((t,i)=>`<button role="tab" data-t="${i}" aria-selected="${i===tab}">${t}</button>`).join('')}</div>`;
+  if(tab===0&&c){const n=c.n+1;h+=`<div class="sheet"><div><h2>${E(c.name)}</h2><p>Código ${c.code}. Lleva ${c.n} ${c.n===1?'compra':'compras'}.</p></div>${dots(c.n)}
+     <label for="amt">Monto de esta compra (opcional)<input id="amt" inputmode="numeric" placeholder="$ 15.000" value="${E(amt)}"></label><div class="pay" id="pay"></div>
+     <div class="acts"><button class="btn leaf" id="plus">Sumar compra n.º ${n}</button><button class="btn" id="back">Otro cliente</button></div>
+     <div class="acts" style="gap:0 18px">${c.log?'<button class="link" id="undo">Deshacer la última compra</button>':''}<button class="link" id="lnk">Enviarle su tarjeta</button><button class="link" id="kill">Borrar cliente</button></div></div>`}
+  else if(tab===0)h+=`<button class="btn leaf" id="scan" style="width:100%;margin-bottom:18px">Escanear tarjeta</button><label for="q">O busca por nombre, código o teléfono<input id="q" value="${E(q)}" autocomplete="off"></label><div id="res" style="margin-top:8px"></div>`;
+  else if(tab===1)h+=M.map((m,i)=>`<div class="msg"><h3>${E(m.h)}</h3><p>${E(m.c.name)}: ${m.s}</p><blockquote>${E(m.m)}</blockquote><a class="btn leaf" target="_blank" rel="noopener" href="${wa(m.c,m.m)}">Abrir en WhatsApp</a></div>`).join('')||'<p>Esta semana no hay a quién escribir.</p>';
+  else if(tab===2)h+=`<p class="muted">${S.cl.length} ${S.cl.length===1?'persona':'personas'} en el club</p>`+(S.cl.map(row).join('')||'<p style="padding-top:14px">Todavía no hay clientes. Compárteles floresyespinas.cl/club para que se unan.</p>');
+  else h+=(S.eq||[]).map(p=>`<div class="row"><span><b style="overflow-wrap:anywhere">${E(p.correo)}</b>${p.yo?'<span>Tú</span>':''}</span>${p.yo?'':`<span class="acts"><button class="link" data-nk="${E(p.correo)}">Clave nueva</button><button class="link" data-out="${p.id}">Quitar</button></span>`}</div>`).join('')+`<div class="acts" style="margin:20px 0"><button class="btn leaf" id="inv">Invitar a alguien</button><button class="btn" id="exit">Cerrar sesión</button></div>${link?`<label for="il">Enlace de un solo uso, vence en 2 días. Envíaselo solo a esa persona.<input id="il" readonly value="${link}"></label><button class="btn" id="cp" style="margin-top:12px">Copiar enlace</button>`:''}`;
+  $('pan').innerHTML=h;const on=(i,f)=>{if($(i))$(i).onclick=f},each=(s,f)=>$('pan').querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+  each('[data-t]',b=>{tab=+b.dataset.t;link='';panel()});const go=()=>each('[data-c]',b=>{open=b.dataset.c;amt='';tab=0;panel();scrollTo(0,0)});
+  if(tab===0&&c){const val=()=>Math.min(1e8,+amt.replace(/\D/g,'')||0),pay=()=>{const n=c.n+1,d=promo(n),a=val(),g=place(n)===10;$('pay').innerHTML=d?`<b>${a?'Cobrar '+clp(a*(1-d/100)):d+'% de descuento'}</b>${a?`Descuento del ${d}%: ${clp(a*d/100)}`:'Aplícalo en esta compra'}`:g?'<b>Entrega una suculenta</b>Es su 10.ª compra'+(a?`. Cobrar ${clp(a)}`:''):`<b>${a?'Cobrar '+clp(a):'Sin descuento'}</b>Compra normal, suma una flor`};pay();
+    $('amt').oninput=e=>{amt=e.target.value;pay()};on('back',()=>{open=null;amt='';panel()});on('scan',scan);
+    on('plus',()=>busy($('plus'),async()=>{const r=await call('club_sumar',{p_code:c.code,p_n:c.n,p_monto:val()||null});await load();if(r.error)return toast('La tarjeta cambió desde otro teléfono. Revisa y suma de nuevo.');amt='';panel();toast(place(r.n)===10?'Tarjeta completa. Entrega la suculenta.':`Compra sumada: ${place(r.n)} de 10.`)}));
+    on('undo',()=>busy($('undo'),async()=>{await call('club_deshacer',{p_code:c.code});await load();toast('Última compra deshecha.')}));
+    on('lnk',()=>busy($('lnk'),async()=>{const k=await call('club_enlace',{p_code:c.code});const a=document.createElement('a');a.className='btn leaf';a.target='_blank';a.rel='noopener';a.href=wa(c,`Hola ${first(c)}, aquí está tu tarjeta del Club Flores & Espinas. El enlace es solo tuyo: https://floresyespinas.cl/club/#${k}`);a.textContent='Abrir en WhatsApp';$('lnk').replaceWith(a)}));
+    let sure=0;on('kill',()=>{if(!sure){sure=1;$('kill').textContent='¿Seguro? Se borra todo. Toca otra vez';return}busy($('kill'),async()=>{await call('club_borrar',{p_code:c.code});open=null;await load();toast('Cliente borrado.')})})}
+  else if(tab===0){const res=()=>{const s=q.toLowerCase().trim(),d=s.replace(/\D/g,'');$('res').innerHTML=S.cl.filter(c=>!s||c.name.toLowerCase().includes(s)||c.code.toLowerCase().includes(s)||d.length>2&&c.phone.includes(d)).slice(0,30).map(row).join('')||'<p style="padding:14px 0">Nadie con esos datos. Para unirse, la persona entra a floresyespinas.cl/club.</p>';go()};res();$('q').oninput=e=>{q=e.target.value;res()};on('scan',scan)}
+  else if(tab===2)go();
+  else if(tab===3){const mk=(b,m)=>busy(b,async()=>{link='https://floresyespinas.cl/club/panel/#alta='+await call('club_invitar',m?{p_correo:m}:{});panel()});on('inv',()=>mk($('inv')));each('[data-nk]',b=>mk(b,b.dataset.nk));
+    each('[data-out]',b=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Seguro?';return}busy(b,async()=>{await call('club_equipo_quitar',{p_id:b.dataset.out});await load()})});
+    on('exit',()=>{setSes(null);S={cl:[],eq:[]};open=null;login()});on('cp',async()=>{try{await navigator.clipboard.writeText(link);toast('Enlace copiado.')}catch{$('il').select()}})}}
+function route(){const h=location.hash.slice(1);if(h.startsWith('alta='))return alta(h.slice(5));if(/^[A-Z0-9]{5}$/.test(h)){want=h;history.replaceState(null,'',location.pathname)}ses?load():login()}
+addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses&&!cam&&!amt&&!(document.activeElement&&document.activeElement.matches('input')))load()});route();
+}
+</script></body></html>

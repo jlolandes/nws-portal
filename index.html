@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Club Flores & Espinas</title>
+<meta name="description" content="Suma una flor por cada compra: 5% en la quinta, una suculenta en la décima y 10% en la siguiente. Gratis.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#e9f0cf">
+<link rel="canonical" href="https://floresyespinas.cl/club/"><link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg"><meta name="apple-mobile-web-app-title" content="Mi Club">
+<meta property="og:title" content="Club Flores & Espinas"><meta property="og:description" content="Tus compras florecen: junta flores y gana premios."><meta property="og:image" content="https://floresyespinas.cl/club/logo.jpg"><meta property="og:url" content="https://floresyespinas.cl/club/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="club.css"></head><body>
+<main class="cli" id="cli"><p>Cargando tu tarjeta…</p></main><div id="toast" role="status" hidden></div>
+<script src="qrcode.js"></script><script src="club.js"></script>
+<script>
+{
+const FL=['f-rosa-roja','f-margarita','f-rosa-rosada','f-lirio','f-girasol','f-lisianthus','f-gerbera','f-peonia','f-hortensia','x-suculenta'];
+const WA='https://wa.me/56965945686?text=',top='<div class="top"><img src="logo.jpg" alt="">Club Flores & Espinas</div>';
+let key=null,c=null,adding=false,fresh=0;
+const nextTxt=n=>{const p=place(n)%10;if(n&&p===0)return'Completaste tu tarjeta. Retira tu suculenta y usa tu 10% en la próxima compra.';if(p===4)return'Tu próxima compra tiene 5% de descuento.';if(p<4)return`Te faltan ${5-p} compras para tu 5% de descuento.`;if(p===9)return'Con tu próxima compra te llevas una suculenta de regalo.';return`Te faltan ${10-p} compras para tu suculenta y tu 10%.`};
+const qr=k=>{const g=qrcode(0,'M');g.addData('https://floresyespinas.cl/club/panel/#'+k);g.make();return g.createSvgTag({cellSize:4,margin:1,scalable:true})};
+const dateForm=id=>`<div class="g3"><label for="${id}t">Fecha<select id="${id}t">${TIPO.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select></label><label for="${id}d">Día<select id="${id}d"><option value="">–</option>${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label><label for="${id}m">Mes<select id="${id}m">${MES.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}</select></label></div><label for="${id}w">¿De quién?<input id="${id}w" maxlength="30" placeholder="Mi mamá"></label>`;
+const readDate=id=>{const d=+$(id+'d').value;if(!d)return null;const m=+$(id+'m').value;if(d>new Date(2024,m+1,0).getDate())return 0;return{t:+$(id+'t').value,d,m,who:$(id+'w').value.trim()}};
+const PRIV=`<details id="priv"><summary>Cómo cuidamos tus datos</summary><p>Flores & Espinas guarda tu nombre, tu WhatsApp, tus compras en el club y las fechas que anotes. Los usamos solo para llevar tu tarjeta y escribirte sobre tus fechas y premios. No los vendemos ni los compartimos con otras empresas.</p><p>Se guardan en un servidor de Supabase en São Paulo, Brasil. Solo el equipo de la tienda puede verlos, con clave personal.</p><p>Puedes borrar todo tú mismo desde tu tarjeta. Para ver, corregir u oponerte al uso de tus datos, escribe a hola@floresyespinas.cl o al WhatsApp +56 9 6594 5686.</p></details>`;
+const REG=`<details><summary>Cómo funciona</summary><p>Cada compra de plantas o ramos suma una flor. La 5.ª compra lleva 5% de descuento. Con la 10.ª te llevas una suculenta y la compra siguiente tiene 10%. Después parte una tarjeta nueva.</p><p>Muestra tu código al comprar, o dinos tu número si pides por WhatsApp. Los descuentos no se acumulan con otros códigos.</p></details>`;
+function setKey(k){key=k;mem.set('fe-club',k);history.replaceState(null,'',k?'#'+k:location.pathname)}
+function join(){
+  $('cli').className='cli';$('cli').innerHTML=top+`<h1>Tus compras florecen</h1><p>Cada compra suma una flor a tu tarjeta. Sirve para plantas y ramos, y es gratis.</p>
+   <div class="ben"><div><b>5%</b>de descuento en tu 5.ª compra</div><div><b>10%</b>en la siguiente a tu 10.ª, más una suculenta</div></div>
+   <form id="join"><label for="nm">Tu nombre<input id="nm" required maxlength="40" autocomplete="given-name"></label><label for="ph">Tu WhatsApp<input id="ph" required inputmode="tel" autocomplete="tel" placeholder="9 1234 5678"></label>
+   <h2 style="font-size:27px;margin-top:8px">¿Una fecha que no se te puede pasar?</h2><p style="margin-top:-8px">Te escribimos unos días antes. Es opcional.</p>${dateForm('a')}
+   <label class="chk" for="ok"><input type="checkbox" id="ok" required><span>Acepto que Flores & Espinas guarde mi nombre, WhatsApp y fechas para llevar mi tarjeta y escribirme. Puedo borrarlos cuando quiera.</span></label>
+   <p class="err" id="err" role="alert" hidden></p><button class="btn full" id="go">Crear mi tarjeta</button></form>${REG}${PRIV}`;
+  const err=h=>{$('err').innerHTML=h;$('err').hidden=!h};
+  $('join').onsubmit=e=>{e.preventDefault();err('');const ph=$('ph').value.replace(/\D/g,'').slice(-9),d=readDate('a'),nm=$('nm').value.trim();
+    if(!nm)return err('Escribe tu nombre.');if(!/^9\d{8}$/.test(ph))return err('Revisa el número: son 9 dígitos y parte con 9.');if(d===0)return err('Ese día no existe en ese mes.');
+    busy($('go'),async()=>{const r=await rpc('club_unirse',{p_nombre:nm,p_fono:ph,p_fecha:d});
+      if(r.error==='existe')return err(`Ese número ya tiene tarjeta. <a target="_blank" rel="noopener" href="${WA+encodeURIComponent('Hola, ya estoy en el club y perdí el enlace de mi tarjeta.')}">Pídenos tu enlace por WhatsApp</a>.`);
+      if(r.error)return err(r.error==='espera'?'Hay muchas inscripciones en este momento. Prueba de nuevo en un rato.':'Revisa los datos e inténtalo otra vez.');
+      setKey(r.key);delete r.key;c=r;card();scrollTo(0,0);toast('Tu tarjeta está lista.')})}}
+function card(){
+  const p=place(c.n);$('cli').className='cli con';
+  $('cli').innerHTML=top+`<div><div class="card"><header><div><h2>${E(c.name)}</h2><p>${c.n>10?`Tarjeta n.º ${Math.ceil(c.n/10)}`:'Mi tarjeta'}</p></div><div class="big">${p} de 10</div></header>
+   <div class="slots">${FL.map((f,i)=>i<p?`<div class="slot on${i===p-1&&fresh?' new':''}"><img src="${f}.webp" alt="Compra ${i+1}"></div>`:`<div class="slot">${i===4?'<small>5%</small>':i===9?'<small>Regalo</small>':i+1}</div>`).join('')}</div>
+   <p class="next">${nextTxt(c.n)}</p>
+   <div class="id">${qr(c.code)}<p>Muestra este código al comprar.<br><b>${c.code}</b></p></div></div></div><div class="lado">
+   <div class="blk"><h2>Mis fechas</h2>${c.dates.map(f=>`<div class="row"><span><b>${TIPO[f.t]}${f.who?' de '+E(f.who):''}</b><span>${f.d} de ${MES[f.m]}</span></span><button class="link" data-rm="${f.id}">Quitar</button></div>`).join('')||'<p>Anota una fecha y te escribimos antes, para que llegues con flores.</p>'}
+   ${adding?`<form id="addf" style="margin-top:16px">${dateForm('b')}<button class="btn full" id="sf">Guardar fecha</button></form>`:'<button class="btn" id="add" style="margin-top:14px">Agregar fecha</button>'}</div>
+   <div class="blk"><h2>Tenla siempre a mano</h2><p>En iPhone toca Compartir y «Agregar a inicio». En Android, menú y «Agregar a pantalla principal». El enlace es solo tuyo, no lo compartas.</p><a class="btn" style="margin-top:14px" href="/ramos/">Armar un ramo</a></div>${REG}${PRIV}<button class="link" id="bye">Salir del club y borrar mis datos</button></div>`;
+  fresh=0;const put=r=>{if(!r)return gone();if(r.error)return toast(r.error==='muchas'?'Puedes guardar hasta 12 fechas.':'Revisa la fecha.');c=r;adding=false;card()};
+  $('cli').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>busy(b,async()=>put(await rpc('club_fecha_quitar',{p_key:key,p_id:b.dataset.rm}))));
+  if($('add'))$('add').onclick=()=>{adding=true;card()};
+  if($('addf'))$('addf').onsubmit=e=>{e.preventDefault();const d=readDate('b');if(!d)return toast(d===0?'Ese día no existe en ese mes.':'Elige el día.');busy($('sf'),async()=>put(await rpc('club_fecha_agregar',{p_key:key,p_fecha:d})))};
+  let sure=0;$('bye').onclick=()=>{if(!sure){sure=1;$('bye').textContent='¿Seguro? Se pierden tus flores. Toca otra vez para borrar.';return}busy($('bye'),async()=>{await rpc('club_salir',{p_key:key});gone();toast('Listo, tus datos se borraron.')})}}
+function gone(){setKey(null);c=null;join()}
+async function load(first){try{const r=await rpc('club_tarjeta',{p_key:key});if(!r)return gone();if(first||r.n!==c.n){fresh=!first&&r.n>c.n||first&&r.n>+(mem.get('fe-club-n')||0);c=r;if(!adding)card()}mem.set('fe-club-n',r.n)}
+  catch(e){if(first){$('cli').innerHTML=top+`<p style="margin-bottom:16px">${falla(e)}</p><button class="btn full" id="re">Reintentar</button>`;$('re').onclick=()=>load(1)}}}
+const h=location.hash.slice(1);key=/^[A-Z0-9]{28}$/.test(h)?h:mem.get('fe-club');
+if(key){setKey(key);load(1)}else join();
+// la flor aparece sola en la tarjeta cuando la tienda suma la compra
+setInterval(()=>{if(c&&!document.hidden)load()},8000);document.addEventListener('visibilitychange',()=>{if(c&&!document.hidden)load()});
+}
+</script></body></html>
