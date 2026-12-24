@@ -9,7 +9,7 @@
 <script src="../club.js"></script>
 <script>
 {
-let S={cl:[],eq:[]},ses=null,tab=0,open=null,q='',amt='',want=null,cam=null,link='';
+let S={cl:[],eq:[]},ses=null,tab=0,open=null,q='',amt='',want=null,cam=null,link='',voces=null;
 try{ses=JSON.parse(mem.get('fe-panel'))}catch{}
 const setSes=s=>{ses=s;mem.set('fe-panel',s&&JSON.stringify(s))};
 async function auth(grant,b){let r;try{r=await fetch(API+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)})}catch{throw Error('red')}
@@ -39,7 +39,7 @@ async function scan(){try{cam=await navigator.mediaDevices.getUserMedia({video:{
   const t=()=>{if(!cam||!v.isConnected)return stopCam();if(v.videoWidth&&window.jsQR){const z=Math.min(1,480/v.videoWidth);k.width=v.videoWidth*z;k.height=v.videoHeight*z;g.drawImage(v,0,0,k.width,k.height);const r=jsQR(g.getImageData(0,0,k.width,k.height).data,k.width,k.height),m=r&&/\/club\/panel\/#([A-Z0-9]{5})$/.exec(r.data);if(m){stopCam();want=m[1];return load()}}setTimeout(t,150)};t()}
 function panel(){
   stopCam();const M=msgs(),c=open&&by(open);
-  let h=head+`<div class="tabs" role="tablist" style="grid-template-columns:repeat(4,minmax(0,1fr))">${['Compra',`Escribir ${M.length||''}`,'Clientes','Equipo'].map((t,i)=>`<button role="tab" data-t="${i}" aria-selected="${i===tab}">${t}</button>`).join('')}</div>`;
+  let h=head+`<div class="tabs" role="tablist" style="grid-template-columns:repeat(5,auto)">${['Compra',`Escribir ${M.length||''}`,'Clientes','Equipo','Voz'].map((t,i)=>`<button role="tab" data-t="${i}" aria-selected="${i===tab}">${t}</button>`).join('')}</div>`;
   if(tab===0&&c){const n=c.n+1;h+=`<div class="sheet"><div><h2>${E(c.name)}</h2><p>Código ${c.code}. Lleva ${c.n} ${c.n===1?'compra':'compras'}.</p></div>${dots(c.n)}
      <label for="amt">Monto de esta compra (opcional)<input id="amt" inputmode="numeric" placeholder="$ 15.000" value="${E(amt)}"></label><div class="pay" id="pay"></div>
      <div class="acts"><button class="btn leaf" id="plus">Sumar compra n.º ${n}</button><button class="btn" id="back">Otro cliente</button></div>
@@ -47,9 +47,11 @@ function panel(){
   else if(tab===0)h+=`<button class="btn leaf" id="scan" style="width:100%;margin-bottom:18px">Escanear tarjeta</button><label for="q">O busca por nombre, código o teléfono<input id="q" value="${E(q)}" autocomplete="off"></label><div id="res" style="margin-top:8px"></div>`;
   else if(tab===1)h+=M.map((m,i)=>`<div class="msg"><h3>${E(m.h)}</h3><p>${E(m.c.name)}: ${m.s}</p><blockquote>${E(m.m)}</blockquote><a class="btn leaf" target="_blank" rel="noopener" href="${wa(m.c,m.m)}">Abrir en WhatsApp</a></div>`).join('')||'<p>Esta semana no hay a quién escribir.</p>';
   else if(tab===2)h+=`<p class="muted">${S.cl.length} ${S.cl.length===1?'persona':'personas'} en el club</p>`+(S.cl.map(row).join('')||'<p style="padding-top:14px">Todavía no hay clientes. Compárteles floresyespinas.cl/club para que se unan.</p>');
+  else if(tab===4)h+='<p class="muted">Mensajes de voz de los clientes. Imprime la tarjeta y amárrala al ramo.</p>'+(voces?voces.map(v=>`<div class="row"><span><b>${E(v.para?'Para '+v.para:'Sin nombre')}${v.de?', de '+E(v.de):''}</b><span>${new Date(v.f).toLocaleString('es-CL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}, ${v.seg} s</span></span><span class="acts" style="gap:0 14px"><a class="link" style="display:inline-flex;align-items:center;color:inherit" target="_blank" href="/voz/tarjeta.html#${v.c}">Tarjeta</a><button class="link" data-vq="${v.c}">Borrar</button></span></div>`).join('')||'<p style="padding-top:14px">Todavía no hay mensajes. Se graban en floresyespinas.cl/voz.</p>':'<p style="padding-top:14px">Cargando…</p>');
   else h+=(S.eq||[]).map(p=>`<div class="row"><span><b style="overflow-wrap:anywhere">${E(p.correo)}</b>${p.yo?'<span>Tú</span>':''}</span>${p.yo?'':`<span class="acts"><button class="link" data-nk="${E(p.correo)}">Clave nueva</button><button class="link" data-out="${p.id}">Quitar</button></span>`}</div>`).join('')+`<div class="acts" style="margin:20px 0"><button class="btn leaf" id="inv">Invitar a alguien</button><button class="btn" id="exit">Cerrar sesión</button></div>${link?`<label for="il">Enlace de un solo uso, vence en 2 días. Envíaselo solo a esa persona.<input id="il" readonly value="${link}"></label><button class="btn" id="cp" style="margin-top:12px">Copiar enlace</button>`:''}`;
   $('pan').innerHTML=h;const on=(i,f)=>{if($(i))$(i).onclick=f},each=(s,f)=>$('pan').querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
-  each('[data-t]',b=>{tab=+b.dataset.t;link='';panel()});const go=()=>each('[data-c]',b=>{open=b.dataset.c;amt='';tab=0;panel();scrollTo(0,0)});
+  each('[data-t]',b=>{tab=+b.dataset.t;link='';voces=null;panel();if(tab===4)call('voz_panel').then(v=>{voces=v;if(tab===4)panel()}).catch(e=>toast(falla(e)))});
+  each('[data-vq]',b=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Seguro?';return}busy(b,async()=>{await call('voz_quitar',{p_code:b.dataset.vq});voces=voces.filter(v=>v.c!==b.dataset.vq);panel()})});const go=()=>each('[data-c]',b=>{open=b.dataset.c;amt='';tab=0;panel();scrollTo(0,0)});
   if(tab===0&&c){const val=()=>Math.min(1e8,+amt.replace(/\D/g,'')||0),pay=()=>{const n=c.n+1,d=promo(n),a=val(),g=place(n)===10;$('pay').innerHTML=d?`<b>${a?'Cobrar '+clp(a*(1-d/100)):d+'% de descuento'}</b>${a?`Descuento del ${d}%: ${clp(a*d/100)}`:'Aplícalo en esta compra'}`:g?'<b>Entrega una suculenta</b>Es su 10.ª compra'+(a?`. Cobrar ${clp(a)}`:''):`<b>${a?'Cobrar '+clp(a):'Sin descuento'}</b>Compra normal, suma una flor`};pay();
     $('amt').oninput=e=>{amt=e.target.value;pay()};on('back',()=>{open=null;amt='';panel()});on('scan',scan);
     on('plus',()=>busy($('plus'),async()=>{const r=await call('club_sumar',{p_code:c.code,p_n:c.n,p_monto:val()||null});await load();if(r.error)return toast('La tarjeta cambió desde otro teléfono. Revisa y suma de nuevo.');amt='';panel();toast(place(r.n)===10?'Tarjeta completa. Entrega la suculenta.':`Compra sumada: ${place(r.n)} de 10.`)}));
