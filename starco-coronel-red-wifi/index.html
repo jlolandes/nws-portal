@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<title>Propuesta NWS · Starco · Red y WiFi base Coronel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../_propuesta/propuesta.css">
+<style>.portada{background:#fff;border-bottom:1px solid var(--linea)}.portada h1{color:var(--tinta);font-size:clamp(28px,4.2vw,42px);max-width:26ch}.portada .bajada{color:var(--texto)}.etiqueta,.portada .etiqueta{letter-spacing:0;text-transform:none;color:var(--suave);font-weight:600;font-size:14px}.sec-cab .etiqueta{display:none}.ficha{background:var(--linea);border:1px solid var(--linea);border-radius:0}.ficha div{background:#fff}.ficha span{letter-spacing:0;text-transform:none;color:var(--suave)}.ficha b{color:var(--tinta)}.sec,.sede,.opcion,.btn,.resumen-precio{border-radius:3px!important}.resumen div{border-left:0;padding:0}.resumen b{letter-spacing:0;text-transform:none;font-size:16px}ul.lista li{grid-template-columns:12px 1fr}ul.lista li::before{content:"–";width:auto;height:auto;margin:0;background:none}.paso em{letter-spacing:0;text-transform:none}h2{font-size:clamp(22px,2.8vw,28px)}.avatar{border-radius:3px!important}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--tinta)}.tabs button{font:600 15px var(--cuerpo);padding:11px 16px;border:1px solid var(--linea);border-bottom:0;background:#fff;color:var(--texto);cursor:pointer}.tabs button[aria-selected=true]{background:var(--tinta);color:#fff}.lam{display:grid;gap:18px}.lam figure{margin:0;min-width:0}.lam figcaption{font-size:14px;color:var(--suave);margin-top:6px}.lam .z{overflow-x:auto}.lam img{display:block;width:100%;height:auto}.lam .z img{min-width:680px}.lam a{display:block}video{width:100%;display:block;background:#000}</style>
+</head>
+<body>
+<script>window.PROPUESTA = {
+ "numero": "NWS-COT-STARCO-2026-05",
+ "erp": "COT-2026-9919",
+ "fecha": "24 de diciembre de 2026, Rev. 6",
+ "validez": "23 de enero de 2027",
+ "cliente": "Starco S.A.",
+ "contacto_cliente": "Luis González",
+ "linea": "Redes y WiFi",
+ "titulo": "Red y WiFi para la nueva base de mantenimiento Coronel",
+ "bajada": "Enlace entre Av. Forestal 1013 y 1017, rack de comunicaciones, 10 puntos de red y WiFi en oficinas y taller.",
+ "docs_portada": [
+  {
+   "nombre": "Cotización (PDF)",
+   "url": "NWS-COT-STARCO-2026-05.pdf"
+  },
+  {
+   "nombre": "Planos A3 (PDF)",
+   "url": "Planos_Red_WiFi_Coronel.pdf"
+  },
+  {
+   "nombre": "Presentación (PDF)",
+   "url": "Presentacion_Red_WiFi_Coronel.pdf"
+  },
+  {
+   "nombre": "Video",
+   "url": "video-solucion.mp4"
+  }
+ ],
+ "resumen": [
+  {
+   "t": "Requerimiento",
+   "d": "Mantenimiento se traslada a Av. Forestal 1017. Son 10 usuarios y el internet está en el edificio vecino, N° 1013."
+  },
+  {
+   "t": "Propuesta",
+   "d": "Tres alternativas de enlace entre los edificios: fibra óptica, radios punto a punto, o fibra con respaldo inalámbrico."
+  },
+  {
+   "t": "Resultado",
+   "d": "Red cableada certificada y WiFi en oficinas y taller, en 10 días hábiles desde la orden de compra, sujeto a stock."
+  }
+ ],
+ "solucion": {
+  "titulo": "Alternativas de enlace",
+  "bajada": "La red interior es la misma en las tres. Solo cambia la forma de unir los edificios.",
+  "bloques": [
+   {
+    "nombre": "1. Fibra óptica",
+    "sub": "$5.891.690 IVA incluido",
+    "incluye": [
+     "Fibra ADSS de 6 hilos, 110 m",
+     "Vano aéreo de 17 m sobre los patios",
+     "1 Gbps, sin interferencias",
+     "Recomendada para 10 usuarios"
+    ]
+   },
+   {
+    "nombre": "2. Enlace inalámbrico",
+    "sub": "$4.877.810 IVA incluido",
+    "incluye": [
+     "Dos radios de 5 GHz a 17 m",
+     "Sin cable entre los edificios",
+     "Hasta 450 Mbps, compartidos",
+     "Requiere línea de vista libre"
+    ]
+   },
+   {
+    "nombre": "3. Fibra con respaldo",
+    "sub": "$6.546.190 IVA incluido",
+    "incluye": [
+     "Fibra como enlace principal",
+     "Si se corta, pasa al inalámbrico en segundos",
+     "Requiere dos puertos LAN en N° 1013",
+     "No cubre cortes de internet o de energía en N° 1013"
+    ]
+   }
+  ]
+ },
+ "plan_titulo": "Etapas",
+ "plan": [
+  {
+   "t": "Antecedentes",
+   "d": "Planos, fotografías y requerimiento recibidos.",
+   "estado": "hecho"
+  },
+  {
+   "t": "Propuesta",
+   "d": "Cotización, planos y video.",
+   "estado": "ahora"
+  },
+  {
+   "t": "Visita técnica",
+   "d": "Ubicación del rack en N° 1013 y altura del cruce."
+  },
+  {
+   "t": "Instalación",
+   "d": "3 días en terreno."
+  },
+  {
+   "t": "Entrega",
+   "d": "Certificación, pruebas de WiFi y planos as-built."
+  }
+ ],
+ "inversion": {
+  "titulo": "Detalle de la inversión",
+  "bajada": "Elija una alternativa de enlace. Valores netos en pesos chilenos, iguales a la cotización NWS-COT-STARCO-2026-05.",
+  "grupos": [
+   {
+    "id": "e1",
+    "nombre": "Alternativa 1. Fibra óptica",
+    "detalle": "Enlace definitivo de 1 Gbps. Recomendada.",
+    "pago": "unico",
+    "items": [
+     [
+      "Fibra óptica monomodo ADSS autosoportada, 6 hilos, exterior (detalle de metros en página 2)",
+      110,
+      1300
+     ],
+     [
+      "Tendido y fijación de la fibra, cruce aéreo y tramo adosado a fachada",
+      110,
+      2500
+     ],
+     [
+      "Herrajes de retención, anclajes a estructura y pasadas selladas †",
+      1,
+      90000
+     ],
+     [
+      "Cabecera óptica ODF con pigtails y adaptadores, una por extremo",
+      2,
+      95000
+     ],
+     [
+      "Fusión de fibra (4 hilos: 2 en uso y 2 de reserva)",
+      8,
+      8000
+     ],
+     [
+      "Equipos ópticos Gigabit: media converter (N° 1013) y módulo SFP (N° 1017)",
+      2,
+      65000
+     ],
+     [
+      "Certificación del enlace: potencia, pérdida y OTDR",
+      1,
+      180000
+     ],
+     [
+      "Alzahombre, 1 día con traslado, operado por personal NWS certificado †",
+      1,
+      270000
+     ]
+    ],
+    "exclusivo": "enlace",
+    "marcado": true
+   },
+   {
+    "id": "e2",
+    "nombre": "Alternativa 2. Enlace inalámbrico",
+    "detalle": "Radios punto a punto de 5 GHz, hasta 450 Mbps.",
+    "pago": "unico",
+    "items": [
+     [
+      "Radio Gigabit 5 GHz para enlace punto a punto, con inyector PoE · Ubiquiti LOCO5AC",
+      2,
+      75000
+     ],
+     [
+      "Soporte de fachada para antena †",
+      2,
+      25000
+     ],
+     [
+      "Punto Cat6 hasta cada antena, con cable exterior",
+      2,
+      80000
+     ],
+     [
+      "Protector de sobretensión PoE",
+      2,
+      25000
+     ],
+     [
+      "Instalación, alineación y prueba de rendimiento del enlace",
+      1,
+      80000
+     ]
+    ],
+    "exclusivo": "enlace"
+   },
+   {
+    "id": "e3",
+    "nombre": "Alternativa 3. Fibra con respaldo inalámbrico",
+    "detalle": "Ambos enlaces, con conmutación automática.",
+    "pago": "unico",
+    "items": [
+     [
+      "Fibra óptica monomodo ADSS autosoportada, 6 hilos, exterior (detalle de metros en página 2)",
+      110,
+      1300
+     ],
+     [
+      "Tendido y fijación de la fibra, cruce aéreo y tramo adosado a fachada",
+      110,
+      2500
+     ],
+     [
+      "Herrajes de retención, anclajes a estructura y pasadas selladas †",
+      1,
+      90000
+     ],
+     [
+      "Cabecera óptica ODF con pigtails y adaptadores, una por extremo",
+      2,
+      95000
+     ],
+     [
+      "Fusión de fibra (4 hilos: 2 en uso y 2 de reserva)",
+      8,
+      8000
+     ],
+     [
+      "Equipos ópticos Gigabit: media converter (N° 1013) y módulo SFP (N° 1017)",
+      2,
+      65000
+     ],
+     [
+      "Certificación del enlace: potencia, pérdida y OTDR",
+      1,
+      180000
+     ],
+     [
+      "Alzahombre, 1 día con traslado, operado por personal NWS certificado †",
+      1,
+      270000
+     ],
+     [
+      "Radio Gigabit 5 GHz para enlace punto a punto, con inyector PoE · Ubiquiti LOCO5AC",
+      2,
+      75000
+     ],
+     [
+      "Soporte de fachada para antena †",
+      2,
+      25000
+     ],
+     [
+      "Punto Cat6 hasta cada antena, con cable exterior",
+      2,
+      80000
+     ],
+     [
+      "Protector de sobretensión PoE",
+      2,
+      25000
+     ],
+     [
+      "Instalación, alineación y prueba de rendimiento del enlace",
+      1,
+      80000
+     ],
+     [
+      "Configuración de respaldo automático entre ambos enlaces y prueba de conmutación †",
+      1,
+      60000
+     ]
+    ],
+    "exclusivo": "enlace"
+   },
+   {
+    "id": "b",
+    "nombre": "Rack de comunicaciones y WiFi",
+    "detalle": "Rack 9U, switch PoE y 2 access points",
+    "pago": "unico",
+    "items": [
+     [
+      "Gabinete mural 9U 600×450 mm con llave · Dahua PFC200D-9U",
+      1,
+      98300
+     ],
+     [
+      "PDU para rack",
+      1,
+      41700
+     ],
+     [
+      "Patch panel Cat6 de 24 puertos y organizador de cables",
+      1,
+      95000
+     ],
+     [
+      "Switch administrable 16 puertos Gigabit, 8 PoE+ y 2 SFP · UniFi USW-16-PoE",
+      1,
+      440000
+     ],
+     [
+      "Access point WiFi 6 doble banda · UniFi U6-Pro (oficinas y taller)",
+      2,
+      202000
+     ],
+     [
+      "Montaje, configuración y puesta en servicio de access point",
+      2,
+      45000
+     ],
+     [
+      "Montaje de rack y PDU, conexionado y ordenamiento †",
+      1,
+      80000
+     ]
+    ]
+   },
+   {
+    "id": "c",
+    "nombre": "Puntos de red Cat6",
+    "detalle": "10 puntos de usuario y 2 para access points",
+    "pago": "unico",
+    "items": [
+     [
+      "Punto de red Cat6 completo, hasta 30 m: 9 en oficinas, 1 en taller y 2 para access points",
+      12,
+      80000
+     ],
+     [
+      "Certificación, rotulado y prueba de cada punto",
+      12,
+      15000
+     ],
+     [
+      "Canalización sobrepuesta en oficinas",
+      25,
+      3500
+     ],
+     [
+      "Canalización EMT 25 mm en galpón y fachada",
+      55,
+      5500
+     ]
+    ]
+   },
+   {
+    "id": "d",
+    "nombre": "Puesta en marcha y logística",
+    "detalle": "Configuración, documentación y traslado a Coronel",
+    "pago": "unico",
+    "items": [
+     [
+      "Configuración de switch, redes WiFi, VLAN y pruebas de cobertura",
+      1,
+      120000
+     ],
+     [
+      "Documentación as-built, rotulado y planilla de equipos",
+      1,
+      150000
+     ],
+     [
+      "Traslado Santiago–Coronel, alojamiento y viáticos, 2 técnicos †",
+      1,
+      560000
+     ]
+    ]
+   },
+   {
+    "id": "o1",
+    "nombre": "Opcional 1. UPS interactiva 1.500 VA / 900 W para el rack nuevo",
+    "detalle": "Servicio adicional",
+    "pago": "unico",
+    "opcional": true,
+    "marcado": false,
+    "items": [
+     [
+      "UPS interactiva 1.500 VA / 900 W para el rack nuevo",
+      1,
+      81900
+     ]
+    ]
+   },
+   {
+    "id": "o2",
+    "nombre": "Opcional 2. Punto de red Cat6 adicional para impresora, certificado",
+    "detalle": "Servicio adicional",
+    "pago": "unico",
+    "opcional": true,
+    "marcado": false,
+    "items": [
+     [
+      "Punto de red Cat6 adicional para impresora, certificado",
+      1,
+      95000
+     ]
+    ]
+   },
+   {
+    "id": "o3",
+    "nombre": "Opcional 3. Ordenamiento del cableado del gabinete existente †",
+    "detalle": "Servicio adicional",
+    "pago": "unico",
+    "opcional": true,
+    "marcado": false,
+    "items": [
+     [
+      "Ordenamiento del cableado del gabinete existente †",
+      1,
+      120000
+     ]
+    ]
+   }
+  ],
+  "nota_unico": "Contado a 30 días desde la recepción conforme y la factura. † Valor referencial, se confirma con la orden de compra."
+ },
+ "porque": [
+  {
+   "v": "16 años",
+   "d": "en telecomunicaciones y redes"
+  },
+  {
+   "v": "KDM y Starco",
+   "d": "NWS mantiene sus sistemas CCTV en Quilicura"
+  },
+  {
+   "v": "Personal certificado",
+   "d": "en trabajos en altura y electricidad"
+  },
+  {
+   "v": "12 meses",
+   "d": "de garantía en equipos e instalación"
+  }
+ ],
+ "condiciones": [
+  [
+   "Forma de pago",
+   "Contado a 30 días desde la recepción conforme y la factura."
+  ],
+  [
+   "Plazo",
+   "10 días hábiles desde la orden de compra, sujeto a stock; 3 días en terreno."
+  ],
+  [
+   "Garantía",
+   "12 meses en equipos y 12 meses en la instalación."
+  ],
+  [
+   "Requisitos",
+   "Enchufe en ambos extremos, un puerto de red libre en N° 1013 (dos en la alternativa 3), acceso a los dos recintos y desconexión del cerco eléctrico durante el tendido."
+  ],
+  [
+   "Metraje",
+   "Cada metro de fibra sobre los 110 m se valoriza en $3.800 neto, con aviso previo por escrito."
+  ],
+  [
+   "No incluye",
+   "Plan de internet, computadores, impresora, circuitos eléctricos nuevos, obras civiles, postes y configuración de equipos existentes de KDM."
+  ],
+  [
+   "Validez",
+   "30 días desde la emisión. Valores netos más IVA."
+  ],
+  [
+   "Proveedor",
+   "NetWatch Solutions SpA, RUT 77.859.162-6. Cotización N° NWS-COT-STARCO-2026-05."
+  ]
+ ],
+ "documentos": [
+  {
+   "nombre": "Cotización (PDF)",
+   "url": "NWS-COT-STARCO-2026-05.pdf"
+  },
+  {
+   "nombre": "Planos A3 (PDF)",
+   "url": "Planos_Red_WiFi_Coronel.pdf"
+  },
+  {
+   "nombre": "Presentación (PDF)",
+   "url": "Presentacion_Red_WiFi_Coronel.pdf"
+  },
+  {
+   "nombre": "Video",
+   "url": "video-solucion.mp4"
+  }
+ ],
+ "aceptar_texto": "Indique los datos de facturación. La alternativa marcada en la sección de inversión queda incluida en el mensaje.",
+ "nws": {
+  "nombre": "Jerry Lolandes",
+  "cargo": "Jefe de Proyecto",
+  "email": "jlolandes@nws.cl",
+  "fono": "+56 9 9327 5874",
+  "wa": "56993275874"
+ }
+};</script>
+<script src="../_propuesta/propuesta.js"></script>
+<script>(function(){var sol=document.getElementById('solucion');
+var D={1:['Fibra óptica','Fibra adosada a las fachadas y vano aéreo de 17 m sobre los patios. Puntos: 1 origen, 2 fachada N° 1013, 3 cruce aéreo, 4 galpón, 5 rack 9U.'],2:['Enlace inalámbrico','Radios frente a frente en las esquinas de ambos edificios. Puntos: 1 origen, 2 radio 1, 3 enlace, 4 radio 2, 5 rack 9U.'],3:['Fibra con respaldo','Fibra como enlace principal y radios en espera. Puntos: 1 origen, 2 fachada, 3 cruce aéreo, 4 galpón, 5 rack 9U, 6 radio 1, 7 radio 2.'],4:['Red interior','Planta de oficinas y diagrama de conexión. Los triángulos son los 9 puntos de red; su posición y la del rack se acuerdan con el cliente.']};
+var f=function(s,a,c,z){return '<figure><div class="'+(z?'z':'')+'"><a href="'+s+'" target="_blank" rel="noopener"><img src="'+s+'" alt="'+a+'" loading="lazy"></a></div><figcaption>'+c+'</figcaption></figure>'};
+sol.insertAdjacentHTML('afterend','<section class="sec" id="video"><div class="sec-cab"><h2>Video de la solución</h2><p>Las tres alternativas sobre fotografías del lugar. Dura 1 min 16 s, sin audio.</p></div><video controls preload="none" playsinline poster="img/portada-video.jpg" src="video-solucion.mp4"></video></section><section class="sec" id="planos"><div class="sec-cab"><h2>Planos</h2><p>Toque un plano para verlo completo. También están en PDF, tamaño A3 y a escala.</p></div><div class="tabs" role="tablist">'+[1,2,3,4].map(function(n){return '<button type="button" role="tab" data-l="'+n+'">'+(n<4?n+'. ':'')+D[n][0]+'</button>'}).join('')+'</div><div class="lam" id="lam"></div><div class="docs"><a class="btn" href="Planos_Red_WiFi_Coronel.pdf" target="_blank" rel="noopener">Descargar planos A3 (PDF)</a></div></section>');
+function ver(n){document.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.l==n)});document.getElementById('lam').innerHTML='<p>'+D[n][1]+'</p>'+(n<4?f('img/planta-'+n+'.png','Planta general','Planta general. Cotas aproximadas, tomadas de imagen satelital.',1)+f('img/foto-'+n+'.jpg','Vista desde Av. Forestal','Vista desde Av. Forestal. Fotografía: Google Street View, © 2026 Google.')+f('img/corte-'+n+'.png','Corte del cruce','Corte del cruce. Las alturas se validan en la visita técnica.',1):f('img/conexion.png','Diagrama de conexión','Diagrama de conexión.',1)+'<div style="max-width:460px">'+f('img/oficinas.png','Planta de oficinas','Planta de oficinas, según plano del cliente. Medidas en metros.')+'</div>')}
+document.querySelectorAll('[data-l]').forEach(function(b){b.addEventListener('click',function(){ver(b.dataset.l)})});ver(1);
+var a=document.querySelector('.top nav a[href="#solucion"]');a.insertAdjacentHTML('afterend','<a href="#video">Video</a><a href="#planos">Planos</a>')})();</script>
+</body>
+</html>
