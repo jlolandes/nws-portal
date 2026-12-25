@@ -361,11 +361,13 @@ table.mini2 td{padding:7px 6px}
     document.querySelector('.tabs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t; guardar('nws-vel-tab', S.tab); document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); pintarCont(); };
   }
 
+  // Diario y Semanal (todo período de hasta 7 días que parte un lunes) se comparan con los mismos días de la semana anterior.
+  function mismaSemana() { var r = rango(); return S.per === 'dia' || (r.desde.getDay() === 1 && r.hasta - r.desde <= 7 * 864e5 + 36e5); }
   // En Diario se compara con el mismo día de la semana anterior (domingo con domingo, lunes con lunes),
   // porque el tráfico cambia mucho entre días hábiles, domingos y feriados.
   function resumenComparado() {
     var q = rq();
-    if (S.per !== 'dia') return api('resumen', q);
+    if (!mismaSemana()) return api('resumen', q);
     var d = new Date(q.desde), h = new Date(q.hasta), sem = 7 * 864e5;
     return Promise.all([api('resumen', Object.assign({}, q, { comparar: false })), api('resumen', Object.assign({}, q, { desde: new Date(d - sem).toISOString(), hasta: new Date(h - sem).toISOString(), comparar: false })).catch(function () { return null; })])
       .then(function (r) { var j = r[0], a = r[1]; j.anterior = a ? { pasadas: a.pasadas, excesos: a.excesos, graves: a.graves, promedio: a.promedio, max: a.max ? a.max.v : null } : null; return j; });
@@ -398,8 +400,8 @@ table.mini2 td{padding:7px 6px}
   }
 
   // ---------- Dashboard ----------
-  function vsTxt() { return S.per === 'dia' ? 'vs ' + ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][rango().desde.getDay()] + ' anterior' : S.per === 'sem' ? 'vs semana anterior' : S.per === 'mes' ? 'vs mismo largo anterior' : S.per === 'hoy' ? 'vs ayer a esta hora' : S.per === 'ayer' ? 'vs anteayer' : S.per === '7d' ? 'vs 7 días previos' : S.per === '30d' ? 'vs 30 días previos' : 'vs período anterior'; }
-  function anteriorCompleto() { var r = S.res || {}, ra = rango(); if (!r.inicio) return true; var dias = Math.max(1, Math.ceil((ra.hasta - ra.desde) / 864e5 - 0.01)); return ra.desde.getTime() - dias * 864e5 >= new Date(r.inicio).getTime(); }
+  function vsTxt() { return S.per === 'dia' ? 'vs ' + ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][rango().desde.getDay()] + ' anterior' : S.per === 'sem' ? (rango().vivo ? 'vs mismos días sem. anterior' : 'vs semana anterior') : S.per === 'mes' ? 'vs mismo largo anterior' : S.per === 'hoy' ? 'vs ayer a esta hora' : S.per === 'ayer' ? 'vs anteayer' : S.per === '7d' ? 'vs 7 días previos' : S.per === '30d' ? 'vs 30 días previos' : 'vs período anterior'; }
+  function anteriorCompleto() { var r = S.res || {}, ra = rango(); if (!r.inicio) return true; var dias = mismaSemana() ? 7 : Math.max(1, Math.ceil((ra.hasta - ra.desde) / 864e5 - 0.01)); return ra.desde.getTime() - dias * 864e5 >= new Date(r.inicio).getTime(); }
   function muestraOk() { var r = S.res || {}, an = r.anterior || {}; return (r.pasadas || 0) >= 200 && (an.pasadas || 0) >= 200 && anteriorCompleto(); }
   function delta(a, b, malo) {
     if (b == null || !b || !muestraOk()) return '';
@@ -712,7 +714,7 @@ table.mini2 td{padding:7px 6px}
       if (!S.Tcarga) { S.Tcarga = true; api('tablero', rq()).then(function (j) { S.T = j; S.Tk = clave; S.Tt = Date.now(); S.Tcarga = false; if (S.tab === 'inicio') pintarInicio(document.getElementById('cont')); }).catch(function (e) { S.Tcarga = false; c.innerHTML = '<div class="vacio">' + esc(e.message) + '</div>'; }); }
       if (!S.T) return;
     }
-    var T = S.T, a = T.actual || {}, b = (T.inicio && rr.desde.getTime() - (rr.hasta - rr.desde) < new Date(T.inicio).getTime()) ? {} : (T.anterior || {}), cum = cumDe(a), cumB = b.pasadas >= MUESTRA ? cumDe(b) : null, poca = !a.pasadas || a.pasadas < MUESTRA, cuerpo = '';
+    var T = S.T, a = T.actual || {}, b = (T.inicio && rr.desde.getTime() - (mismaSemana() ? 7 * 864e5 : rr.hasta - rr.desde) < new Date(T.inicio).getTime()) ? {} : (T.anterior || {}), cum = cumDe(a), cumB = b.pasadas >= MUESTRA ? cumDe(b) : null, poca = !a.pasadas || a.pasadas < MUESTRA, cuerpo = '';
     var dlt = function (x, y, malo) { if (y == null || b.pasadas < MUESTRA) return ''; var d = x - y; if (!d) return '<em class="dl">= período anterior</em>'; var m = malo ? d > 0 : d < 0; return '<em class="dl ' + (m ? 'mal' : 'bien') + '">' + (d > 0 ? '▲ +' : '▼ ') + d + ' vs anterior</em>'; };
     var rein = T.reincidentes || [], trs = T.transportistas || [];
     var sinFlota = '<p class="nota">Aún no hay patentes asociadas a transportistas. <button class="lnk" data-tab="flota">Cargar la flota →</button></p>';
