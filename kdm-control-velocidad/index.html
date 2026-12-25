@@ -217,7 +217,7 @@ table.mini2 td{padding:7px 6px}
 <script>
 (function () {
   var URL_SB = 'https://camuxwyvvldqlmsmfbju.supabase.co';
-  var API = URL_SB + '/functions/v1/anpr-portal';
+  var API = URL_SB + '/functions/v1/anpr-portal?forceFunctionRegion=us-east-1'; // junto a la base de datos (us-east-2): menos viaje por consulta
   var sb = window.supabase.createClient(URL_SB, 'sb_publishable_jeJlfqULfC7x6iUZrXjl8A_8zB5oVAm', { auth: { storageKey: 'nws-velocidad-sesion', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   var TOKEN = '';
   var app = document.getElementById('app'), modal = document.getElementById('modal');
