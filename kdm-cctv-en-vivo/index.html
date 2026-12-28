@@ -60,7 +60,7 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:#f4f9fc}tr.off td{color:var(--mut
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function () {
-  var URL_SB = 'https://camuxwyvvldqlmsmfbju.supabase.co', API = URL_SB + '/functions/v1/cctv-monitor';
+  var URL_SB = 'https://camuxwyvvldqlmsmfbju.supabase.co', API = URL_SB + '/functions/v1/cctv-monitor?forceFunctionRegion=us-east-1';
   var sb = window.supabase.createClient(URL_SB, 'sb_publishable_jeJlfqULfC7x6iUZrXjl8A_8zB5oVAm', { auth: { storageKey: 'nws-cctv-vivo-sesion', persistSession: true, autoRefreshToken: true } });
   var TOKEN = '', app = document.getElementById('app'), modal = document.getElementById('modal'), TZ = 'America/Santiago';
   var SITIOS = [{ id: 'kdm', n: 'KDM' }, { id: 'guc', n: 'GUC' }, { id: 'starco', n: 'Starco' }, { id: 'bodega18', n: 'Bodega 18 SD' }];
