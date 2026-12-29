@@ -91,7 +91,7 @@ function rDia(){
  drawSvg();side();
 }
 function drawSvg(){
- const eqs=D.equipos.filter(e=>inSitio(e)&&(SITIO!=='Todo'||!/diagrama/i.test(e.sitio||'')));const racks=[];eqs.forEach(e=>{if(e.rack&&!racks.find(r=>r.n===e.rack))racks.push({n:e.rack,s:e.sitio})});
+ const eqs=D.equipos.filter(e=>inSitio(e)&&(SITIO!=='Todo'||!/diagrama/i.test(e.sitio||'')));const racks=[];const isR=e=>e.rack&&e.rack!=='Externo';eqs.forEach(e=>{if(isR(e)&&!racks.find(r=>r.n===e.rack))racks.push({n:e.rack,s:e.sitio})});
  const order=['Rack servidores','Rack servicios','Gabinete 12U'];racks.sort((a,b)=>(order.indexOf(a.n)+1||9)-(order.indexOf(b.n)+1||9));
  const RW=250,GAP=150,X0=40,Y0=70;let x=X0;const pos={};let H=0,svg='',chips='';
  racks.forEach((r,i)=>{
@@ -105,7 +105,7 @@ function drawSvg(){
   let ly=Y0+U*uh+18;loose.forEach(e=>{pos[e.codigo]={x,y:ly,w:RW,h:24};svg+=eqSvg(e,x,ly,RW,24,true);ly+=30});
   H=Math.max(H,ly);x+=RW+GAP;
  });
- const ext=eqs.filter(e=>!e.rack);let ey=Y0;
+ const ext=eqs.filter(e=>!isR(e));let ey=Y0;
  if(!racks.length&&ext.length>3){const codes=ext.map(e=>e.codigo),ix=Object.fromEntries(codes.map((c,i)=>[c,i])),n=codes.length,AW=1200,AH=620,k=Math.sqrt(AW*AH/n)*1.15;
   const P=codes.map((c,i)=>({x:AW/2+300*Math.cos(i*2*Math.PI/n),y:AH/2+220*Math.sin(i*2*Math.PI/n)}));const E=D.conexiones.filter(c=>ix[c.origen]!=null&&ix[c.destino]!=null).map(c=>[ix[c.origen],ix[c.destino]]);
   for(let it=0;it<400;it++){const t=60*(1-it/400)+2,F=P.map(()=>({x:0,y:0}));
@@ -115,7 +115,7 @@ function drawSvg(){
   for(let it=0;it<200;it++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const dx=P[j].x-P[i].x,dy=P[j].y-P[i].y,ox=250-Math.abs(dx),oy=44-Math.abs(dy);if(ox>0&&oy>0){if(oy<ox){const m=(dy>=0?1:-1)*oy/2;P[i].y-=m;P[j].y+=m}else{const m=(dx>=0?1:-1)*ox/2;P[i].x-=m;P[j].x+=m}}}
   const mnx=Math.min(...P.map(p=>p.x)),mny=Math.min(...P.map(p=>p.y));P.forEach(p=>{p.x+=150-mnx;p.y+=Y0+10-mny});
   ext.forEach((e,i)=>{const w=230,h=26,X=P[i].x-w/2,Y=P[i].y-h/2;pos[e.codigo]={x:X,y:Y,w,h,c:1};svg+=eqSvg(e,X,Y,w,h,true)});x=Math.max(...P.map(p=>p.x))+130-260;ey=Math.max(...P.map(p=>p.y))+30}
- else ext.forEach(e=>{pos[e.codigo]={x,y:ey,w:230,h:24};svg+=eqSvg(e,x,ey,230,24,true);ey+=32});
+ else{x+=ext.length?120:0;ext.forEach(e=>{pos[e.codigo]={x,y:ey,w:230,h:24};svg+=eqSvg(e,x,ey,230,24,true);ey+=32})}
  // links
  const cons=D.conexiones.filter(c=>c.estado!=='Libre'&&(SITIO==='Todo'||c.sitio===SITIO||(pos[c.origen]&&pos[c.destino])));
  let lk='';const extEnd={};let exY={};
