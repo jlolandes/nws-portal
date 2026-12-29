@@ -19,7 +19,7 @@
 .precio{display:grid;gap:2px;padding:16px 20px;color:#fff;text-decoration:none;border-radius:3px;background:var(--o1);justify-self:start}.precio:hover{filter:brightness(1.1)}.precio:focus-visible{outline:3px solid #fff;outline-offset:2px}.precio span{font-weight:600;font-size:15px}.precio b{font:800 32px/1.2 var(--titular)}.precio small{font-size:14px}
 .sec{border-top:4px solid var(--celeste)}#video,#nws{background:var(--tinta);border-color:var(--tinta);border-top-color:var(--celeste);color:#d6e5f3}#video h2,#nws h2,#nws .porque b{color:#fff}#video .sec-cab p,#nws .sec-cab p,#nws .porque small,#nws .condiciones span{color:#a9c4de}#nws .condiciones div{border-color:rgba(255,255,255,.2)}
 .resumen{gap:14px}.resumen div{background:#eaf4fb;padding:16px 18px}
-#solucion .sede{padding:0 0 20px;overflow:hidden;background:#f5f9fd}#solucion .sede h3{color:#fff;background:var(--o1);padding:14px 20px}#solucion .sede small{padding:0 20px;font:700 17px var(--titular);color:var(--o1)!important}#solucion .sede ul{padding:0 20px}
+#solucion .sede{padding:0 0 20px;overflow:hidden;background:#f5f9fd}#solucion .sede h3{color:#fff;background:var(--o1);padding:14px 20px}#solucion .sede small{padding:0 20px;font:700 17px var(--titular);color:var(--o1)!important}#solucion .sede ul{padding:0 20px}#solucion .sede:last-child h3{background:#5c45b3}#solucion .sede:last-child small{color:#5c45b3!important}
 .resumen-precio{background:#eaf4fb}.barra small{text-transform:none;letter-spacing:0;font-size:14px;color:#c4d8ea}
 @media(max-width:560px){.precio b{font-size:26px}.barra .btn{white-space:nowrap;padding:10px 12px;font-size:14px}}
 </style>
@@ -28,21 +28,25 @@
 <script>window.PROPUESTA = {
  "numero": "NWS-COT-STARCO-2026-08",
  "erp": "COT-2026-9922",
- "fecha": "28 de diciembre de 2026",
- "validez": "27 de enero de 2027",
+ "fecha": "29 de diciembre de 2026",
+ "validez": "28 de enero de 2027",
  "cliente": "Starco S.A.",
  "contacto_cliente": "Charles Bascour",
  "linea": "Audio y videoconferencia",
- "titulo": "Micrófonos de mesa con cable para el auditorio Starco",
- "bajada": "Tres micrófonos planos, sin pilas. Se enchufa un cable para la reunión y se guarda todo al terminar.",
+ "titulo": "Dos opciones de micrófonos con cable para el auditorio Starco",
+ "bajada": "Sin pilas y sin obras. Se enchufa un cable para la reunión y se guarda todo al terminar.",
  "docs_portada": [
   {
-   "nombre": "Cotización (PDF)",
-   "url": "NWS-COT-STARCO-2026-08.pdf"
+   "nombre": "Cotización opción 1 (PDF)",
+   "url": "NWS-COT-STARCO-2026-08.pdf?v=2"
+  },
+  {
+   "nombre": "Cotización opción 2 (PDF)",
+   "url": "NWS-COT-STARCO-2026-09.pdf"
   },
   {
    "nombre": "Video",
-   "url": "video-solucion.mp4?v=9"
+   "url": "video-solucion.mp4?v=10"
   }
  ],
  "resumen": [
@@ -52,7 +56,7 @@
   },
   {
    "t": "Propuesta",
-   "d": "Tres micrófonos planos de mesa que se conectan con un solo cable al sistema existente."
+   "d": "Opción 1, recomendada: tres micrófonos planos. Opción 2: tres unidades de cuello flexible con botón, para más volumen en la sala."
   },
   {
    "t": "Resultado",
@@ -60,27 +64,27 @@
   }
  ],
  "solucion": {
-  "titulo": "La solución",
-  "bajada": "Se mantienen el mezclador, los 6 parlantes, la cámara y el televisor.",
+  "titulo": "Las dos opciones",
+  "bajada": "Ambas mantienen el mezclador, los 6 parlantes, la cámara y el televisor.",
   "bloques": [
    {
-    "nombre": "Equipos",
-    "sub": "Audio-Technica PRO44",
+    "nombre": "Opción 1 · Recomendada",
+    "sub": "Audio-Technica PRO44 · $1.248.667 IVA incluido",
     "incluye": [
-     "3 micrófonos planos de mesa",
-     "Sin pilas: se alimentan por el cable",
-     "2 cajas de conexión y un cable de red blindado",
-     "Protector de piso y maletín"
+     "3 micrófonos planos y un solo cable",
+     "Siempre abiertos: no hay que apretar nada",
+     "La de menor inversión",
+     "A considerar: volumen moderado en la sala y sin botón para silenciar"
     ]
    },
    {
-    "nombre": "Uso en cada reunión",
-    "sub": "Se arma y se guarda",
+    "nombre": "Opción 2 · Más volumen",
+    "sub": "Sistema JTS CS-1 · $1.888.292 IVA incluido",
     "incluye": [
-     "Poner los micrófonos sobre la mesa",
-     "Enchufar un cable a la toma del gabinete",
-     "Al terminar, todo vuelve al maletín",
-     "Nada queda fijo en mesas ni piso"
+     "Controlador y 3 unidades de cuello flexible, conectadas en cadena",
+     "Voz más fuerte y clara: el micrófono queda cerca de la boca",
+     "Botón y luz en cada unidad, ampliable hasta 50",
+     "A considerar: mayor inversión y hay que apretar para hablar"
     ]
    }
   ]
@@ -94,7 +98,7 @@
   },
   {
    "t": "Propuesta actual",
-   "d": "Micrófonos con cable, sin pilas.",
+   "d": "Dos opciones con cable, sin pilas.",
    "estado": "ahora"
   },
   {
@@ -112,13 +116,15 @@
  ],
  "inversion": {
   "titulo": "Detalle de la inversión",
-  "bajada": "Valores netos en pesos chilenos, iguales a la cotización NWS-COT-STARCO-2026-08.",
+  "bajada": "Elija una opción. Valores netos en pesos chilenos, iguales a las cotizaciones.",
   "grupos": [
    {
     "id": "a",
-    "nombre": "Equipos y accesorios",
-    "detalle": "3 micrófonos, cajas de conexión, cable, protector y maletín",
+    "nombre": "Opción 1. Audio-Technica PRO44 (recomendada)",
+    "detalle": "3 micrófonos planos, cajas de conexión, cable, protector y maletín. Cotización NWS-COT-STARCO-2026-08",
     "pago": "unico",
+    "exclusivo": "eq",
+    "marcado": true,
     "items": [
      [
       "Micrófono plano de mesa Audio-Technica PRO44, con cable de 7,6 m",
@@ -154,17 +160,57 @@
    },
    {
     "id": "b",
+    "nombre": "Opción 2. Sistema JTS CS-1",
+    "detalle": "Controlador, 3 unidades con botón, cables, protector y maletín. Cotización NWS-COT-STARCO-2026-09",
+    "pago": "unico",
+    "exclusivo": "eq",
+    "marcado": false,
+    "items": [
+     [
+      "Controlador de conferencia JTS CS-1CUR, alimenta y mezcla las unidades",
+      1,
+      378000
+     ],
+     [
+      "Unidad de mesa JTS CS-1DU, micrófono de cuello flexible con botón y luz",
+      3,
+      195300
+     ],
+     [
+      "Cable troncal JTS D7P-10 de 10 m, del gabinete a la mesa",
+      1,
+      62000
+     ],
+     [
+      "Cables de audio y conexión al mezclador †",
+      1,
+      25000
+     ],
+     [
+      "Protector de piso para cable, tramo de 1 m",
+      3,
+      15300
+     ],
+     [
+      "Maletín para guardar unidades y cables †",
+      1,
+      30000
+     ]
+    ]
+   },
+   {
+    "id": "s",
     "nombre": "Instalación y configuración",
-    "detalle": "Instalación, ajuste en sala, prueba en Teams y capacitación",
+    "detalle": "Mismo valor en ambas opciones: instalación, ajuste en sala, prueba en Teams y capacitación",
     "pago": "unico",
     "items": [
      [
-      "Instalación de la toma en el gabinete de audio, conexión al mezclador y rotulado",
+      "Instalación en el gabinete de audio, conexión al mezclador y rotulado",
       1,
       120000
      ],
      [
-      "Configuración de micrófonos y mezclador, con ajuste de niveles en sala",
+      "Configuración de equipos y mezclador, con ajuste de niveles en sala",
       1,
       220000
      ],
@@ -177,7 +223,7 @@
    },
    {
     "id": "o",
-    "nombre": "Opcional. Cuarto micrófono PRO44",
+    "nombre": "Adicional para la opción 1. Cuarto micrófono PRO44",
     "detalle": "Para mesas con más personas",
     "pago": "unico",
     "opcional": true,
@@ -191,17 +237,17 @@
     ]
    },
    {
-    "id": "s",
-    "nombre": "Opcional. Cambiar los 3 micrófonos por Shure CVG18D",
-    "detalle": "De cuello flexible, con más volumen en la sala. Diferencia de precio, sujeto a stock",
+    "id": "q",
+    "nombre": "Adicional para la opción 2. Cuarta unidad JTS CS-1DU",
+    "detalle": "Para mesas con más personas",
     "pago": "unico",
     "opcional": true,
     "marcado": false,
     "items": [
      [
-      "Diferencia por 3 micrófonos Shure CVG18D en vez de PRO44",
+      "Unidad de mesa JTS CS-1DU",
       1,
-      453900
+      195300
      ]
     ]
    }
@@ -223,7 +269,7 @@
   },
   {
    "v": "12 meses",
-   "d": "de garantía en equipos e instalación"
+   "d": "de garantía en la instalación"
   }
  ],
  "condiciones": [
@@ -237,15 +283,15 @@
   ],
   [
    "Garantía",
-   "12 meses en equipos y 12 meses en la instalación."
+   "Instalación: 12 meses. Equipos de la opción 1: 12 meses. Equipos JTS de la opción 2: 6 meses."
   ],
   [
    "Uso",
-   "Cada micrófono capta a quienes tiene al frente, idealmente a menos de 1 m. No tienen botón; en Teams se silencian desde la llamada."
+   "Opción 1: cada micrófono capta a quienes tiene al frente, idealmente a menos de 1 m; se silencian desde Teams. Opción 2: se aprieta el botón para hablar, con hasta 4 micrófonos abiertos a la vez."
   ],
   [
    "Volumen en la sala",
-   "Es menor que con un micrófono de mano. El máximo sin acople se fija al ajustar los niveles."
+   "Moderado con la opción 1 y mayor con la opción 2. El máximo sin acople se fija al ajustar los niveles."
   ],
   [
    "Requisitos",
@@ -261,17 +307,21 @@
   ],
   [
    "Proveedor",
-   "NetWatch Solutions SpA, RUT 77.859.162-6. Cotización N° NWS-COT-STARCO-2026-08."
+   "NetWatch Solutions SpA, RUT 77.859.162-6. Cotizaciones N° NWS-COT-STARCO-2026-08 y NWS-COT-STARCO-2026-09."
   ]
  ],
  "documentos": [
   {
-   "nombre": "Cotización (PDF)",
-   "url": "NWS-COT-STARCO-2026-08.pdf"
+   "nombre": "Cotización opción 1 (PDF)",
+   "url": "NWS-COT-STARCO-2026-08.pdf?v=2"
+  },
+  {
+   "nombre": "Cotización opción 2 (PDF)",
+   "url": "NWS-COT-STARCO-2026-09.pdf"
   },
   {
    "nombre": "Video",
-   "url": "video-solucion.mp4?v=9"
+   "url": "video-solucion.mp4?v=10"
   }
  ],
  "aceptar_texto": "Indique los datos de facturación para preparar el mensaje de aceptación.",
@@ -284,6 +334,6 @@
  }
 };</script>
 <script src="../_propuesta/propuesta.js"></script>
-<script>(function(){document.getElementById('solucion').insertAdjacentHTML('afterend',"<section class=\"sec\" id=\"video\"><div class=\"sec-cab\"><h2>Video de la solución<\/h2><p>Montaje sobre una fotografía de la sala. Dura 53 segundos, sin audio.<\/p><\/div><video controls preload=\"none\" playsinline poster=\"img/portada-video.jpg?v=9\" src=\"video-solucion.mp4?v=9\"><\/video><\/section><section class=\"sec\" id=\"ubicacion\"><div class=\"sec-cab\"><h2>Ubicación de los equipos<\/h2><p>La voz va por un solo cable al mezclador, y de ahí a los parlantes y a Teams.<\/p><\/div><div class=\"lam\"><figure><img src=\"img/sala-cable.jpg\" alt=\"Ubicación de micrófonos, cable y parlantes\" loading=\"lazy\"><figcaption>Montaje referencial sobre fotografía de la sala. Se muestran 4 de los 6 parlantes. La mesa y la ubicación se validan en terreno.<\/figcaption><\/figure><\/div><\/section>");var a=document.querySelector('.top nav a[href="#solucion"]');a.insertAdjacentHTML('afterend','<a href="#video">Video<\/a><a href="#ubicacion">Ubicación<\/a>');document.querySelector('#portada .ficha').insertAdjacentHTML('beforebegin','<a class="precio" href="#inversion"><span>Instalado y funcionando<\/span><b class="num">$1.248.667<\/b><small>IVA incluido. Sin pilas, sin carga y sin obras.<\/small><\/a>')})();</script>
+<script>(function(){document.getElementById('solucion').insertAdjacentHTML('afterend',"<section class=\"sec\" id=\"video\"><div class=\"sec-cab\"><h2>Video comparativo<\/h2><p>Montaje sobre una fotografía de la sala. Características, ventajas, precios y recomendación. Dura 84 segundos, sin audio.<\/p><\/div><video controls preload=\"none\" playsinline poster=\"img/portada-video.jpg?v=10\" src=\"video-solucion.mp4?v=10\"><\/video><\/section><section class=\"sec\" id=\"ubicacion\"><div class=\"sec-cab\"><h2>Ubicación de los equipos<\/h2><p>En las dos opciones, un solo cable llega al gabinete de audio.<\/p><\/div><div class=\"lam\"><figure><img src=\"img/sala-cable.jpg\" alt=\"Opción 1: ubicación de micrófonos planos, caja, cable y parlantes\" loading=\"lazy\"><figcaption>Opción 1. Montaje referencial sobre fotografía de la sala. Se muestran 4 de los 6 parlantes. La mesa y la ubicación se validan en terreno.<\/figcaption><\/figure><figure><img src=\"img/sala-jts.jpg\" alt=\"Opción 2: ubicación de unidades JTS, cable y controlador\" loading=\"lazy\"><figcaption>Opción 2. Unidades conectadas en cadena, con el controlador en el gabinete. Montaje referencial.<\/figcaption><\/figure><\/div><\/section>");var a=document.querySelector('.top nav a[href="#solucion"]');a.insertAdjacentHTML('afterend','<a href="#video">Video<\/a><a href="#ubicacion">Ubicación<\/a>');document.querySelector('#portada .ficha').insertAdjacentHTML('beforebegin','<a class="precio" href="#inversion"><span>Opción 1, recomendada. Instalada y funcionando<\/span><b class="num">$1.248.667<\/b><small>IVA incluido. Opción 2, con más volumen: $1.888.292<\/small><\/a>')})();</script>
 </body>
 </html>
