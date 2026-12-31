@@ -24,3 +24,5 @@ Secciones: portada · resumen · solución · plan · inversión · por qué NWS
 | `aceptar_texto`, `nws` | Texto de aceptación y contacto NWS `{ nombre, cargo, email, fono, wa }` |
 
 Montos netos EXACTOS de la cotización del ERP; el IVA (19 %) lo calcula el motor.
+
+Vigencia: pasada la fecha de `validez` (formato «2 de diciembre de 2026»), la página avisa que venció y cambia la aceptación por «Actualizar valores». Con `aceptada: true` no se muestra ese aviso.

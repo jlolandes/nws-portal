@@ -9,13 +9,23 @@
   var cant = {}; grupos.forEach(function (g) { if (g.cantidad) cant[g.id] = g.cantidad.valor; });
   var netoGrupo = function (g) { return g.items.reduce(function (a, i, k) { var q = g.cantidad && k === (g.cantidad.item || 0) ? cant[g.id] : i[1]; return a + q * i[2]; }, 0); };
 
+  /* Vigencia: compara «validez» (d de mes de aaaa) con la fecha de hoy en Chile. `aceptada: true` omite el aviso. */
+  var vencida = (function () {
+    var m = /(\d{1,2}) de ([a-záéíóú]+) de (\d{4})/i.exec(P.validez || '');
+    var mes = m ? ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'].indexOf(m[2].toLowerCase()) : -1;
+    if (P.aceptada || mes < 0) return false;
+    var hoy; try { hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santiago' }); } catch (e) { return false; }
+    return hoy > m[3] + '-' + ('0' + (mes + 1)).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  })();
+  var txtVigente = 'Hola, quisiera actualizar los valores de la propuesta ' + P.numero + ' (' + P.cliente + '), válida hasta el ' + P.validez + '.';
+
   /* Barra superior y estructura */
-  var secciones = [['resumen', 'Resumen'], ['solucion', 'Solución'], ['plan', 'Plan'], ['inversion', 'Inversión'], ['nws', 'Por qué NWS'], ['aceptar', 'Aceptar']];
+  var secciones = [['resumen', 'Resumen'], ['solucion', 'Solución'], ['plan', 'Plan'], ['inversion', 'Inversión'], ['nws', 'Por qué NWS'], ['aceptar', vencida ? 'Vigencia' : 'Aceptar']];
   document.body.insertAdjacentHTML('afterbegin',
     '<header class="top"><div class="wrap"><img src="' + esc(P.logo || 'logo.png') + '" alt="NetWatch Solutions"><nav aria-label="Secciones">' +
     secciones.map(function (s) { return '<a href="#' + s[0] + '">' + s[1] + '</a>'; }).join('') + '</nav></div></header>' +
     '<section class="portada" id="inicio"><div class="wrap" id="portada"></div></section><main class="wrap" id="cuerpo"></main>' +
-    '<div class="barra" role="region" aria-label="Total de la propuesta"><div class="wrap"><div><small id="barra-etq"></small><b class="num" id="barra-total"></b></div><a class="btn primario" href="#aceptar">Aceptar propuesta</a></div></div>');
+    '<div class="barra" role="region" aria-label="Total de la propuesta"><div class="wrap"><div><small id="barra-etq"></small><b class="num" id="barra-total"></b></div><a class="btn primario" href="#aceptar">' + (vencida ? 'Actualizar valores' : 'Aceptar propuesta') + '</a></div></div>');
 
   document.getElementById('portada').innerHTML =
     '<div class="etiqueta">Propuesta para ' + esc(P.cliente) + ' · ' + esc(P.linea) + '</div>' +
@@ -24,8 +34,9 @@
       '<div><span>Preparada para</span><b>' + esc(P.contacto_cliente) + ' · ' + esc(P.cliente) + '</b></div>' +
       '<div><span>Propuesta</span><b>' + esc(P.numero) + '</b></div>' +
       '<div><span>Fecha</span><b>' + esc(P.fecha) + '</b></div>' +
-      '<div><span>Válida hasta</span><b>' + esc(P.validez) + '</b></div>' +
+      '<div><span>' + (vencida ? 'Venció el' : 'Válida hasta') + '</span><b>' + esc(P.validez) + '</b></div>' +
     '</div>' +
+    (vencida ? '<p class="vencida">Esta propuesta ya no está vigente: los valores son referenciales. <a href="#aceptar">Pida los valores actualizados</a>.</p>' : '') +
     (P.docs_portada ? '<div class="docs" style="margin-top:18px">' + P.docs_portada.map(function (d) { return '<a class="btn" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.nombre) + '</a>'; }).join('') + '</div>' : '');
 
   var h = '';
@@ -52,14 +63,14 @@
 
   h += '<section class="sec" id="inversion"><div class="sec-cab"><div class="etiqueta">Inversión</div><h2>' + esc(P.inversion.titulo) + '</h2><p>' + esc(P.inversion.bajada) + '</p></div><div class="opciones">' +
        grupos.map(function (g) {
-         var filas = g.items.map(function (i) { return '<tr><td>' + esc(i[0]) + '</td><td class="num">' + esc(i[1]) + '</td><td class="num">' + (i[2] ? clp(i[2]) : 'incluido') + '</td></tr>'; }).join('');
+         var filas = g.items.map(function (i, k) { return '<tr><td>' + esc(i[0]) + '<small class="solo-movil num" data-cu="' + g.id + '-' + k + '"></small></td><td class="num no-movil" data-c="' + g.id + '-' + k + '"></td><td class="num no-movil">' + (i[2] ? clp(i[2]) : '') + '</td><td class="num" data-t="' + g.id + '-' + k + '"></td></tr>'; }).join('');
          var control = g.exclusivo ? '<input type="radio" name="ex-' + esc(g.exclusivo) + '" id="g-' + g.id + '" data-grupo="' + g.id + '"' + (g.marcado ? ' checked' : '') + '>' : g.opcional ? '<input type="checkbox" id="g-' + g.id + '" data-grupo="' + g.id + '"' + (g.marcado === false ? '' : ' checked') + '>' : '<span class="fijo" aria-hidden="true"></span>';
          var paso = g.cantidad ? '<span class="paso-cant"><button type="button" data-menos="' + g.id + '" aria-label="Menos ' + esc(g.cantidad.etiqueta) + '">−</button><output class="num" id="c-' + g.id + '">' + cant[g.id] + '</output><button type="button" data-mas="' + g.id + '" aria-label="Más ' + esc(g.cantidad.etiqueta) + '">+</button><small>' + esc(g.cantidad.etiqueta) + '</small></span>' : '';
          var sel = g.opcional || g.exclusivo;
          return '<div><' + (sel ? 'label' : 'div') + ' class="opcion' + (sel ? '' : ' fija') + '">' + control +
            '<span><b>' + esc(g.nombre) + '</b><small>' + esc(g.detalle || '') + '</small>' + paso + '</span>' +
            '<span class="monto num"><span id="m-' + g.id + '"></span><small>' + (g.pago === 'mensual' ? 'neto al mes' : 'neto, pago único') + '</small></span></' + (sel ? 'label' : 'div') + '>' +
-           '<details class="detalle"><summary>Ver detalle</summary><div class="tabla"><table><thead><tr><th>Ítem</th><th>Cant.</th><th>Valor neto</th></tr></thead><tbody>' + filas + '</tbody></table></div></details></div>';
+           '<details class="detalle"><summary>Ver detalle</summary><div class="tabla"><table><thead><tr><th>Ítem</th><th class="no-movil">Cant.</th><th class="no-movil">Precio unitario</th><th>Total neto</th></tr></thead><tbody>' + filas + '</tbody></table></div></details></div>';
        }).join('') + '</div><div id="aviso"></div><div class="totales-grid" id="totales"></div></section>';
 
   h += '<section class="sec" id="nws"><div class="sec-cab"><div class="etiqueta">Por qué NWS</div><h2>NetWatch Solutions</h2><p>Seguridad · Conectividad · Continuidad operacional</p></div><div class="porque">' +
@@ -67,7 +78,10 @@
        '<div class="condiciones">' + P.condiciones.map(function (c) { return '<div><span>' + esc(c[0]) + '</span>' + esc(c[1]) + '</div>'; }).join('') + '</div>' +
        '<div class="docs">' + P.documentos.map(function (d) { return '<a class="btn" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.nombre) + '</a>'; }).join('') + '</div></section>';
 
-  h += '<section class="sec" id="aceptar"><div class="sec-cab"><div class="etiqueta">Aceptación</div><h2>Aceptar la propuesta</h2><p>' + esc(P.aceptar_texto || 'Complete los datos de facturación y envíe la aceptación por WhatsApp o correo. Con eso emitimos la orden de trabajo y coordinamos fechas.') + '</p></div>' +
+  var contacto = '<div class="contacto"><div class="persona"><div class="avatar">' + P.nws.nombre.split(' ').map(function (w) { return w[0]; }).join('') + '</div><div><b style="color:var(--tinta)">' + esc(P.nws.nombre) + '</b><br><small style="color:var(--suave)">' + esc(P.nws.cargo) + ' · ' + esc(P.nws.email) + ' · ' + esc(P.nws.fono) + '</small></div></div></div>';
+  if (vencida) h += '<section class="sec" id="aceptar"><div class="sec-cab"><div class="etiqueta">Vigencia</div><h2>Pida los valores actualizados</h2><p>Esta propuesta venció el ' + esc(P.validez) + '. Escríbanos y le confirmamos precios y stock para que pueda aceptarla.</p></div>' +
+       '<div class="docs"><a class="btn primario" target="_blank" rel="noopener" href="https://wa.me/' + esc(P.nws.wa) + '?text=' + encodeURIComponent(txtVigente) + '">Escribir por WhatsApp</a><a class="btn" href="mailto:' + esc(P.nws.email) + '?subject=' + encodeURIComponent('Actualizar propuesta ' + P.numero) + '&amp;body=' + encodeURIComponent(txtVigente) + '">Escribir por correo</a></div>' + contacto + '</section>';
+  else h += '<section class="sec" id="aceptar"><div class="sec-cab"><div class="etiqueta">Aceptación</div><h2>Aceptar la propuesta</h2><p>' + esc(P.aceptar_texto || 'Complete los datos de facturación y envíe la aceptación por WhatsApp o correo. Con eso emitimos la orden de trabajo y coordinamos fechas.') + '</p></div>' +
        '<form class="aceptar" id="form-aceptar" novalidate>' +
          '<label for="f-nombre">Nombre de quien acepta<input id="f-nombre" name="nombre" autocomplete="name"></label>' +
          '<label for="f-cargo">Cargo<input id="f-cargo" name="cargo" autocomplete="organization-title"></label>' +
@@ -79,7 +93,7 @@
        '<div class="confirma" id="confirma" hidden><p><b>Revise el mensaje y envíelo por el canal que prefiera:</b></p><pre id="mensaje"></pre><div class="acciones">' +
          '<a class="btn primario" id="por-wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn" id="por-mail">Enviar por correo</a><button class="btn" type="button" id="copiar">Copiar mensaje</button></div>' +
          '<small style="color:var(--suave)">También puede escribir a ' + esc(P.nws.email) + ' o al ' + esc(P.nws.fono) + '.</small></div>' +
-       '<div class="contacto"><div class="persona"><div class="avatar">' + P.nws.nombre.split(' ').map(function (w) { return w[0]; }).join('') + '</div><div><b style="color:var(--tinta)">' + esc(P.nws.nombre) + '</b><br><small style="color:var(--suave)">' + esc(P.nws.cargo) + ' · ' + esc(P.nws.email) + ' · ' + esc(P.nws.fono) + '</small></div></div></div></section>';
+       contacto + '</section>';
 
   h += '<p class="pie">NetWatch Solutions SpA · RUT 77.859.162-6 · www.nws.cl · Propuesta ' + esc(P.numero) + (P.erp ? ' (' + esc(P.erp) + ')' : '') + '</p>';
   document.getElementById('cuerpo').innerHTML = h;
@@ -94,7 +108,11 @@
     var cumple = D && (D.requiere || []).every(function (id) { return act.some(function (g) { return g.id === id; }); });
     var desc = cumple ? D.monto : 0;
     unico -= desc;
-    grupos.forEach(function (g) { document.getElementById('m-' + g.id).textContent = clp(netoGrupo(g)); if (g.cantidad) document.getElementById('c-' + g.id).textContent = cant[g.id]; });
+    grupos.forEach(function (g) { document.getElementById('m-' + g.id).textContent = clp(netoGrupo(g)); if (g.cantidad) document.getElementById('c-' + g.id).textContent = cant[g.id];
+      g.items.forEach(function (i, k) {
+        var q = g.cantidad && k === (g.cantidad.item || 0) ? cant[g.id] : i[1], en = function (a) { return document.querySelector('[data-' + a + '="' + g.id + '-' + k + '"]'); };
+        en('c').textContent = q; en('t').textContent = i[2] ? clp(q * i[2]) : 'incluido'; en('cu').textContent = i[2] ? q + ' × ' + clp(i[2]) : 'Cantidad: ' + q;
+      }); });
     var bloque = function (titulo, filas, n, nota) {
       var iva = Math.round(n * 0.19);
       return '<div class="resumen-precio num"><div class="tit-total">' + titulo + '</div>' + filas +
@@ -126,6 +144,7 @@
 
   /* Aceptación */
   var form = document.getElementById('form-aceptar');
+  if (!form) { menu(); return; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = form.elements, falta = ['nombre', 'razon', 'rut'].filter(function (k) { return !f[k].value.trim(); });
@@ -149,7 +168,10 @@
     try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copiado'; }, sel); } catch (e) { sel(); }
   });
 
+  menu();
+
   /* Sección activa en el menú */
+  function menu() {
   var links = Array.prototype.slice.call(document.querySelectorAll('.top nav a'));
   var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   addEventListener('scroll', function () {
@@ -157,4 +179,5 @@
     while (i > 0 && secs[i].offsetTop > y) i--;
     links.forEach(function (a, k) { a.classList.toggle('on', k === i); });
   }, { passive: true });
+  }
 })();
